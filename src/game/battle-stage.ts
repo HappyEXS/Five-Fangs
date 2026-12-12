@@ -202,7 +202,13 @@ export function startStage(
           : scene.name === 'title'
             ? currentLevel(content, save)
             : null;
-    const compiled = levelId === null ? NO_ENEMIES : content.levels.get(levelId);
+    // Arena: walka ma rywali wylosowanych przy wejściu, a mapa nie pokazuje ich wcale.
+    const compiled =
+      scene.name === 'battle' && scene.arena !== undefined
+        ? scene.arena
+        : levelId === null || (scene.name === 'map' && scene.arena === true)
+          ? NO_ENEMIES
+          : content.levels.get(levelId);
     if (compiled === undefined) return;
     const members = squadMembers(content, save);
     const setup = levelSetup(content, compiled, members);

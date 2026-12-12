@@ -265,5 +265,10 @@
   "map.world.pip": "Świat {index} z {count}: {name} ({state})",
   "map.world.state.cleared": "odbity",
   "map.world.state.open": "w toku",
-  "map.world.state.locked": "zablokowany"
+  "map.world.state.locked": "zablokowany",
+  "arena.name": "Arena",
+  "arena.unknown": "Nieznany rywal",
+  "arena.info.rivals": "Rywale są losowani przed każdą walką; nie widać ich, zanim walka się zacznie.",
+  "arena.info.strength": "Ich siła odpowiada ostatniemu zwykłemu poziomowi, który przeszedłeś.",
+  "arena.info.reward": "Wygrana daje tyle złota, ile pierwsze przejście następnego poziomu."
 }

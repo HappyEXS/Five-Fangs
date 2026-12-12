@@ -30,7 +30,9 @@ function SceneView(props: AppProps & { gate: Gate }) {
     case 'title':
       return <TitleScreen game={game} gate={gate} />;
     case 'map':
-      return <MapScreen game={game} gate={gate} selected={scene.selected} />;
+      return (
+        <MapScreen game={game} gate={gate} selected={scene.selected} arena={scene.arena === true} />
+      );
     case 'squad':
       return <SquadScreen game={game} stage={stage} />;
     case 'heroes':
@@ -38,7 +40,9 @@ function SceneView(props: AppProps & { gate: Gate }) {
     case 'shop':
       return <ShopScreen game={game} />;
     case 'battle':
-      return <BattleHud game={game} gate={gate} stage={stage} level={scene.level} />;
+      return (
+        <BattleHud game={game} gate={gate} stage={stage} level={scene.level} arena={scene.arena} />
+      );
     case 'result':
       // Wynik wisi na zamkniętej bramie (warstwa nad nią); pod bramą zostaje pole walki.
       return null;
@@ -112,6 +116,7 @@ export function App(props: AppProps) {
             game={game}
             gate={gate}
             level={scene.level}
+            arena={scene.arena}
             battle={scene.battle}
             rewards={scene.rewards}
           />

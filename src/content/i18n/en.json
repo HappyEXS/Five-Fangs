@@ -265,5 +265,10 @@
   "map.world.pip": "World {index} of {count}: {name} ({state})",
   "map.world.state.cleared": "liberated",
   "map.world.state.open": "in progress",
-  "map.world.state.locked": "locked"
+  "map.world.state.locked": "locked",
+  "arena.name": "Arena",
+  "arena.unknown": "Unknown rival",
+  "arena.info.rivals": "Rivals are drawn before every fight; you cannot see them until it starts.",
+  "arena.info.strength": "Their strength matches the last regular level you cleared.",
+  "arena.info.reward": "A win pays as much gold as the first clear of the next level."
 }

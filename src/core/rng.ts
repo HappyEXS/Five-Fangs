@@ -1,5 +1,6 @@
-// Generator sfc32 z ziarnem. WYŁĄCZNIE dla efektów kosmetycznych w rendererze
-// (cząsteczki, rozrzut liczb obrażeń). Symulacja nie używa losowości (ADR 0002).
+// Generator sfc32 z ziarnem: efekty kosmetyczne w rendererze (cząsteczki, rozrzut liczb
+// obrażeń) i losowanie rywali areny w warstwie gry, przed walką (ADR 0027). Symulacja nie używa
+// losowości (ADR 0002).
 
 export interface Rng {
   a: number;

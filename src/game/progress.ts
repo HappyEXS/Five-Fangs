@@ -32,8 +32,16 @@ function starters(content: GameContent, firstId: number) {
   return { heroes, squad, nextHeroId: firstId + heroes.length };
 }
 
-/** Zapis nowej gry: bohaterowie startowi bez ulepszeń, bez złota. */
-export function newSave(content: GameContent, gameVersion: string, lang: Language): Save {
+/**
+ * Zapis nowej gry: bohaterowie startowi bez ulepszeń, bez złota. `arenaSeed` to ziarno rywali
+ * na arenie; gra podaje losowe, testy stałe.
+ */
+export function newSave(
+  content: GameContent,
+  gameVersion: string,
+  lang: Language,
+  arenaSeed = 0,
+): Save {
   return {
     saveVersion: SAVE_VERSION,
     gameVersion,
@@ -41,6 +49,7 @@ export function newSave(content: GameContent, gameVersion: string, lang: Languag
     ...starters(content, 1),
     runes: [],
     levels: {},
+    arenaSeed,
     settings: { lang, battleSpeed: 1 },
   };
 }
@@ -172,6 +181,8 @@ export interface Rewards {
   readonly gold: number;
   /** Żeton run za pierwsze przejście (wydaje się go w drzewku run, runes.ts). */
   readonly runeToken: boolean;
+  /** Nagroda za walkę na arenie (ADR 0027), nie za poziom z mapy. */
+  readonly arena?: boolean;
 }
 
 /** Nagrody, które da wygrana na poziomie przy bieżącym zapisie. */

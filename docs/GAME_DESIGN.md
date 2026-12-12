@@ -471,6 +471,7 @@ Co pokazał pomiar (ADR 0026):
 - Jedyna waluta. Źródło: nagrody za poziomy. Odpływ: ulepszenia, ewolucje i zakupy bohaterów w sklepie.
 - Pierwsze przejście poziomu daje pełną nagrodę. Każda powtórka daje 25% złota i nic poza tym.
 - Wynik walki jest powtarzalny, więc powtórka poziomu składem, który już wygrał, to pewne złoto. Ułamek 25% ma sprawić, że farmienie jest możliwe, ale wolniejsze niż postęp.
+- **Arena** (od 2026-12-12, ADR 0027) to drugie źródło złota poza pierwszymi przejściami: każda wygrana daje tyle, ile pierwsze przejście następnego poziomu (po przejściu gry: ostatniego). Opis w §7.
 
 ### 5.5 Sklep
 
@@ -509,6 +510,18 @@ Cechy się łączą: cios obszarowy jednostki w szale zadaje powiększone obraż
 Zestaw cech jest **zamknięty**: każda cecha to wariant w schemacie danych plus kod w symulacji z testami. Dodanie nowej cechy to świadoma zmiana symulacji (nowe hashe golden), a nie konfiguracja. Wrogowie i bossowie korzystają z tych samych cech.
 
 ## 7. Poziomy i światy
+
+### Arena
+
+Pomysł i reguły od autora gry (2026-12-12, ADR 0027):
+
+- Dodatkowy poziom do zdobywania złota, **ten sam w każdym świecie**: kafel „Arena” w lewym dolnym rogu mapy. Dostępny od początku gry.
+- **Rywale zmieniają się po każdej walce** i nie widać ich przed walką: na mapie pod ich miejscami stoją znaki zapytania.
+- **Rywale pochodzą ze światów, do których gracz doszedł** (postacie stojące na ich poziomach), bez Axinów.
+- **Siła rywali zależy od postępu na mapie:** gra porównuje ich symulacją z ostatnim przeszłym zwykłym poziomem (przed pierwszą wygraną z pierwszym poziomem) i daje im najwyższą siłę, przy której wrogowie tamtego poziomu jeszcze wygrywają. Arena jest więc odrobinę łatwiejsza od poziomu, który gracz już pokonał. Rywali jest tylu, ilu wrogów na tamtym poziomie.
+- **Nagroda:** złoto pierwszego przejścia następnego poziomu. Bez żetonów run; arena nie zalicza poziomu. Przegrana nic nie zabiera.
+
+Skład odniesienia (§7, „Balans poziomów i nagród”) wygrywa arenę w 31–40 losowaniach z 40 w każdym miejscu gry, z medianą 30–69% życia na koniec.
 
 - **6 światów po 6 poziomów** (decyzja autora z 2026-10-07, ADR 0022). Motyw: Akronix zaatakowali wszystkie światy, a gracz **odbija** je po kolei, aż zdobędzie ich siedzibę. Pierwszy świat to zamek Mieczników i Łuczników, cztery kolejne należą do szczepów bohaterów, ostatni to cytadela Akronixów: najtrudniejszy, końcowy etap gry.
 
@@ -683,6 +696,7 @@ Do rozstrzygnięcia z autorem gry; do tego czasu nie zgadujemy.
 | Podpowiedź na początek gry | Pierwsza nagroda jest pomyślana na trzeciego bohatera; kto wyda ją na ulepszenia, utknie na drugim poziomie. Do rozwiązania przy wprowadzeniu do gry (M6) |
 | Koszty ulepszeń i ewolucji | Reguły od autora (2026-10-07): stała cena ulepszenia, ewolucja droższa, ceny rosną ze stopniem. Liczby (50 / 200 / 800 i 400 / 1600) to propozycja wykonawcy, do oceny autora i do balansu (§5.2, ADR 0023) |
 | Sześć światów: nazwy, tła, przeciwnicy | Światy i motyw od autora (2026-10-07); w grze jest sześć światów z tłami, szlakami i nazwami poziomów (§7). Do oceny autora: nazwy „Zamek” i „Cytadela Akronix”, nazwy 36 poziomów, wygląd teł, podgląd zablokowanych poziomów. Przeciwnicy i nagrody są zbalansowane od 2026-10-07 (§7, ADR 0025); rozkład nagród, składy wrogów i skład odniesienia do oceny autora |
+| Arena | Reguły od autora (2026-12-12, ADR 0027). Do jego oceny: kafel w lewym dolnym rogu, osłabianie rywali poniżej postaci bazowej (do 40%), arena odrobinę łatwiejsza od ostatniego przeszłego poziomu. Złoto z areny nie wchodzi do rachunku balansu poziomów, więc kto z niej korzysta, ma poziomy łatwiejsze |
 | Ułamek za powtórki | 25% nagrody; przy bossach, które wymagają run albo powtórek, decyduje o tym, ile trzeba powtarzać. Nie był strojony |
 | Czy gra może być osadzana na innych stronach (`frame-ancestors`) | Przed premierą |
 | Hosting publiczny | Przed premierą (M6) |

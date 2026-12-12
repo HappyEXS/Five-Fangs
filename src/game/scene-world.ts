@@ -25,8 +25,10 @@ function sceneLevel(content: GameContent, save: Save, scene: Scene): string | nu
 
 /** Tło sceny albo null, gdy scena zostawia tło poprzedniej. */
 export function sceneBackdrop(content: GameContent, save: Save, scene: Scene): BackdropId | null {
+  // Walka na arenie i jej wynik mają świat, z którego gracz na nią wszedł.
+  const arena = scene.name === 'battle' || scene.name === 'result' ? scene.arena : undefined;
   const level = sceneLevel(content, save, scene);
-  const worldId = level === null ? undefined : content.levels.get(level)?.world;
+  const worldId = arena?.world ?? (level === null ? undefined : content.levels.get(level)?.world);
   if (worldId === undefined) return null;
   return content.worlds.find((world) => world.id === worldId)?.backdrop ?? null;
 }

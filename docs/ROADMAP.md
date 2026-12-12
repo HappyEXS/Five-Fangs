@@ -297,6 +297,14 @@ Autor gry: karta formy w Bohaterach ma pokazywać same statystyki tej formy, bo 
 
 Poza zakresem: cofanie wyboru w drzewku, inne działanie run odrzutu i szybkości (w obecnych regułach walki pomagają tylko w części walk), finałowy boss gry.
 
+## M5s – Arena (2026-12-12)
+
+Autor gry: brakuje poziomu do zdobywania złota, bo powtórki za 25% są nudne. Kafel w rogu mapy, ten sam w każdym świecie; losowi rywale dopasowani do postępu, bez podglądu. Jego decyzje: siła według postępu na mapie, nagroda 100% następnego poziomu, nowi rywale po każdej walce, pula ze światów, do których gracz doszedł, dostępna od początku gry (ADR 0027).
+
+| Id | Zadanie | Dni | Kryterium ukończenia | Status |
+|---|---|---|---|---|
+| M5s-1 | Arena: losowanie rywali z ziarna w zapisie, dobór siły symulacją do poziomu-wzorca, nagroda; zapis v6 z migracją; kafel, tabliczka, walka i wynik | 1,5 | Testy jednostkowe areny, gry, tła i migracji z plikiem `v6.json`; e2e `arena.spec.ts`; pomiar skryptem balansu: skład odniesienia wygrywa arenę w większości losowań | gotowe (wygląd i progi do oceny autora) |
+
 ## M6 – Szlif (zakres do doprecyzowania po M5)
 
 | Id | Zadanie | Dni | Kryterium ukończenia | Status |

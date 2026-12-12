@@ -54,7 +54,7 @@ test('mapa sześciu światów: strzałki zmieniają tło, szlak i nazwy poziomó
   const previous = page.getByRole('button', { name: /^Poprzedni świat/ });
   const next = page.getByRole('button', { name: /^Następny świat/ });
   const pips = page.locator('.world-pip');
-  const tiles = page.locator('.tile');
+  const tiles = page.locator('.trail .tile');
 
   // Mapa otwiera się na świecie, do którego gracz doszedł, na pierwszym nieprzeszłym poziomie.
   await expect(page.locator('.world-name')).toHaveText('Mechanus town');

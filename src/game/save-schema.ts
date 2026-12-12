@@ -1,6 +1,8 @@
 // Kształt zapisu gry (docs/ARCHITECTURE.md §6.2, ADR 0005). Zmiana kształtu wymaga podniesienia
 // SAVE_VERSION, migracji w save-migrations.ts i fixture w tests/fixtures/saves/.
 //
+// Wersja 6: ziarno losowania rywali na arenie (`arenaSeed`, ADR 0027). Migracja wylicza je
+// z treści starego zapisu, więc każdy gracz dostaje inne, ale stałe dla swojego zapisu.
 // Wersja 5: ten sam kształt co w wersji 4, ale runy to węzły drzewka run (ADR 0026): gracz
 // odblokowuje je żetonami za przejście poziomów. Dawne runy z nagród za poziomy znikają
 // w migracji; żetonów zapis nie trzyma, bo wynikają z przeszłych poziomów (runes.ts).
@@ -12,7 +14,7 @@
 // każdy z własnymi ulepszeniami i runami). W wersji 1 stan był trzymany per linia.
 import { z } from 'zod';
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 /** Liczba slotów składu; równa TEAM_SIZE symulacji. */
 export const SQUAD_SLOTS = 5;
@@ -48,6 +50,12 @@ export const saveSchema = z.strictObject({
   /** Id odblokowanych run drzewka, także tych włożonych; każda runa istnieje raz. */
   runes: z.array(z.string()),
   levels: z.record(z.string(), levelStateSchema),
+  /**
+   * Ziarno, z którego arena losuje rywali następnej walki (ADR 0027). Zmienia się przy wejściu
+   * do każdej walki na arenie, więc przeładowanie strony ani wyjście z walki nie zmienia rywali
+   * na innych i nie pozwala ich podejrzeć.
+   */
+  arenaSeed: z.number().int().min(0).max(0xffffffff),
   /** Id bohatera w każdym slocie składu albo null. */
   squad: z.array(z.number().int().positive().nullable()).length(SQUAD_SLOTS),
   settings: z.strictObject({

@@ -95,6 +95,17 @@ export function BookIcon() {
   );
 }
 
+/** Skrzyżowane miecze: arena. */
+export function ArenaIcon() {
+  return (
+    <svg class="icon icon-arena" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 3l11 11M20 3L9 14" fill="none" />
+      <path d="M13 16l3-3 3 3-3 3zM11 16l-3-3-3 3 3 3z" />
+      <path d="M17.5 17.5l3 3M6.5 17.5l-3 3" fill="none" />
+    </svg>
+  );
+}
+
 /** Metka z ceną: sklep. */
 export function TagIcon() {
   return (

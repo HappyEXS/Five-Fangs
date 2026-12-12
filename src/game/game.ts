@@ -4,7 +4,9 @@
 import { type Signal, signal } from '@preact/signals';
 import type { Language } from '../content/i18n/index.ts';
 import type { GameContent } from '../content/load.ts';
+import type { CompiledLevel } from '../content/load-progression.ts';
 import type { BattleSetup } from '../sim/types.ts';
+import { arenaLevel, nextArenaSeed } from './arena.ts';
 import { applyEvolve } from './evolution.ts';
 import { language } from './i18n.ts';
 import {
@@ -43,9 +45,11 @@ export type Scene =
   /**
    * `selected` to poziom, którego przeciwników i nagrody pokazuje mapa; null, gdy gra nie ma
    * poziomów. Może być zablokowany: mapa pokazuje wtedy, co czeka gracza, ale walki nie zacznie.
-   * Świat wybranego poziomu to świat, którego szlak i tło widać na mapie.
+   * Świat wybranego poziomu to świat, którego szlak i tło widać na mapie. `arena` – gracz
+   * wybrał arenę (ADR 0027): mapa zostaje przy świecie wybranego poziomu, ale tabliczka, scena
+   * i przycisk walki dotyczą areny.
    */
-  | { readonly name: 'map'; readonly selected: string | null }
+  | { readonly name: 'map'; readonly selected: string | null; readonly arena?: boolean }
   | { readonly name: 'squad' }
   /**
    * `line` to linia bohatera, której drzewo ewolucji pokazuje ekran (null, gdy gra nie ma
@@ -54,13 +58,19 @@ export type Scene =
   // `line` to id linii bohaterów albo szczepu wrogów, `form` wybrana forma albo postać.
   | { readonly name: 'heroes'; readonly line: string | null; readonly form: string | null }
   | { readonly name: 'shop' }
-  | { readonly name: 'battle'; readonly level: string }
+  /**
+   * Walka na poziomie `level`. Na arenie `level` to ARENA_ID, a `arena` to wylosowani przy
+   * wejściu rywale: scena niesie ich, bo zapis ma już ziarno następnej walki.
+   */
+  | { readonly name: 'battle'; readonly level: string; readonly arena?: CompiledLevel }
   | {
       readonly name: 'result';
       readonly level: string;
       readonly battle: BattleOutcome;
       /** Nagrody za wygraną; null po przegranej. */
       readonly rewards: Rewards | null;
+      /** Walka na arenie: jej rywale i świat, do którego wraca mapa. */
+      readonly arena?: CompiledLevel;
     };
 
 /**
@@ -92,6 +102,8 @@ export interface Game {
    * odbitym ostatni. Nieznany świat nic nie zmienia.
    */
   openWorld(world: string): void;
+  /** Wybiera na mapie arenę, zostając przy wskazanym świecie (domyślnie świecie postępu). */
+  openArena(world?: string): void;
   /**
    * Otwiera informacje o bohaterach na wskazanej linii i formie. Bez linii albo dla nieznanej
    * linii: pierwsza linia; bez formy albo dla formy spoza linii: jej forma bazowa. Zamiast linii
@@ -100,6 +112,11 @@ export interface Game {
   openHeroes(line?: string, form?: string): void;
   /** Zaczyna walkę bieżącym składem. False, gdy skład jest pusty albo poziom zablokowany. */
   startBattle(level: string): boolean;
+  /**
+   * Zaczyna walkę na arenie bieżącym składem: losuje rywali z ziarna w zapisie i od razu zapisuje
+   * ziarno następnej walki. `world` to świat, którego tło pokaże walka. False przy pustym składzie.
+   */
+  startArena(world: string): boolean;
   /** Kończy walkę: przy wygranej nalicza nagrody, zapisuje grę i pokazuje wynik. */
   finishBattle(level: string, battle: BattleOutcome): void;
 
@@ -122,6 +139,13 @@ export interface Game {
   resetProgress(): void;
 }
 
+/** Losowe ziarno areny dla nowej gry; poza symulacją losowość jest dozwolona (ADR 0027). */
+function randomSeed(): number {
+  const values = new Uint32Array(1);
+  globalThis.crypto?.getRandomValues(values);
+  return values[0] ?? 0;
+}
+
 export interface GameOptions {
   readonly content: GameContent;
   readonly storage: SaveStorage | null;
@@ -136,7 +160,7 @@ export function createGame(options: GameOptions): Game {
   const initial =
     loaded.kind === 'ok'
       ? reconcileSave(content, loaded.save)
-      : newSave(content, gameVersion, options.preferredLanguage);
+      : newSave(content, gameVersion, options.preferredLanguage, randomSeed());
 
   const save = signal<Save>(initial);
   const scene = signal<Scene>({ name: 'title' });
@@ -200,12 +224,39 @@ export function createGame(options: GameOptions): Game {
       const known = form !== undefined && shown.forms.has(form);
       scene.value = { name: 'heroes', line: shown.id, form: known ? form : shown.base };
     },
+    openArena(world) {
+      const shown = world ?? content.levels.get(currentLevel(content, save.value) ?? '')?.world;
+      const selected =
+        (shown === undefined ? null : worldEntryLevel(content, save.value, shown)) ??
+        currentLevel(content, save.value);
+      scene.value = { name: 'map', selected, arena: true };
+    },
     startBattle(level) {
       if (!isLevelUnlocked(content, save.value, level) || isSquadEmpty(save.value)) return false;
       scene.value = { name: 'battle', level };
       return true;
     },
+    startArena(world) {
+      if (isSquadEmpty(save.value)) return false;
+      const rivals = arenaLevel(content, save.value, world);
+      if (rivals === null) return false;
+      commit({ ...save.value, arenaSeed: nextArenaSeed(save.value.arenaSeed) });
+      scene.value = { name: 'battle', level: rivals.id, arena: rivals };
+      return true;
+    },
     finishBattle(level, battle) {
+      const current = scene.value;
+      const arena = current.name === 'battle' ? current.arena : undefined;
+      if (arena !== undefined) {
+        // Arena nie zalicza poziomu i nie daje żetonów: tylko złoto za wygraną.
+        const rewards: Rewards | null =
+          battle.outcome === 'win'
+            ? { firstClear: false, gold: arena.gold, runeToken: false, arena: true }
+            : null;
+        if (rewards !== null) commit({ ...save.value, gold: save.value.gold + rewards.gold });
+        scene.value = { name: 'result', level, battle, rewards, arena };
+        return;
+      }
       let rewards: Rewards | null = null;
       if (battle.outcome === 'win') {
         const won = applyVictory(content, save.value, level, battle.ticks);
@@ -248,7 +299,7 @@ export function createGame(options: GameOptions): Game {
       return 'ok';
     },
     resetProgress() {
-      commit(newSave(content, gameVersion, save.value.settings.lang));
+      commit(newSave(content, gameVersion, save.value.settings.lang, randomSeed()));
       openMap();
     },
   };

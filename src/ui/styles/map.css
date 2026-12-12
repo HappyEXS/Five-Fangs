@@ -428,3 +428,45 @@
     transition: none;
   }
 }
+
+/* Arena (ADR 0027): kafel w lewym dolnym rogu, pod linią podłogi, ten sam w każdym świecie.
+   Ma kształt tarczy, żeby nie mylił się z kaflami szlaku. */
+
+.arena-spot {
+  top: calc(var(--floor) + 4.6em);
+  left: 6.4%;
+}
+
+.tile-arena {
+  gap: 0.1em;
+  padding-top: 0.9em;
+  justify-items: center;
+}
+
+.tile-arena .icon {
+  position: static;
+  width: 1.6em;
+  height: 1.6em;
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.tile-arena .tile-name {
+  font: 400 1.2em / 1 var(--display);
+}
+
+.plaque-name-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+}
+
+.plaque-name-arena .info-btn {
+  font-size: 0.6em;
+}
+
+/* Rywal areny: przed walką widać tylko znak zapytania. */
+.unit-tag-unknown .unit-name {
+  font: 400 1.6em / 1 var(--display);
+}

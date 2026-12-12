@@ -61,3 +61,30 @@ describe('sceneBackdrop', () => {
     expect(sceneBackdrop(content, fresh, { name: 'map', selected: 'nie_ma' })).toBeNull();
   });
 });
+
+describe('sceneBackdrop na arenie', () => {
+  it('walka i wynik na arenie mają tło świata, z którego gracz wszedł', () => {
+    const arena = {
+      id: 'arena',
+      world: 'world_5',
+      index: -1,
+      enemies: [],
+      gold: 0,
+      runeToken: false,
+    };
+    expect(sceneBackdrop(content, fresh, { name: 'battle', level: 'arena', arena })).toBe('tower');
+    expect(
+      sceneBackdrop(content, fresh, {
+        name: 'result',
+        level: 'arena',
+        battle: BATTLE,
+        rewards: null,
+        arena,
+      }),
+    ).toBe('tower');
+    // Mapa z wybraną areną zostaje przy świecie wybranego poziomu.
+    expect(sceneBackdrop(content, fresh, { name: 'map', selected: 'w2_l1', arena: true })).toBe(
+      'mechanus',
+    );
+  });
+});

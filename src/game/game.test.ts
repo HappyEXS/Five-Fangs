@@ -325,3 +325,60 @@ describe('eksport, import i reset', () => {
     expect(game.save.value.settings.lang).toBe('pl');
   });
 });
+
+describe('arena', () => {
+  it('wybór areny zostawia mapę przy oglądanym świecie', () => {
+    const game = start();
+    game.openArena('world_3');
+    expect(game.scene.value).toEqual({ name: 'map', selected: 'w3_l1', arena: true });
+    // Bez świata: świat, do którego gracz doszedł.
+    game.openArena();
+    expect(game.scene.value).toEqual({ name: 'map', selected: 'w1_l1', arena: true });
+  });
+
+  it('wejście do walki losuje rywali i od razu zapisuje ziarno następnej walki', () => {
+    const { storage, items } = memory();
+    const game = start(storage);
+    const seed = game.save.value.arenaSeed;
+    expect(game.startArena('world_2')).toBe(true);
+    const scene = game.scene.value;
+    if (scene.name !== 'battle' || scene.arena === undefined) throw new Error('no arena battle');
+    expect(scene.level).toBe('arena');
+    expect(scene.arena.world).toBe('world_2');
+    expect(scene.arena.enemies.length).toBeGreaterThan(0);
+    expect(game.save.value.arenaSeed).not.toBe(seed);
+    const stored = decodeSave(items.get(SAVE_KEY) ?? '');
+    expect(stored.kind === 'ok' && stored.save.arenaSeed).toBe(game.save.value.arenaSeed);
+  });
+
+  it('wygrana daje złoto areny bez zaliczania poziomu; przegrana nic', () => {
+    const game = start();
+    game.startArena('world_1');
+    const scene = game.scene.value;
+    if (scene.name !== 'battle' || scene.arena === undefined) throw new Error('no arena battle');
+    const arena = scene.arena;
+    game.finishBattle('arena', WIN);
+    expect(game.save.value.gold).toBe(FIRST);
+    expect(game.save.value.levels).toEqual({});
+    expect(game.scene.value).toEqual({
+      name: 'result',
+      level: 'arena',
+      battle: WIN,
+      rewards: { firstClear: false, gold: FIRST, runeToken: false, arena: true },
+      arena,
+    });
+    game.startArena('world_1');
+    game.finishBattle('arena', LOSS);
+    expect(game.save.value.gold).toBe(FIRST);
+    expect(game.scene.value).toMatchObject({ name: 'result', rewards: null });
+  });
+
+  it('pusty skład nie wchodzi na arenę i nie zużywa ziarna', () => {
+    const game = start();
+    game.removeFromSquad(0);
+    game.removeFromSquad(1);
+    const seed = game.save.value.arenaSeed;
+    expect(game.startArena('world_1')).toBe(false);
+    expect(game.save.value.arenaSeed).toBe(seed);
+  });
+});

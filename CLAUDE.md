@@ -66,7 +66,7 @@ Granice są sprawdzane w CI (`pnpm deps:check`). Nie omijaj ich; jeśli są niew
 
 - Musi działać w Node bez DOM. Zero importów z `render`, `ui`, `game`.
 - Stały krok 30 Hz. Czas wyłącznie w **całkowitych tickach**. Konwersja „na sekundę” → „na tick” tylko w kompilacji treści.
-- **Sim nie używa losowości** (ADR 0002). Zakaz: `Math.random`, `Date.now`, `performance.now`. RNG z `core` służy tylko efektom kosmetycznym w `render`.
+- **Sim nie używa losowości** (ADR 0002). Zakaz: `Math.random`, `Date.now`, `performance.now`. RNG z `core` służy tylko efektom kosmetycznym w `render` i losowaniu rywali areny w `game` przed walką, z ziarnem w zapisie (ADR 0027).
 - Stan wyłącznie w liczbach całkowitych w tablicach typowanych: pozycje i zasięgi w podjednostkach (1 jednostka świata = 256), HP i obrażenia jako inty.
 - Zakaz funkcji przestępnych (`Math.sin/cos/tan/exp/log/pow`, `**` z niecałkowitym wykładnikiem). Dozwolone: `+ - * /` z jawnym zaokrągleniem, `abs`, `min`, `max`, `floor`, `ceil`, `round`, `trunc`, `Math.imul`.
 - Iteracja w stałej kolejności (po `unitId`). Remisy rozstrzygane jawnie (niższe id).
