@@ -284,6 +284,13 @@
   letter-spacing: 0.03em;
 }
 
+.title-battles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 700;
+}
+
 .title-version {
   position: absolute;
   right: 1.6%;
@@ -310,6 +317,10 @@
 .hud-time {
   font-size: 1.1em;
   font-weight: 700;
+}
+
+.hud-level .battle-count {
+  font-size: 1em;
 }
 
 .hud-controls {

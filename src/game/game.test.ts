@@ -382,3 +382,40 @@ describe('arena', () => {
     expect(game.save.value.arenaSeed).toBe(seed);
   });
 });
+
+describe('licznik rozegranych walk (ADR 0028)', () => {
+  it('liczy każde wejście do walki: poziom, powtórkę, przegraną, wyjście i arenę', () => {
+    const { storage, items } = memory();
+    const game = start(storage);
+    expect(game.save.value.battles).toBe(0);
+    game.startBattle('w1_l1');
+    expect(game.save.value.battles).toBe(1);
+    game.finishBattle('w1_l1', LOSS);
+    // Wyjście w trakcie walki nie cofa licznika: walka liczy się już przy wejściu.
+    game.startBattle('w1_l1');
+    game.openMap();
+    game.startBattle('w1_l1');
+    game.finishBattle('w1_l1', WIN);
+    game.startBattle('w1_l1');
+    game.finishBattle('w1_l1', WIN);
+    game.startArena('world_1');
+    game.finishBattle('arena', LOSS);
+    expect(game.save.value.battles).toBe(5);
+    const stored = decodeSave(items.get(SAVE_KEY) ?? '');
+    expect(stored.kind === 'ok' && stored.save.battles).toBe(5);
+  });
+
+  it('nie liczy walki, która się nie zaczęła, a nowa gra zaczyna od zera', () => {
+    const game = start();
+    expect(game.startBattle('w1_l2')).toBe(false);
+    game.removeFromSquad(0);
+    game.removeFromSquad(1);
+    expect(game.startBattle('w1_l1')).toBe(false);
+    expect(game.startArena('world_1')).toBe(false);
+    expect(game.save.value.battles).toBe(0);
+    game.resetProgress();
+    game.startBattle('w1_l1');
+    game.resetProgress();
+    expect(game.save.value.battles).toBe(0);
+  });
+});

@@ -185,6 +185,19 @@
   font-weight: 800;
 }
 
+/* Licznik rozegranych walk: mniejszy od sakiewki, bo to wynik, nie zasób do wydania. */
+.battle-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 1.1em;
+  font-weight: 800;
+}
+
+.icon-tally {
+  fill: none;
+}
+
 .gold-amount {
   display: inline-flex;
   align-items: center;

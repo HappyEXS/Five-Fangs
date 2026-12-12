@@ -50,6 +50,7 @@ export function newSave(
     runes: [],
     levels: {},
     arenaSeed,
+    battles: 0,
     settings: { lang, battleSpeed: 1 },
   };
 }

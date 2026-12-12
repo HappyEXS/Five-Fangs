@@ -110,11 +110,14 @@ export interface Game {
    * można podać szczep wrogów (np. Akronix) i jedną z jego postaci; bez postaci: pierwsza z nich.
    */
   openHeroes(line?: string, form?: string): void;
-  /** Zaczyna walkę bieżącym składem. False, gdy skład jest pusty albo poziom zablokowany. */
+  /**
+   * Zaczyna walkę bieżącym składem i od razu liczy ją w licznik rozegranych walk (ADR 0028).
+   * False, gdy skład jest pusty albo poziom zablokowany.
+   */
   startBattle(level: string): boolean;
   /**
    * Zaczyna walkę na arenie bieżącym składem: losuje rywali z ziarna w zapisie i od razu zapisuje
-   * ziarno następnej walki. `world` to świat, którego tło pokaże walka. False przy pustym składzie.
+   * ziarno następnej walki; walka wchodzi do licznika jak każda inna. `world` to świat, którego tło pokaże walka. False przy pustym składzie.
    */
   startArena(world: string): boolean;
   /** Kończy walkę: przy wygranej nalicza nagrody, zapisuje grę i pokazuje wynik. */
@@ -233,6 +236,7 @@ export function createGame(options: GameOptions): Game {
     },
     startBattle(level) {
       if (!isLevelUnlocked(content, save.value, level) || isSquadEmpty(save.value)) return false;
+      commit({ ...save.value, battles: save.value.battles + 1 });
       scene.value = { name: 'battle', level };
       return true;
     },
@@ -240,7 +244,11 @@ export function createGame(options: GameOptions): Game {
       if (isSquadEmpty(save.value)) return false;
       const rivals = arenaLevel(content, save.value, world);
       if (rivals === null) return false;
-      commit({ ...save.value, arenaSeed: nextArenaSeed(save.value.arenaSeed) });
+      commit({
+        ...save.value,
+        arenaSeed: nextArenaSeed(save.value.arenaSeed),
+        battles: save.value.battles + 1,
+      });
       scene.value = { name: 'battle', level: rivals.id, arena: rivals };
       return true;
     },

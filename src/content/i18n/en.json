@@ -5,6 +5,7 @@
   "common.cancel": "Cancel",
   "common.ok": "OK",
   "common.gold": "Gold: {gold}",
+  "common.battles": "Battles played: {count}",
   "settings.language": "Language",
   "language.pl": "Polski",
   "language.en": "English",

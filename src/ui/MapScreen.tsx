@@ -19,7 +19,7 @@ import { runeTokens } from '../game/runes.ts';
 import { SQUAD_SLOTS } from '../game/save-schema.ts';
 import { stageFraction } from '../game/stage-geometry.ts';
 import { formatBattleTime } from '../game/stats.ts';
-import { Gold, Purse, unitName } from './common.tsx';
+import { BattleCount, Gold, Purse, unitName } from './common.tsx';
 import type { Gate } from './gate.ts';
 import { InfoButton } from './InfoButton.tsx';
 import { ArenaIcon, BookIcon, FangMark, Gear, RuneMark, SquadIcon, TagIcon } from './icons.tsx';
@@ -136,6 +136,7 @@ export function MapScreen(props: {
         <h1 class="wordmark">{t('app.title')}</h1>
       </header>
       <div class="corner-purse">
+        <BattleCount game={game} />
         <Purse game={game} />
       </div>
 

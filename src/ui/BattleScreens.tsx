@@ -1,5 +1,6 @@
 // HUD walki i arkusz wyniku. W walce gracz może tylko wstrzymać, zmienić prędkość albo wyjść;
-// w dolnych rogach widzi miniaturki postaci, które jeszcze żyją: swoje z lewej, wroga z prawej.
+// w dolnych rogach widzi miniaturki postaci, które jeszcze żyją: swoje z lewej, wroga z prawej,
+// a pod nazwą poziomu licznik rozegranych walk (ADR 0028), z tą walką włącznie.
 // Po walce widzi nagrody i jednym przyciskiem wraca na mapę.
 import { useEffect, useRef } from 'preact/hooks';
 import { levelNameKey } from '../content/i18n/keys.ts';
@@ -10,7 +11,7 @@ import { t, tName } from '../game/i18n.ts';
 import type { Rewards } from '../game/progress.ts';
 import type { BattleSpeed } from '../game/save-schema.ts';
 import { formatBattleTime } from '../game/stats.ts';
-import { formatNumber, unitName } from './common.tsx';
+import { BattleCount, formatNumber, unitName } from './common.tsx';
 import type { Gate } from './gate.ts';
 import { Coin, FangMark, RuneMark } from './icons.tsx';
 import { Portrait } from './Portrait.tsx';
@@ -76,6 +77,7 @@ export function BattleHud(props: {
               })
             : t('battle.loading')}
         </p>
+        <BattleCount game={game} />
       </header>
       <div class="hud-controls">
         <button type="button" class="btn" aria-pressed={paused} onClick={stage.togglePause}>

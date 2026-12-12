@@ -15,6 +15,8 @@ Gra otwiera się **ekranem startowym** z przyciskiem „Graj”. Ekranem główn
 
 W walce **nie ma losowości**: ten sam skład na tym samym poziomie zawsze daje ten sam wynik. Gra jest więc bliższa łamigłówce: przegrana oznacza, że trzeba zmienić skład, ustawienie, runy albo ulepszyć bohaterów.
 
+**Licznik rozegranych walk** (od 2026-12-12, ADR 0028) jest wynikiem gracza: im mniej walk, tym lepiej. Liczy się każde wejście do walki, także powtórka, przegrana, arena i walka przerwana przyciskiem „Wyjdź”. Licznik widać zawsze: przy złocie na mapie i na ekranach z nagłówkiem, w walce i na ekranie startowym przy zapisanej grze. Nie zmienia nagród ani trudności. Stare zapisy zaczynają go od zera.
+
 ## 2. Pole walki
 
 - Jednowymiarowe: jednostka ma tylko pozycję `x` na osi o szerokości 1000 jednostek świata. Oś Y istnieje wyłącznie w rendererze.

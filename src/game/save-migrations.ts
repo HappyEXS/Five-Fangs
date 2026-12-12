@@ -139,10 +139,19 @@ function addArenaSeed(save: Record<string, unknown>): Record<string, unknown> {
   return { ...save, saveVersion: 6, arenaSeed: hash >>> 0 };
 }
 
+/**
+ * v6 → v7: licznik rozegranych walk (ADR 0028). Starsze wersje gry walk nie liczyły; autor gry
+ * zdecydował, że stare zapisy zaczynają od zera.
+ */
+function addBattleCount(save: Record<string, unknown>): Record<string, unknown> {
+  return { ...save, saveVersion: 7, battles: 0 };
+}
+
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: linesToHeroes,
   2: formIndexToUnit,
   3: mergeHumanLines,
   4: dropRewardRunes,
   5: addArenaSeed,
+  6: addBattleCount,
 };
