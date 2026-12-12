@@ -48,7 +48,7 @@ Pomiar skryptem balansu (skład odniesienia za złoto zdobyte do danego miejsca,
 
 ### Interfejs
 
-- Kafel „Arena” w kształcie tarczy w lewym dolnym rogu mapy, pod linią podłogi, ten sam w każdym świecie. Wybór areny zostawia mapę przy oglądanym świecie (`Scene` mapy ma flagę `arena`), a walka i wynik mają tło tego świata.
+- Kafel „Arena” w kształcie tarczy w lewym dolnym rogu mapy, pod linią podłogi, ten sam w każdym świecie. Na prośbę autora (2026-12-12) kafel jest czerwony, żeby odróżniał się od papierowych kafli poziomów (wybrany jest nagietkowy jak każdy wybrany kafel), a w jego prawym górnym rogu plakietka pokazuje nagrodę w złocie. Wybór areny zostawia mapę przy oglądanym świecie (`Scene` mapy ma flagę `arena`), a walka i wynik mają tło tego świata.
 - Tabliczka podaje nazwę i nagrodę, zasady są pod przyciskiem „i”. Na scenie stoi skład gracza, a pod miejscami rywali znaki zapytania (tyle, ilu rywali będzie).
 - Wynik walki i „Wyjdź” wracają na mapę z wybraną areną.
 

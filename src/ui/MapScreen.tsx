@@ -19,10 +19,19 @@ import { runeTokens } from '../game/runes.ts';
 import { SQUAD_SLOTS } from '../game/save-schema.ts';
 import { stageFraction } from '../game/stage-geometry.ts';
 import { formatBattleTime } from '../game/stats.ts';
-import { BattleCount, Gold, Purse, unitName } from './common.tsx';
+import { BattleCount, formatNumber, Gold, Purse, unitName } from './common.tsx';
 import type { Gate } from './gate.ts';
 import { InfoButton } from './InfoButton.tsx';
-import { ArenaIcon, BookIcon, FangMark, Gear, RuneMark, SquadIcon, TagIcon } from './icons.tsx';
+import {
+  ArenaIcon,
+  BookIcon,
+  Coin,
+  FangMark,
+  Gear,
+  RuneMark,
+  SquadIcon,
+  TagIcon,
+} from './icons.tsx';
 import { Trail } from './MapTrail.tsx';
 import { Settings } from './Settings.tsx';
 import { WorldArrow, WorldHead } from './WorldNav.tsx';
@@ -79,7 +88,12 @@ function ArenaPlaque(props: { game: Game }) {
 }
 
 /** Kafel areny w rogu mapy: ten sam w każdym świecie, wybiera arenę w oglądanym świecie. */
+/**
+ * Kafel areny: czerwony, żeby odróżniał się od papierowych kafli poziomów, z nagrodą w rogu.
+ * Nagrodę podaje też tabliczka, więc plakietka jest ukryta przed czytnikami ekranu.
+ */
 function ArenaTile(props: { game: Game; world: string | undefined; selected: boolean }) {
+  const reward = arenaReward(props.game.content, props.game.save.value);
   return (
     <div class="tile-spot arena-spot">
       <button
@@ -95,6 +109,10 @@ function ArenaTile(props: { game: Game; world: string | undefined; selected: boo
         </svg>
         <ArenaIcon />
         <span class="tile-name">{t('arena.name')}</span>
+        <span class="tile-reward" aria-hidden="true" data-gold={reward}>
+          <Coin />
+          {formatNumber(reward)}
+        </span>
       </button>
     </div>
   );

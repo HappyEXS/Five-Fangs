@@ -517,7 +517,7 @@ Zestaw cech jest **zamknięty**: każda cecha to wariant w schemacie danych plus
 
 Pomysł i reguły od autora gry (2026-12-12, ADR 0027):
 
-- Dodatkowy poziom do zdobywania złota, **ten sam w każdym świecie**: kafel „Arena” w lewym dolnym rogu mapy. Dostępny od początku gry.
+- Dodatkowy poziom do zdobywania złota, **ten sam w każdym świecie**: czerwony kafel „Arena” w lewym dolnym rogu mapy, z nagrodą w rogu kafla. Dostępny od początku gry.
 - **Rywale zmieniają się po każdej walce** i nie widać ich przed walką: na mapie pod ich miejscami stoją znaki zapytania.
 - **Rywale pochodzą ze światów, do których gracz doszedł** (postacie stojące na ich poziomach), bez Axinów.
 - **Siła rywali zależy od postępu na mapie:** gra porównuje ich symulacją z ostatnim przeszłym zwykłym poziomem (przed pierwszą wygraną z pierwszym poziomem) i daje im najwyższą siłę, przy której wrogowie tamtego poziomu jeszcze wygrywają. Arena jest więc odrobinę łatwiejsza od poziomu, który gracz już pokonał. Rywali jest tylu, ilu wrogów na tamtym poziomie.

@@ -38,7 +38,7 @@ test('arena: kafel w każdym świecie, ukryci rywale, złoto za wygraną bez zal
 
   // Kafel areny stoi w każdym świecie, także w tym, do którego gracz jeszcze nie doszedł.
   const tile = page.locator('[data-level="arena"]');
-  await expect(tile).toHaveText('Arena');
+  await expect(tile.locator('.tile-name')).toHaveText('Arena');
   await page.getByRole('button', { name: /^Następny świat/ }).click();
   await expect(page.locator('.world-name')).toHaveText('Mechanus town');
   await expect(tile).toBeVisible();
@@ -54,6 +54,8 @@ test('arena: kafel w każdym świecie, ukryci rywale, złoto za wygraną bez zal
     (await plaque.locator('.gold-amount').textContent())?.replace(/\D/g, '') ?? '0',
   );
   expect(reward).toBeGreaterThan(0);
+  // Ta sama nagroda stoi w rogu kafla.
+  await expect(tile.locator('.tile-reward')).toHaveAttribute('data-gold', String(reward));
   await expect(page.locator('.unit-tag-unknown')).toHaveCount(2);
   await expect(page.locator('.unit-tag-enemy .unit-level')).toHaveCount(0);
   await plaque.getByRole('button', { name: 'Informacje: Arena' }).click();
