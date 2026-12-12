@@ -46,23 +46,17 @@
   {
     "id": "w6_l5",
     "enemies": [
-      { "slot": 0, "unit": "axin_1", "level": 5 },
-      { "slot": 1, "unit": "axin_2", "level": 4 },
-      { "slot": 2, "unit": "kaisarix", "level": 6 },
-      { "slot": 3, "unit": "hornix", "level": 4 },
-      { "slot": 4, "unit": "poisonix", "level": 6 }
+      { "slot": 0, "unit": "axin_3", "level": 0 },
+      { "slot": 1, "unit": "axin_2", "level": 0 },
+      { "slot": 2, "unit": "axin_1", "level": 1 },
+      { "slot": 3, "unit": "hornix", "level": 0 },
+      { "slot": 4, "unit": "poisonix", "level": 2 }
     ],
     "rewards": { "gold": 4300, "runeToken": true }
   },
   {
     "id": "w6_l6",
-    "enemies": [
-      { "slot": 0, "unit": "axin_3", "level": 1 },
-      { "slot": 1, "unit": "axin_2", "level": 3 },
-      { "slot": 2, "unit": "axin_1", "level": 1 },
-      { "slot": 3, "unit": "kaisarix", "level": 1 },
-      { "slot": 4, "unit": "poisonix", "level": 3 }
-    ],
+    "enemies": [{ "slot": 2, "unit": "dominix", "level": 0 }],
     "rewards": { "gold": 4500 }
   }
 ]

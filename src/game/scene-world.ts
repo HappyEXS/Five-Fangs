@@ -1,9 +1,10 @@
 // Który świat widać na scenie: od niego zależy tło (ADR 0022). Mapa pokazuje świat wybranego
 // poziomu, walka i jej wynik świat swojego poziomu, ekran startowy świat, do którego gracz
-// doszedł. Pozostałe ekrany (skład, sklep, bohaterowie) nie mają własnego świata: zostaje na
+// doszedł, a napisy końcowe świat ostatniego poziomu. Pozostałe ekrany (skład, sklep, bohaterowie) nie mają własnego świata: zostaje na
 // nich tło ekranu, z którego gracz przyszedł.
 import type { GameContent } from '../content/load.ts';
 import type { BackdropId } from '../content/schema-progression.ts';
+import { finalLevel } from './finale.ts';
 import type { Scene } from './game.ts';
 import { currentLevel } from './progress.ts';
 import type { Save } from './save-schema.ts';
@@ -18,6 +19,8 @@ function sceneLevel(content: GameContent, save: Save, scene: Scene): string | nu
       return scene.level;
     case 'title':
       return currentLevel(content, save);
+    case 'credits':
+      return finalLevel(content);
     default:
       return null;
   }

@@ -419,3 +419,21 @@ describe('licznik rozegranych walk (ADR 0028)', () => {
     expect(game.save.value.battles).toBe(0);
   });
 });
+
+describe('koniec gry (ADR 0029)', () => {
+  it('napisy końcowe otwierają się dopiero po przejściu ostatniego poziomu', () => {
+    const game = start();
+    game.openCredits();
+    expect(game.scene.value.name).toBe('title');
+    const levels: Record<string, { cleared: boolean; bestTicks: number }> = {};
+    for (const id of content.worlds.flatMap((world) => world.levels)) {
+      levels[id] = { cleared: true, bestTicks: 500 };
+    }
+    const { storage } = memory({
+      [SAVE_KEY]: JSON.stringify({ ...game.save.value, levels }),
+    });
+    const done = start(storage);
+    done.openCredits();
+    expect(done.scene.value).toEqual({ name: 'credits' });
+  });
+});

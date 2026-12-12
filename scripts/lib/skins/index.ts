@@ -4,6 +4,7 @@
 // równa się id jednostki.
 import type { PlaceholderSprite } from '../part-spec.ts';
 import { axin1Parts, axin2Parts, axin3Parts } from './akronix/axins.ts';
+import { dominixParts } from './akronix/dominix.ts';
 import { akronixFx } from './akronix/fx.ts';
 import { hornixParts } from './akronix/hornix.ts';
 import { kaisarixParts } from './akronix/kaisarix.ts';
@@ -100,6 +101,8 @@ const TRIBES: Readonly<Record<string, readonly (readonly [string, Parts])[]>> = 
     ['axin_1', axin1Parts],
     ['axin_2', axin2Parts],
     ['axin_3', axin3Parts],
+    // Boss finałowy spoza pocztu szczepu, w jego barwach.
+    ['dominix', dominixParts],
   ],
 };
 

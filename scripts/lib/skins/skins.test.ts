@@ -68,7 +68,7 @@ describe('skórki szczepów', () => {
         'sprout',
       ],
       robots: ['bot', 'egzo_bot', 'holo_bot', 'thermobot', 'ax_bot', 'whirl_bot', 'titan_bot'],
-      // Szczep wrogów bez ewolucji: postacie w kolejności siły, na końcu trzej bossowie.
+      // Szczep wrogów bez ewolucji: postacie w kolejności siły, trzej bossowie i Władca Akronix.
       akronix: [
         'bowix',
         'assasinix',
@@ -80,6 +80,7 @@ describe('skórki szczepów', () => {
         'axin_1',
         'axin_2',
         'axin_3',
+        'dominix',
       ],
     });
   });

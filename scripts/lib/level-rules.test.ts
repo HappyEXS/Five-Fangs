@@ -2,6 +2,7 @@
 // i 0026), sprawdzane na treści gry. Test nie przypina liczb poziomów: pilnuje zasad, które mają przetrwać strojenie.
 import { describe, expect, it, vi } from 'vitest';
 import { requireContent } from '../../src/content/load.ts';
+import { finalLevel, isSoloBoss } from '../../src/game/finale.ts';
 import { goldBefore, levelOrder, runBalance } from './balance.ts';
 import { squadForGold, squadLabel } from './reference-plan.ts';
 import { loadReference } from './reference-squads.ts';
@@ -23,7 +24,12 @@ const worlds = content.worlds.map((world) =>
   }),
 );
 const akronix = content.enemyTribes.get('akronix')?.members.map((member) => member.unit) ?? [];
-const isAkronix = (unit: string): boolean => akronix.includes(unit);
+// Ostatni poziom to pojedynek z bossem finałowym spoza szczepów (ADR 0029): jedyny wyjątek od
+// liczby wrogów i ustawienia od frontu. Władca Akronix prowadzi szczep, choć nie ma go w poczcie.
+const FINAL = finalLevel(content);
+const finalBoss = content.levels.get(FINAL ?? '')?.enemies[0]?.unit ?? '';
+const regularLevels = levels.filter((level) => level.id !== FINAL);
+const isAkronix = (unit: string): boolean => akronix.includes(unit) || unit === finalBoss;
 
 describe('nagrody', () => {
   const total = goldBefore(content).at(-1) ?? 0;
@@ -113,7 +119,7 @@ describe('drzewko run', () => {
 describe('przeciwnicy', () => {
   it('dwa pierwsze poziomy gry mają po dwóch wrogów, pozostałe od trzech do pięciu', () => {
     expect(levels.slice(0, 2).map((level) => level.enemies.length)).toEqual([2, 2]);
-    for (const level of levels.slice(2)) {
+    for (const level of regularLevels.slice(2)) {
       expect(level.enemies.length, level.id).toBeGreaterThanOrEqual(3);
       expect(level.enemies.length, level.id).toBeLessThanOrEqual(5);
     }
@@ -133,8 +139,21 @@ describe('przeciwnicy', () => {
     }
   });
 
+  it('ostatni poziom to sam boss finałowy spoza szczepów, na środku pozycji wroga', () => {
+    expect(FINAL).toBe('w6_l6');
+    expect(content.levels.get(FINAL ?? '')?.enemies).toEqual([
+      { slot: 2, unit: 'dominix', level: 0 },
+    ]);
+    expect(isSoloBoss(content, finalBoss)).toBe(true);
+    // Nigdzie indziej go nie ma, a pozostałe postacie na poziomach należą do szczepów.
+    for (const level of regularLevels) {
+      for (const enemy of level.enemies)
+        expect(isSoloBoss(content, enemy.unit), level.id).toBe(false);
+    }
+  });
+
   it('wrogowie stoją od frontu bez dziur', () => {
-    for (const level of levels) {
+    for (const level of regularLevels) {
       expect(
         level.enemies.map((enemy) => enemy.slot),
         level.id,
@@ -179,13 +198,14 @@ describe('Akronix', () => {
     expect(citadel.every((enemy) => isAkronix(enemy.unit))).toBe(true);
   });
 
-  it('Axiny kończą światy 3, 4 i 5, a w finale stają wszyscy trzej', () => {
-    const boss = (world: number): string[] =>
-      (worlds[world]?.[5]?.enemies ?? []).map((enemy) => enemy.unit);
-    expect(boss(2)).toContain('axin_1');
-    expect(boss(3)).toContain('axin_2');
-    expect(boss(4)).toContain('axin_3');
-    expect(boss(5)).toEqual(expect.arrayContaining(['axin_1', 'axin_2', 'axin_3']));
+  it('Axiny kończą światy 3, 4 i 5, a przed Władcą stają wszyscy trzej', () => {
+    const units = (world: number, level: number): string[] =>
+      (worlds[world]?.[level]?.enemies ?? []).map((enemy) => enemy.unit);
+    expect(units(2, 5)).toContain('axin_1');
+    expect(units(3, 5)).toContain('axin_2');
+    expect(units(4, 5)).toContain('axin_3');
+    expect(units(5, 4)).toEqual(expect.arrayContaining(['axin_1', 'axin_2', 'axin_3']));
+    expect(units(5, 5)).toEqual(['dominix']);
     // Wcześniej żaden Axin się nie pokazuje.
     expect(firstSeen('axin_1')).toBe(17);
   });

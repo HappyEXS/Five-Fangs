@@ -563,13 +563,27 @@ Skład odniesienia (§7, „Balans poziomów i nagród”) wygrywa arenę w 31�
 
 `level` wroga skaluje `maxHp` i `attack` tak samo jak ulepszenia bohatera: +10% wartości bazowej na poziom (wyjściowo, `upgradePercent` w `progression.json`), z zaokrągleniem w dół. Mapa pokazuje go tak samo jak ulepszenia bohatera, jako „+N” przy nazwie; wróg na poziomie 0 nie ma oznaczenia.
 
+### Boss finałowy i napisy końcowe
+
+Pomysł i decyzje autora gry (2026-12-12, ADR 0029):
+
+- **Dominix, Władca Akronix**, stoi sam na ostatnim poziomie („Tron Axinów”). Prowadzi szczep, ale nie należy do jego pocztu, więc **nie ma go w zakładce Bohaterowie**, a arena go nie losuje. Wygląd: czarna zbroja z kolcami, korona z kolców, czerwona przepaska z żarzącym się okiem, wielka podarta peleryna i dwuręczny miecz z żarzącą się bruzdą.
+- **Zdecydowanie większy od pozostałych:** skala 2,2 (największy Axin 1,5, zwykłe postacie ok. 1,4).
+- **Ciężki wojownik z istniejących cech:**
+
+| Jednostka | `maxHp` | `attack` | `moveSpeed` | Tempo ataków | `range` | `knockback` | Typ ataku i cechy |
+|---|---|---|---|---|---|---|---|
+| Dominix (melee, boss finałowy) | 8000 | 200 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 70, `enrage` poniżej 50% życia: +50% ataku |
+
+- **Napisy końcowe** po pierwszym pokonaniu Dominixa: wynik walki ma dodatkowy wiersz „Władca Akronix upadł. Wszystkie światy są wolne.”, a OK otwiera napisy. Przewijają się jak w filmie nad składem gracza w odbitej Cytadeli: epilog, wynik gracza (rozegrane walki i suma najlepszych czasów), twórca gry i podziękowanie. „Pomiń” od razu przenosi do ostatniej planszy z przyciskiem powrotu na mapę. Po przejściu gry napisy są też w ustawieniach.
+
 ### Balans poziomów i nagród (2026-10-07)
 
 Decyzje autora gry (ADR 0025):
 
 - **Złoto:** cała gra daje za pierwsze przejścia ok. 60 000, czyli na dziesięciu maksymalnie rozwiniętych bohaterów (komplet jednej piątki to 31 600); w pierwszych światach mniej, w dalszych więcej.
-- **Liczba wrogów:** od trzech do pięciu na poziom, od świata 3 zwykle pięciu. Wyjątek: dwa pierwsze poziomy gry mają po dwóch, bo dwaj bohaterowie startowi nie pokonują trzech nawet najsłabszych wrogów.
-- **Akronix** pojawiają się w każdym świecie, raz na jakiś czas, w kolejności swojego pocztu. Axin 1 kończy świat 3, Axin 2 świat 4, Axin 3 świat 5, a w świecie 6 wracają wszyscy trzej. Finałowego bossa gry autor zaprojektuje później; do tego czasu w finale stoją trzej Axiny.
+- **Liczba wrogów:** od trzech do pięciu na poziom, od świata 3 zwykle pięciu. Wyjątki: dwa pierwsze poziomy gry mają po dwóch, bo dwaj bohaterowie startowi nie pokonują trzech nawet najsłabszych wrogów, a na ostatnim stoi sam boss finałowy.
+- **Akronix** pojawiają się w każdym świecie, raz na jakiś czas, w kolejności swojego pocztu. Axin 1 kończy świat 3, Axin 2 świat 4, Axin 3 świat 5, a w świecie 6 wracają wszyscy trzej na przedostatnim poziomie. Ostatni poziom gry to **boss finałowy, Dominix, Władca Akronix** (2026-12-12, ADR 0029): sam, bez obstawy.
 - **Trudność: wymagająco.** Zwykłe poziomy bez zapasu, a bossowie wymagają run albo powtórzenia wcześniejszych poziomów dla złota.
 
 Jak to jest policzone:
@@ -658,8 +672,8 @@ Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poz
 | Koszary | Defenix +18, Defenix +19, Katanix +18, Katanix +19, Poisonix +19 | 3400 | tak | 5 × C4, runy: 10 |
 | Pracownia trucizn | Kaisarix +10, Hornix +11, Defenix +12, Poisonix +12, Poisonix +12 | 3700 |  | 5 × C4, runy: 11 |
 | Stajnie bestii | Kaisarix +10, Kaisarix +12, Hornix +11, Hornix +11, Poisonix +10 | 4000 |  | 5 × C4, runy: 11 |
-| Sala wojenna | Axin 1 +5, Axin 2 +4, Kaisarix +6, Hornix +4, Poisonix +6 | 4300 | tak | 5 × C4, runy: 11 |
-| Tron Axinów (boss) | Axin 3 +1, Axin 2 +3, Axin 1 +1, Kaisarix +1, Poisonix +3 | 4500 |  | 5 × C4, runy: 12 |
+| Sala wojenna | Axin 3, Axin 2, Axin 1 +1, Hornix, Poisonix +2 | 4300 | tak | 5 × C4, runy: 11 |
+| Tron Axinów (boss) | Dominix (sam, w środku pozycji wroga) | 4500 |  | 5 × C4, runy: 12 |
 
 Co warto wiedzieć:
 
@@ -694,7 +708,7 @@ Do rozstrzygnięcia z autorem gry; do tego czasu nie zgadujemy.
 | Drzewko run | System i cztery kierunki od autora (2026-10-07, §5.3, ADR 0026). Wartości run ustawił autor 2026-10-08. Do jego oceny: sześć run w kierunku przy dwunastu żetonach i to, że wyboru nie da się cofnąć. „Szybkość” jest odczytana jako szybkość ruchu, nie tempo ataków |
 | Odrzut i szybkość jako kierunki | W obecnych regułach walki nie są zwykłą siłą: pomagają w jednych walkach, szkodzą w innych (§5.3). Odrzut jest przy tym bardzo mocny w Cytadeli (§7). Do decyzji, czy tak ma zostać, czy runy tych kierunków mają działać inaczej (np. sam opór przed odrzutem) |
 | Siła run | Wartości płaskie ważą dużo, zwłaszcza u ludzi. Bossowie są strojeni tak, żeby run wymagać, a na zwykłych poziomach runy życia i ataku dają duży margines (skład odniesienia kończy wtedy zwykle z 20–33% życia zamiast z ok. 8%). Do decyzji, czy mają zostać tak mocne |
-| Finałowy boss gry | Autor zaprojektuje go później; do tego czasu w „Tronie Axinów” stoją trzej Axiny z Kaisarixem i Poisonixem |
+| Boss finałowy i napisy | Pomysł i decyzje od autora (2026-12-12, ADR 0029). Do jego oceny: nazwa „Dominix”, wygląd, liczby (8000 życia, atak 200, tarcza 20%), treść epilogu i podpis twórcy „HappyEXS” |
 | Podpowiedź na początek gry | Pierwsza nagroda jest pomyślana na trzeciego bohatera; kto wyda ją na ulepszenia, utknie na drugim poziomie. Do rozwiązania przy wprowadzeniu do gry (M6) |
 | Koszty ulepszeń i ewolucji | Reguły od autora (2026-10-07): stała cena ulepszenia, ewolucja droższa, ceny rosną ze stopniem. Liczby (50 / 200 / 800 i 400 / 1600) to propozycja wykonawcy, do oceny autora i do balansu (§5.2, ADR 0023) |
 | Sześć światów: nazwy, tła, przeciwnicy | Światy i motyw od autora (2026-10-07); w grze jest sześć światów z tłami, szlakami i nazwami poziomów (§7). Do oceny autora: nazwy „Zamek” i „Cytadela Akronix”, nazwy 36 poziomów, wygląd teł, podgląd zablokowanych poziomów. Przeciwnicy i nagrody są zbalansowane od 2026-10-07 (§7, ADR 0025); rozkład nagród, składy wrogów i skład odniesienia do oceny autora |

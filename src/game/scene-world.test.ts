@@ -87,4 +87,8 @@ describe('sceneBackdrop na arenie', () => {
       'mechanus',
     );
   });
+
+  it('napisy końcowe mają tło Cytadeli, świata bossa finałowego', () => {
+    expect(sceneBackdrop(content, fresh, { name: 'credits' })).toBe('citadel');
+  });
 });

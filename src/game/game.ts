@@ -8,6 +8,7 @@ import type { CompiledLevel } from '../content/load-progression.ts';
 import type { BattleSetup } from '../sim/types.ts';
 import { arenaLevel, nextArenaSeed } from './arena.ts';
 import { applyEvolve } from './evolution.ts';
+import { isGameCompleted } from './finale.ts';
 import { language } from './i18n.ts';
 import {
   applyUpgrade,
@@ -71,7 +72,9 @@ export type Scene =
       readonly rewards: Rewards | null;
       /** Walka na arenie: jej rywale i świat, do którego wraca mapa. */
       readonly arena?: CompiledLevel;
-    };
+    }
+  /** Napisy końcowe po pokonaniu bossa finałowego (ADR 0029). */
+  | { readonly name: 'credits' };
 
 /**
  * `ok` – gra zapisuje się w pamięci przeglądarki; `memory` – pamięć niedostępna, postęp zniknie
@@ -104,6 +107,8 @@ export interface Game {
   openWorld(world: string): void;
   /** Wybiera na mapie arenę, zostając przy wskazanym świecie (domyślnie świecie postępu). */
   openArena(world?: string): void;
+  /** Pokazuje napisy końcowe; tylko po przejściu całej gry, inaczej nic nie robi. */
+  openCredits(): void;
   /**
    * Otwiera informacje o bohaterach na wskazanej linii i formie. Bez linii albo dla nieznanej
    * linii: pierwsza linia; bez formy albo dla formy spoza linii: jej forma bazowa. Zamiast linii
@@ -233,6 +238,9 @@ export function createGame(options: GameOptions): Game {
         (shown === undefined ? null : worldEntryLevel(content, save.value, shown)) ??
         currentLevel(content, save.value);
       scene.value = { name: 'map', selected, arena: true };
+    },
+    openCredits() {
+      if (isGameCompleted(content, save.value)) scene.value = { name: 'credits' };
     },
     startBattle(level) {
       if (!isLevelUnlocked(content, save.value, level) || isSquadEmpty(save.value)) return false;

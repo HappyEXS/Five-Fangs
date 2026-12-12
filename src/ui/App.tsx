@@ -7,6 +7,7 @@ import type { Game } from '../game/game.ts';
 import { t } from '../game/i18n.ts';
 import { reloadGame } from '../game/update.ts';
 import { BattleHud, ResultScreen } from './BattleScreens.tsx';
+import { CreditsScreen } from './CreditsScreen.tsx';
 import { createGateMotion, type GateParts, GateView } from './Gate.tsx';
 import { createGate, type Gate } from './gate.ts';
 import { HeroesScreen } from './HeroesScreen.tsx';
@@ -43,6 +44,8 @@ function SceneView(props: AppProps & { gate: Gate }) {
       return (
         <BattleHud game={game} gate={gate} stage={stage} level={scene.level} arena={scene.arena} />
       );
+    case 'credits':
+      return <CreditsScreen game={game} gate={gate} />;
     case 'result':
       // Wynik wisi na zamkniętej bramie (warstwa nad nią); pod bramą zostaje pole walki.
       return null;

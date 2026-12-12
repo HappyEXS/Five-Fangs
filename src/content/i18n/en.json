@@ -217,6 +217,7 @@
   "unit.axin_1.name": "Axin 1",
   "unit.axin_2.name": "Axin 2",
   "unit.axin_3.name": "Axin 3",
+  "unit.dominix.name": "Dominix",
   "tribe.akronix.name": "Akronix",
   "rank.scout": "Scout",
   "rank.soldier": "Soldier",
@@ -271,5 +272,19 @@
   "arena.unknown": "Unknown rival",
   "arena.info.rivals": "Rivals are drawn before every fight; you cannot see them until it starts.",
   "arena.info.strength": "Their strength matches the last regular level you cleared.",
-  "arena.info.reward": "A win pays as much gold as the first clear of the next level."
+  "arena.info.reward": "A win pays as much gold as the first clear of the next level.",
+  "result.finale": "The Akronix Overlord has fallen. Every world is free.",
+  "credits.title": "The invasion is over",
+  "credits.epilogue.1": "Dominix's blade went dark on the steps of his throne, and the Citadel fell silent for the first time since the invasion.",
+  "credits.epilogue.2": "The Akronix scattered across the wastes. The castle, the town of machines, the swamps, the jungle and the tower of time belong to their tribes again.",
+  "credits.epilogue.3": "The five fangs are together again.",
+  "credits.score": "Your score",
+  "credits.time": "Best times combined: {time}",
+  "credits.made": "Made by",
+  "credits.author": "HappyEXS",
+  "credits.thanks": "Thank you for playing!",
+  "credits.skip": "Skip",
+  "credits.back": "Back to the map",
+  "settings.finale": "End of the game",
+  "settings.credits": "Credits"
 }

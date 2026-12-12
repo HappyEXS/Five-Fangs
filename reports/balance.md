@@ -44,8 +44,8 @@ Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed pop
 | w6_l2 | 40100 | 5 × C4 | 10 (wymagane) | przegrana 12 s, 31% | wygrana 17 s, 8% | przegrana 12 s, 31% | nigdy | zgodny |
 | w6_l3 | 43500 | 5 × C4 | 11 (wymagane) | przegrana 17 s, 13% | wygrana 25 s, 8% | przegrana 17 s, 13% | nigdy | zgodny |
 | w6_l4 | 47200 | 5 × C4 | 11 (wymagane) | przegrana 14 s, 27% | wygrana 22 s, 9% | przegrana 14 s, 27% | nigdy | zgodny |
-| w6_l5 | 51200 | 5 × C4 | 11 (wymagane) | przegrana 15 s, 18% | wygrana 19 s, 8% | przegrana 15 s, 18% | nigdy | zgodny |
-| w6_l6 (boss) | 55500 | 5 × C4 | 12 (wymagane) | przegrana 12 s, 33% | wygrana 15 s, 8% | przegrana 12 s, 33% | nigdy | zgodny |
+| w6_l5 | 51200 | 5 × C4 | 11 (wymagane) | przegrana 12 s, 28% | wygrana 12 s, 23% | przegrana 12 s, 28% | nigdy | zgodny |
+| w6_l6 (boss) | 55500 | 5 × C4 | 12 (wymagane) | przegrana 42 s, 14% | wygrana 36 s, 15% | przegrana 42 s, 14% | nigdy | zgodny |
 
 ## Inne drogi przez drzewko run
 
@@ -62,5 +62,5 @@ Ten sam skład na poziomach, które wymagają run, gdy żetony wyda inaczej niż
 | w6_l2 | 10 | wygrana 17 s, 8% | wygrana 19 s, 6% | przegrana 15 s, 8% | wygrana 21 s, 57% (strzelcom) | przegrana 14 s, 17% (strzelcom) | przegrana 18 s, 9% |
 | w6_l3 | 11 | wygrana 25 s, 8% | wygrana 25 s, 8% | wygrana 19 s, 20% | wygrana 20 s, 55% (strzelcom) | wygrana 17 s, 29% (od tyłu) | wygrana 16 s, 28% |
 | w6_l4 | 11 | wygrana 22 s, 9% | wygrana 22 s, 9% | wygrana 22 s, 9% | wygrana 20 s, 39% (strzelcom) | przegrana 15 s, 16% (od tyłu) | przegrana 14 s, 26% |
-| w6_l5 | 11 | wygrana 19 s, 8% | wygrana 19 s, 8% | wygrana 22 s, 1% | wygrana 14 s, 33% (od frontu) | wygrana 13 s, 27% (walczącym wręcz) | wygrana 13 s, 35% |
-| w6_l6 | 12 | wygrana 15 s, 8% | wygrana 15 s, 8% | wygrana 15 s, 8% | przegrana 15 s, 2% (walczącym wręcz) | przegrana 13 s, 10% (od frontu) | przegrana 12 s, 31% |
+| w6_l5 | 11 | wygrana 12 s, 23% | wygrana 12 s, 23% | wygrana 12 s, 16% | wygrana 12 s, 4% (walczącym wręcz) | wygrana 14 s, 4% (walczącym wręcz) | przegrana 15 s, 9% |
+| w6_l6 | 12 | wygrana 36 s, 15% | wygrana 36 s, 15% | wygrana 36 s, 15% | wygrana 31 s, 45% (od tyłu) | wygrana 28 s, 34% (od tyłu) | wygrana 32 s, 30% |

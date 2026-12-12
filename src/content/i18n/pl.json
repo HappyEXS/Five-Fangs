@@ -217,6 +217,7 @@
   "unit.axin_1.name": "Axin 1",
   "unit.axin_2.name": "Axin 2",
   "unit.axin_3.name": "Axin 3",
+  "unit.dominix.name": "Dominix",
   "tribe.akronix.name": "Akronix",
   "rank.scout": "Zwiadowca",
   "rank.soldier": "Żołnierz",
@@ -271,5 +272,19 @@
   "arena.unknown": "Nieznany rywal",
   "arena.info.rivals": "Rywale są losowani przed każdą walką; nie widać ich, zanim walka się zacznie.",
   "arena.info.strength": "Ich siła odpowiada ostatniemu zwykłemu poziomowi, który przeszedłeś.",
-  "arena.info.reward": "Wygrana daje tyle złota, ile pierwsze przejście następnego poziomu."
+  "arena.info.reward": "Wygrana daje tyle złota, ile pierwsze przejście następnego poziomu.",
+  "result.finale": "Władca Akronix upadł. Wszystkie światy są wolne.",
+  "credits.title": "Koniec najazdu",
+  "credits.epilogue.1": "Miecz Dominixa zgasł na stopniach tronu, a Cytadela po raz pierwszy od najazdu ucichła.",
+  "credits.epilogue.2": "Akronixowie rozpierzchli się po pustkowiach. Zamek, miasto maszyn, bagna, dżungla i wieża czasu znów należą do swoich szczepów.",
+  "credits.epilogue.3": "Pięć kłów jest znowu razem.",
+  "credits.score": "Twój wynik",
+  "credits.time": "Suma najlepszych czasów: {time}",
+  "credits.made": "Twórca gry",
+  "credits.author": "HappyEXS",
+  "credits.thanks": "Dziękujemy za grę!",
+  "credits.skip": "Pomiń",
+  "credits.back": "Wróć na mapę",
+  "settings.finale": "Koniec gry",
+  "settings.credits": "Napisy końcowe"
 }

@@ -7,6 +7,7 @@ import type { CompiledLevel, LevelEnemy } from '../content/load-progression.ts';
 import { findUnit, resolveUnitSpec } from '../content/resolve-spec.ts';
 import { createRng, nextU32, type Rng } from '../core/rng.ts';
 import { createBattle, runBattleToEnd, TEAM_SIZE, type UnitSpec } from '../sim/index.ts';
+import { isSoloBoss } from './finale.ts';
 import { currentLevel, isLevelCleared, levelOrder } from './progress.ts';
 import type { Save } from './save-schema.ts';
 
@@ -53,7 +54,7 @@ export function arenaReward(content: GameContent, save: Save): number {
 /**
  * Postacie, z których arena losuje rywali: wszystkie, które stoją na poziomach światów, do
  * których gracz doszedł (świat pierwszego nieprzeszłego poziomu i wcześniejsze), bez bossów
- * szczepu wrogów. Kolejność stała: pierwsze pojawienie się na mapie.
+ * szczepu wrogów i bez bossa finałowego. Kolejność stała: pierwsze pojawienie się na mapie.
  */
 export function arenaPool(content: GameContent, save: Save): string[] {
   const next = currentLevel(content, save);
@@ -68,7 +69,9 @@ export function arenaPool(content: GameContent, save: Save): string[] {
   content.worlds.slice(0, Math.max(0, reachedWorld) + 1).forEach((world) => {
     for (const id of world.levels) {
       for (const enemy of content.levels.get(id)?.enemies ?? []) {
-        if (!bosses.has(enemy.unit) && !pool.includes(enemy.unit)) pool.push(enemy.unit);
+        if (bosses.has(enemy.unit) || pool.includes(enemy.unit)) continue;
+        // Boss finałowy walczy tylko na swoim poziomie (ADR 0029).
+        if (!isSoloBoss(content, enemy.unit)) pool.push(enemy.unit);
       }
     }
   });

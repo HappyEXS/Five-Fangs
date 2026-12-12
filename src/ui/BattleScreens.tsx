@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { levelNameKey } from '../content/i18n/keys.ts';
 import type { CompiledLevel } from '../content/load-progression.ts';
 import type { StageControls } from '../game/battle-stage.ts';
+import { finalLevel } from '../game/finale.ts';
 import type { BattleOutcome, Game } from '../game/game.ts';
 import { t, tName } from '../game/i18n.ts';
 import type { Rewards } from '../game/progress.ts';
@@ -152,6 +153,8 @@ export function ResultScreen(props: {
   }, []);
   // Po pierwszym przejściu mapa wybiera kolejny poziom; po porażce i powtórce zostaje na tym samym.
   const advance = rewards?.firstClear === true;
+  // Pierwsze pokonanie bossa finałowego kończy grę napisami (ADR 0029).
+  const finale = advance && props.arena === undefined && level === finalLevel(game.content);
   return (
     <div class="screen result">
       <section class="sheet result-sheet" data-outcome={battle.outcome}>
@@ -163,6 +166,7 @@ export function ResultScreen(props: {
             time: formatBattleTime(battle.ticks),
           })}
         </p>
+        {finale && <p class="result-finale">{t('result.finale')}</p>}
         {rewards !== null ? (
           <RewardList game={game} rewards={rewards} />
         ) : (
@@ -177,7 +181,11 @@ export function ResultScreen(props: {
           class="btn btn-primary btn-big"
           data-action="ok"
           onClick={() =>
-            void props.gate.pass(() => backToMap(game, advance ? undefined : level, props.arena))
+            void props.gate.pass(() =>
+              finale
+                ? game.openCredits()
+                : backToMap(game, advance ? undefined : level, props.arena),
+            )
           }
         >
           {t('common.ok')}

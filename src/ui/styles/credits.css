@@ -1,0 +1,109 @@
+/* Napisy końcowe (ADR 0029): papierowe litery przewijają się w górę nad składem gracza, który
+   stoi na tle Cytadeli. Okno napisów kończy się nad głowami postaci i wygasza brzegi. */
+
+.credits-window {
+  position: absolute;
+  top: 2%;
+  right: 0;
+  left: 0;
+  height: 50%;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+.credits-roll {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  gap: 0.7em;
+  width: min(34em, 92%);
+  padding-bottom: 2.4em;
+  color: var(--paper);
+  text-align: center;
+  text-shadow: 0.08em 0.1em 0 var(--ink);
+  translate: -50% -100%;
+  animation: credits-roll 42s linear both;
+  justify-items: center;
+}
+
+/* „Pomiń” zatrzymuje napisy na ostatniej planszy. */
+.credits-roll[data-ended="true"] {
+  animation: none;
+}
+
+@keyframes credits-roll {
+  from {
+    translate: -50% 0;
+  }
+}
+
+.credits-roll .fang-mark {
+  width: 9em;
+  height: 2.5em;
+  fill: var(--marigold);
+}
+
+.credits-title {
+  font: 400 3em / 1 var(--display);
+  letter-spacing: 0.03em;
+}
+
+.credits-line {
+  max-width: 30em;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.credits-head {
+  margin-top: 1.4em;
+  color: var(--marigold);
+  font: 400 1.6em / 1 var(--display);
+  letter-spacing: 0.03em;
+}
+
+.credits-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.credits-name {
+  font: 400 2.2em / 1 var(--display);
+  letter-spacing: 0.04em;
+}
+
+.credits-thanks {
+  margin: 1.4em 0 0.4em;
+  font: 400 2em / 1 var(--display);
+  letter-spacing: 0.03em;
+}
+
+.credits-roll .btn {
+  text-shadow: none;
+}
+
+.credits-skip {
+  position: absolute;
+  top: 2.2%;
+  right: 1.6%;
+}
+
+/* Bez animacji napisy stoją od początku, a okno przewija się ręcznie. */
+@media (prefers-reduced-motion: reduce) {
+  .credits-window {
+    overflow-y: auto;
+  }
+
+  .credits-roll {
+    top: 0;
+    translate: -50% 0;
+    animation: none;
+  }
+}
+
+.result-finale {
+  color: var(--madder-deep);
+  font-weight: 800;
+}

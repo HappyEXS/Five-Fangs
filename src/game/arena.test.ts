@@ -78,6 +78,8 @@ describe('pula rywali', () => {
     expect(second).toContain('holo_bot');
     const all = arenaPool(content, progressed(order.length));
     for (const axin of ['axin_1', 'axin_2', 'axin_3']) expect(all).not.toContain(axin);
+    // Boss finałowy walczy tylko na ostatnim poziomie (ADR 0029).
+    expect(all).not.toContain('dominix');
     expect(all).toContain('kaisarix');
   });
 });
