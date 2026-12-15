@@ -279,7 +279,7 @@ src/content/data/
   levels/world_N.json   poziomy świata w kolejności odblokowywania: wrogowie, złoto, flaga żetonu run
   rigs/*.json           (od M2)
   clips/*.json          (od M2)
-  balance/reference-squads.json   skład odniesienia dla skryptu balansu poziomów: bohaterowie w kolejności kupowania (ADR 0025)
+  balance/reference-squads.json   skład odniesienia dla skryptu balansu poziomów: bohaterowie w kolejności kupowania (ADR 0025), plan run (ADR 0026) i skład kontrujący bossa finałowego (ADR 0029)
                                   i plan run: kierunki drzewka, w które idą jego żetony (ADR 0026)
 src/content/i18n/pl.json, en.json
 ```

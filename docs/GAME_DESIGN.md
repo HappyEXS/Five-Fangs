@@ -573,7 +573,9 @@ Pomysł i decyzje autora gry (2026-12-12, ADR 0029):
 
 | Jednostka | `maxHp` | `attack` | `moveSpeed` | Tempo ataków | `range` | `knockback` | Typ ataku i cechy |
 |---|---|---|---|---|---|---|---|
-| Dominix (melee, boss finałowy) | 8000 | 200 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 70, `enrage` poniżej 50% życia: +50% ataku |
+| Dominix (melee, boss finałowy) | 11000 | 200 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 300, `enrage` poniżej 50% życia: +50% ataku |
+
+- **Tak trudny jak czwarty poziom Cytadeli, ale dla innego składu** (decyzja autora z 2026-12-15): fala z miecza rani prawie cały szyk naraz. Pokonuje go wytrzymały front z leczeniem całej drużyny (np. enigmatix, whirl_bot, archer_b2, ice_ivy, ignitix), a nie strzelcy z przebiciem i trucizną, którzy wygrywają czwarty poziom. Skład odniesienia przegrywa z nim nawet z runami; zamiast tego balans sprawdza skład kontrujący (ADR 0029).
 
 - **Napisy końcowe** po pierwszym pokonaniu Dominixa: wynik walki ma dodatkowy wiersz „Władca Akronix upadł. Wszystkie światy są wolne.”, a OK otwiera napisy. Przewijają się jak w filmie nad składem gracza w odbitej Cytadeli: epilog, wynik gracza (rozegrane walki i suma najlepszych czasów), twórca gry i podziękowanie. „Pomiń” od razu przenosi do ostatniej planszy z przyciskiem powrotu na mapę. Po przejściu gry napisy są też w ustawieniach.
 
@@ -708,7 +710,7 @@ Do rozstrzygnięcia z autorem gry; do tego czasu nie zgadujemy.
 | Drzewko run | System i cztery kierunki od autora (2026-10-07, §5.3, ADR 0026). Wartości run ustawił autor 2026-10-08. Do jego oceny: sześć run w kierunku przy dwunastu żetonach i to, że wyboru nie da się cofnąć. „Szybkość” jest odczytana jako szybkość ruchu, nie tempo ataków |
 | Odrzut i szybkość jako kierunki | W obecnych regułach walki nie są zwykłą siłą: pomagają w jednych walkach, szkodzą w innych (§5.3). Odrzut jest przy tym bardzo mocny w Cytadeli (§7). Do decyzji, czy tak ma zostać, czy runy tych kierunków mają działać inaczej (np. sam opór przed odrzutem) |
 | Siła run | Wartości płaskie ważą dużo, zwłaszcza u ludzi. Bossowie są strojeni tak, żeby run wymagać, a na zwykłych poziomach runy życia i ataku dają duży margines (skład odniesienia kończy wtedy zwykle z 20–33% życia zamiast z ok. 8%). Do decyzji, czy mają zostać tak mocne |
-| Boss finałowy i napisy | Pomysł i decyzje od autora (2026-12-12, ADR 0029). Do jego oceny: nazwa „Dominix”, wygląd, liczby (8000 życia, atak 200, tarcza 20%), treść epilogu i podpis twórcy „HappyEXS” |
+| Boss finałowy i napisy | Pomysł i decyzje od autora (2026-12-12, ADR 0029). Do jego oceny: nazwa „Dominix”, wygląd, liczby (11 000 życia, atak 200, tarcza 20%, rozprysk 300; przestrojone 2026-12-15 do trudności czwartego poziomu Cytadeli dla innego składu), treść epilogu i podpis twórcy „HappyEXS” |
 | Podpowiedź na początek gry | Pierwsza nagroda jest pomyślana na trzeciego bohatera; kto wyda ją na ulepszenia, utknie na drugim poziomie. Do rozwiązania przy wprowadzeniu do gry (M6) |
 | Koszty ulepszeń i ewolucji | Reguły od autora (2026-10-07): stała cena ulepszenia, ewolucja droższa, ceny rosną ze stopniem. Liczby (50 / 200 / 800 i 400 / 1600) to propozycja wykonawcy, do oceny autora i do balansu (§5.2, ADR 0023) |
 | Sześć światów: nazwy, tła, przeciwnicy | Światy i motyw od autora (2026-10-07); w grze jest sześć światów z tłami, szlakami i nazwami poziomów (§7). Do oceny autora: nazwy „Zamek” i „Cytadela Akronix”, nazwy 36 poziomów, wygląd teł, podgląd zablokowanych poziomów. Przeciwnicy i nagrody są zbalansowane od 2026-10-07 (§7, ADR 0025); rozkład nagród, składy wrogów i skład odniesienia do oceny autora |

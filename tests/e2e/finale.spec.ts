@@ -22,13 +22,14 @@ const SAVE = {
   saveVersion: 7,
   gameVersion: '0.4.0',
   gold: 0,
-  // Najmocniejsze formy kilku szczepów w pełni ulepszone: ten skład pokonuje Władcę bez run.
+  // Skład kontrujący Władcę z balance/reference-squads.json (pole „finale”): wytrzymały front,
+  // leczenie całej drużyny i strzelcy z tyłu. W pełni ulepszony pokonuje Władcę bez run.
   heroes: [
-    hero(1, 'robots', 'titan_bot'),
-    hero(2, 'beasts', 'ignitix'),
-    hero(3, 'immortals', 'ultimus'),
-    hero(4, 'swordsman', 'swordsman_b2'),
-    hero(5, 'archer', 'archer_b2'),
+    hero(1, 'immortals', 'enigmatix'),
+    hero(2, 'robots', 'whirl_bot'),
+    hero(3, 'archer', 'archer_b2'),
+    hero(4, 'plants', 'ice_ivy'),
+    hero(5, 'beasts', 'ignitix'),
   ],
   nextHeroId: 6,
   runes: [],

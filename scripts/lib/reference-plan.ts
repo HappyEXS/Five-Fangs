@@ -33,6 +33,12 @@ export const referenceSchema = z.strictObject({
    * następna runa kierunku (reference-runes.ts).
    */
   runes: z.array(id).min(1),
+  /**
+   * Skład kontrujący bossa finałowego (ADR 0029): formy od frontu, każda w pełni ulepszona, bez
+   * run. Boss finałowy premiuje inny typ składu niż skład odniesienia, więc ten go nie pokonuje
+   * nawet z runami; zamiast tego bez run wygrywa skład podany tutaj.
+   */
+  finale: z.array(id).min(1).max(5).optional(),
 });
 
 export type Reference = z.infer<typeof referenceSchema>;
@@ -78,7 +84,32 @@ export function validateReference(content: GameContent, reference: Reference): C
       issues.push({ source, message: `nieznany kierunek drzewka run "${branch}"` });
     }
   }
+  for (const form of reference.finale ?? []) {
+    if (lineOfForm(content, form) === undefined) {
+      issues.push({ source, message: `skład kontrujący: "${form}" nie jest formą bohatera` });
+    }
+  }
   return issues;
+}
+
+function lineOfForm(content: GameContent, form: string): CompiledLine | undefined {
+  return [...content.lines.values()].find((line) => line.forms.has(form));
+}
+
+/** Skład kontrujący bossa finałowego: formy od frontu, w pełni ulepszone; null, gdy go nie ma. */
+export function finaleSquad(content: GameContent, reference: Reference): PlannedSquad | null {
+  if (reference.finale === undefined) return null;
+  const members = reference.finale.map((form, slot): PlannedMember => {
+    const line = lineOfForm(content, form);
+    return {
+      line: line?.id ?? '',
+      slot,
+      form,
+      tier: line?.forms.get(form)?.tier ?? 0,
+      upgrades: content.progression.maxUpgrades,
+    };
+  });
+  return { members, spent: 0, maxed: true };
 }
 
 /**

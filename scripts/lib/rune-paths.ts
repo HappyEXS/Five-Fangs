@@ -62,7 +62,8 @@ export function runPaths(
   const rows: PathReport[] = [];
   reports.forEach((report, index) => {
     const level = levels[index];
-    if (level === undefined || !report.needsRunes) return;
+    // Bossa finałowego skład odniesienia nie pokonuje żadną drogą: ma go kontrować inny skład.
+    if (level === undefined || !report.needsRunes || report.final) return;
     const squad = squadForGold(content, reference, report.goldBefore);
     const tokens = tokensBefore(levels, index);
     const results = paths.map((path): PathResult => {

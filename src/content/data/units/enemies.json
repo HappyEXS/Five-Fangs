@@ -199,7 +199,7 @@
   {
     "id": "dominix",
     "kind": "melee",
-    "maxHp": 8000,
+    "maxHp": 11000,
     "attack": 200,
     "moveSpeed": 40,
     "attackSpeed": 0.35,
@@ -208,7 +208,7 @@
     "attackType": "cleave",
     "traits": [
       { "type": "shield", "percent": 20 },
-      { "type": "splash", "radius": 70 },
+      { "type": "splash", "radius": 300 },
       { "type": "enrage", "hpBelow": 50, "attackBonus": 50 }
     ],
     "skin": "dominix",

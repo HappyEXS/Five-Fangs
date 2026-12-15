@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { requireContent } from '../../src/content/load.ts';
 import { fightLevel, formatBalanceReport, goldBefore, levelOrder, runBalance } from './balance.ts';
 import {
+  finaleSquad,
   purchaseOrder,
   type Reference,
   rankLabel,
@@ -95,6 +96,25 @@ describe('skład odniesienia gry', () => {
     ]);
     // Skład bez planu run nie przechodzi schematu.
     expect(loadReference(content, { squad }).reference).toBeNull();
+  });
+
+  it('skład kontrujący bossa finałowego: formy bohaterów od frontu, w pełni ulepszone', () => {
+    expect(messages({ squad: reference.squad, finale: ['enigmatix', 'dominix'] })).toEqual([
+      'skład kontrujący: "dominix" nie jest formą bohatera',
+    ]);
+    const counter = finaleSquad(content, reference);
+    expect(counter?.members.map((member) => [member.slot, member.form])).toEqual(
+      (reference.finale ?? []).map((form, slot) => [slot, form]),
+    );
+    expect(counter?.members.map(rankLabel)).toEqual(['C4', 'C4', 'C4', 'C4', 'C4']);
+    expect(counter?.members.map((member) => member.line)).toEqual([
+      'immortals',
+      'robots',
+      'archer',
+      'plants',
+      'beasts',
+    ]);
+    expect(finaleSquad(content, { ...reference, finale: undefined })).toBeNull();
   });
 });
 
@@ -204,6 +224,19 @@ describe('runBalance', () => {
     expect(text.split('\n').filter((line) => line.startsWith('| w')).length).toBe(36);
     expect(text).not.toMatch(/20\d\d-\d\d-\d\d/);
     expect(text).not.toContain('Inne drogi');
+    expect(text).toMatch(/Boss finałowy \(w6_l6\): .* bez run: wygrana \d+ s, \d+%\./);
+  });
+
+  it('tylko ostatni poziom z samym bossem spoza szczepów ma skład kontrujący', () => {
+    expect(reports.filter((report) => report.final).map((report) => report.level)).toEqual([
+      'w6_l6',
+    ]);
+    for (const report of reports) {
+      expect(report.counter !== null, report.level).toBe(report.final);
+    }
+    // Bez składu kontrującego w danych finał nie ma kim się zgadzać.
+    const bare = runBalance(content, { ...reference, finale: undefined }).at(-1);
+    expect(bare).toMatchObject({ final: true, counter: null, verdict: 'za trudny' });
   });
 
   it('raport z tabelą dróg dopisuje wiersz na każdy poziom wymagający run', () => {
@@ -216,6 +249,8 @@ describe('runBalance', () => {
     );
     const table = text.slice(text.indexOf('## Inne drogi'));
     expect(table.split('\n').filter((line) => line.startsWith('| w')).length).toBe(rows.length);
+    // Boss finałowy nie ma wiersza: skład odniesienia ma z nim przegrywać.
+    expect(rows.map((row) => row.level)).not.toContain('w6_l6');
     // Droga w odrzut albo szybkość podaje, komu runy poszły.
     expect(table).toMatch(/\((od frontu|od tyłu|walczącym wręcz|strzelcom)\) \|/);
   });

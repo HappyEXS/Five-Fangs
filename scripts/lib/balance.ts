@@ -9,8 +9,15 @@ import type { CompiledLevel, Rune } from '../../src/content/load-progression.ts'
 import { levelSetup, type SquadMember } from '../../src/content/resolve-spec.ts';
 import type { RuneStat } from '../../src/content/schema-progression.ts';
 import { TICKS_PER_SECOND } from '../../src/core/units.ts';
+import { finalLevel, isSoloBoss } from '../../src/game/finale.ts';
 import { type BattleSetup, createBattle, runBattleToEnd, TEAM_SIZE } from '../../src/sim/index.ts';
-import { type PlannedSquad, type Reference, squadForGold, squadLabel } from './reference-plan.ts';
+import {
+  finaleSquad,
+  type PlannedSquad,
+  type Reference,
+  squadForGold,
+  squadLabel,
+} from './reference-plan.ts';
 import { assignRunes, type Holders, runesForTokens, tokensBefore } from './reference-runes.ts';
 
 export interface FightResult {
@@ -43,6 +50,13 @@ export interface LevelReport {
   readonly previous: FightResult | null;
   /** Najwcześniejszy poziom, przed którym złota wystarcza na wygraną bez run; null, gdy nigdy. */
   readonly enoughFrom: string | null;
+  /**
+   * Ostatni poziom z bossem finałowym spoza szczepów (ADR 0029). Boss premiuje inny typ składu
+   * niż skład odniesienia: ten przegrywa nawet z runami, a wygrywa skład kontrujący.
+   */
+  readonly final: boolean;
+  /** Skład kontrujący bez run; null poza poziomem finałowym albo bez składu w danych. */
+  readonly counter: FightResult | null;
   readonly verdict: Verdict;
 }
 
@@ -109,7 +123,14 @@ function verdictOf(
   plain: FightResult,
   runed: FightResult,
   previous: FightResult | null,
+  final: boolean,
+  counter: FightResult | null,
 ): Verdict {
+  // Poziom finałowy: skład odniesienia przegrywa z runami i bez, wygrywa skład kontrujący.
+  if (final) {
+    if (plain.win || runed.win) return 'za łatwy';
+    return counter?.win === true ? 'zgodny' : 'za trudny';
+  }
   if (needsRunes) {
     if (plain.win) return 'za łatwy';
     return runed.win ? 'zgodny' : 'za trudny';
@@ -123,6 +144,8 @@ export function runBalance(content: GameContent, reference: Reference): LevelRep
   const levels = levelOrder(content);
   const gold = goldBefore(content);
   const squads = gold.map((sum) => squadForGold(content, reference, sum));
+  const finalId = finalBossLevel(content);
+  const counterSquad = finaleSquad(content, reference);
   return levels.map((level, index) => {
     const squad = squads[index];
     if (squad === undefined) throw new Error(`No budget for level "${level.id}"`);
@@ -135,6 +158,9 @@ export function runBalance(content: GameContent, reference: Reference): LevelRep
     const runed = fightLevel(content, level, squad, runes);
     const previous = earlier === undefined ? null : fightLevel(content, level, earlier, []);
     const enough = squads.findIndex((candidate) => fightLevel(content, level, candidate, []).win);
+    const final = level.id === finalId;
+    const counter =
+      final && counterSquad !== null ? fightLevel(content, level, counterSquad, []) : null;
     return {
       level: level.id,
       boss,
@@ -146,9 +172,19 @@ export function runBalance(content: GameContent, reference: Reference): LevelRep
       runed,
       previous,
       enoughFrom: enough === -1 ? null : (levels[enough]?.id ?? 'po grze'),
-      verdict: verdictOf(needsRunes, plain, runed, previous),
+      final,
+      counter,
+      verdict: verdictOf(needsRunes, plain, runed, previous, final, counter),
     };
   });
+}
+
+/** Ostatni poziom, o ile stoi na nim sam boss finałowy spoza szczepów (ADR 0029); inaczej null. */
+function finalBossLevel(content: GameContent): string | null {
+  const id = finalLevel(content);
+  const enemies = content.levels.get(id ?? '')?.enemies ?? [];
+  const boss = enemies[0];
+  return enemies.length === 1 && boss !== undefined && isSoloBoss(content, boss.unit) ? id : null;
 }
 
 export function resultText(result: FightResult | null): string {
@@ -193,7 +229,7 @@ export function formatBalanceReport(
     '',
     'Skład odniesienia wydaje całe złoto zdobyte przed poziomem: najpierw kupuje brakujących bohaterów, potem rozwija wszystkich równo. Rangi w kolumnie „Skład” idą od frontu: litera to stopień formy na głównej drodze ewolucji (A forma bazowa, B pierwsza ewolucja, C druga), cyfra to liczba ulepszeń. Procent przy wyniku to życie, które zostało zwycięskiej stronie.',
     '',
-    'Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed poprzedniej nagrody przegrywa. Ocena bossa i poziomów po zamknięciu rozwoju składu: bez run przegrana, z runami wygrana. Runy składu odniesienia to te, które odblokował w drzewku za żetony zdobyte wcześniej (ADR 0026); kolumna „Runy” podaje ich liczbę.',
+    'Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed poprzedniej nagrody przegrywa. Ocena bossa i poziomów po zamknięciu rozwoju składu: bez run przegrana, z runami wygrana. Runy składu odniesienia to te, które odblokował w drzewku za żetony zdobyte wcześniej (ADR 0026); kolumna „Runy” podaje ich liczbę. Wyjątkiem jest boss finałowy (ADR 0029): premiuje inny typ składu, więc skład odniesienia przegrywa z nim nawet z runami, a bez run wygrywa skład kontrujący opisany pod tabelą.',
     '',
     '| Poziom | Złoto przed | Skład | Runy | Bez run | Z runami | Skład sprzed nagrody | Bez run wystarcza złoto od | Ocena |',
     '|---|---|---|---|---|---|---|---|---|',
@@ -201,6 +237,13 @@ export function formatBalanceReport(
   for (const report of reports) {
     lines.push(
       `| ${report.level}${report.boss ? ' (boss)' : ''} | ${report.goldBefore} | ${report.squad} | ${report.runes}${report.needsRunes ? ' (wymagane)' : ''} | ${resultText(report.plain)} | ${resultText(report.runed)} | ${resultText(report.previous)} | ${report.enoughFrom ?? 'nigdy'} | ${report.verdict} |`,
+    );
+  }
+  const final = reports.find((report) => report.final);
+  if (final !== undefined) {
+    lines.push(
+      '',
+      `Boss finałowy (${final.level}): skład kontrujący z pola „finale” w \`balance/reference-squads.json\`, formy w pełni ulepszone, bez run: ${final.counter === null ? 'brak składu' : resultText(final.counter)}.`,
     );
   }
   if (paths !== undefined) {

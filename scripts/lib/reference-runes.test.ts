@@ -176,9 +176,9 @@ describe('drogi przez drzewko run', () => {
     expect(paths[5]?.phases).toEqual([['hp', 'attack', 'knockback', 'speed']]);
   });
 
-  it('ma wiersz na każdy poziom wymagający run, z wynikiem każdej drogi', () => {
+  it('ma wiersz na każdy poziom wymagający run poza finałem, z wynikiem każdej drogi', () => {
     expect(rows.map((row) => row.level)).toEqual(
-      reports.filter((report) => report.needsRunes).map((report) => report.level),
+      reports.filter((report) => report.needsRunes && !report.final).map((report) => report.level),
     );
     for (const row of rows) expect(row.results).toHaveLength(paths.length);
   });

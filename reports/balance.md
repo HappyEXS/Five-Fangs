@@ -6,7 +6,7 @@ Złoto z pierwszych przejść całej gry: 60000.
 
 Skład odniesienia wydaje całe złoto zdobyte przed poziomem: najpierw kupuje brakujących bohaterów, potem rozwija wszystkich równo. Rangi w kolumnie „Skład” idą od frontu: litera to stopień formy na głównej drodze ewolucji (A forma bazowa, B pierwsza ewolucja, C druga), cyfra to liczba ulepszeń. Procent przy wyniku to życie, które zostało zwycięskiej stronie.
 
-Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed poprzedniej nagrody przegrywa. Ocena bossa i poziomów po zamknięciu rozwoju składu: bez run przegrana, z runami wygrana. Runy składu odniesienia to te, które odblokował w drzewku za żetony zdobyte wcześniej (ADR 0026); kolumna „Runy” podaje ich liczbę.
+Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed poprzedniej nagrody przegrywa. Ocena bossa i poziomów po zamknięciu rozwoju składu: bez run przegrana, z runami wygrana. Runy składu odniesienia to te, które odblokował w drzewku za żetony zdobyte wcześniej (ADR 0026); kolumna „Runy” podaje ich liczbę. Wyjątkiem jest boss finałowy (ADR 0029): premiuje inny typ składu, więc skład odniesienia przegrywa z nim nawet z runami, a bez run wygrywa skład kontrujący opisany pod tabelą.
 
 | Poziom | Złoto przed | Skład | Runy | Bez run | Z runami | Skład sprzed nagrody | Bez run wystarcza złoto od | Ocena |
 |---|---|---|---|---|---|---|---|---|
@@ -45,7 +45,9 @@ Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed pop
 | w6_l3 | 43500 | 5 × C4 | 11 (wymagane) | przegrana 17 s, 13% | wygrana 25 s, 8% | przegrana 17 s, 13% | nigdy | zgodny |
 | w6_l4 | 47200 | 5 × C4 | 11 (wymagane) | przegrana 14 s, 27% | wygrana 22 s, 9% | przegrana 14 s, 27% | nigdy | zgodny |
 | w6_l5 | 51200 | 5 × C4 | 11 (wymagane) | przegrana 12 s, 28% | wygrana 12 s, 23% | przegrana 12 s, 28% | nigdy | zgodny |
-| w6_l6 (boss) | 55500 | 5 × C4 | 12 (wymagane) | przegrana 42 s, 14% | wygrana 36 s, 15% | przegrana 42 s, 14% | nigdy | zgodny |
+| w6_l6 (boss) | 55500 | 5 × C4 | 12 (wymagane) | przegrana 24 s, 53% | przegrana 24 s, 41% | przegrana 24 s, 53% | nigdy | zgodny |
+
+Boss finałowy (w6_l6): skład kontrujący z pola „finale” w `balance/reference-squads.json`, formy w pełni ulepszone, bez run: wygrana 53 s, 61%.
 
 ## Inne drogi przez drzewko run
 
@@ -63,4 +65,3 @@ Ten sam skład na poziomach, które wymagają run, gdy żetony wyda inaczej niż
 | w6_l3 | 11 | wygrana 25 s, 8% | wygrana 25 s, 8% | wygrana 19 s, 20% | wygrana 20 s, 55% (strzelcom) | wygrana 17 s, 29% (od tyłu) | wygrana 16 s, 28% |
 | w6_l4 | 11 | wygrana 22 s, 9% | wygrana 22 s, 9% | wygrana 22 s, 9% | wygrana 20 s, 39% (strzelcom) | przegrana 15 s, 16% (od tyłu) | przegrana 14 s, 26% |
 | w6_l5 | 11 | wygrana 12 s, 23% | wygrana 12 s, 23% | wygrana 12 s, 16% | wygrana 12 s, 4% (walczącym wręcz) | wygrana 14 s, 4% (walczącym wręcz) | przegrana 15 s, 9% |
-| w6_l6 | 12 | wygrana 36 s, 15% | wygrana 36 s, 15% | wygrana 36 s, 15% | wygrana 31 s, 45% (od tyłu) | wygrana 28 s, 34% (od tyłu) | wygrana 32 s, 30% |

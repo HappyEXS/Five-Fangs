@@ -3,8 +3,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { requireContent } from '../../src/content/load.ts';
 import { finalLevel, isSoloBoss } from '../../src/game/finale.ts';
-import { goldBefore, levelOrder, runBalance } from './balance.ts';
-import { squadForGold, squadLabel } from './reference-plan.ts';
+import { fightLevel, goldBefore, levelOrder, runBalance } from './balance.ts';
+import { finaleSquad, squadForGold, squadLabel } from './reference-plan.ts';
+import { runesForTokens, tokensBefore } from './reference-runes.ts';
 import { loadReference } from './reference-squads.ts';
 import { runePaths, runPaths } from './rune-paths.ts';
 
@@ -245,13 +246,30 @@ describe('trudność', () => {
       'w6_l5',
       'w6_l6',
     ]);
-    for (const report of hard) {
+    for (const report of hard.filter((entry) => !entry.final)) {
       expect(report.plain.win, report.level).toBe(false);
       expect(report.runed.win, report.level).toBe(true);
       expect(report.runes, report.level).toBeGreaterThan(0);
     }
     // Przed bossem świata gracz ma oba żetony tego świata.
     expect(hard.slice(0, 6).map((report) => report.runes)).toEqual([2, 4, 6, 8, 10, 10]);
+  });
+
+  it('boss finałowy premiuje inny skład niż Cytadela: odniesienia przegrywa nawet z runami, kontrujący wygrywa bez run', () => {
+    const final = reports.find((report) => report.final);
+    expect(final?.level).toBe(FINAL);
+    expect(final?.plain.win).toBe(false);
+    expect(final?.runed.win).toBe(false);
+    expect(final?.counter?.win).toBe(true);
+    // I odwrotnie: skład kontrujący nie przechodzi najtrudniejszego poziomu Cytadeli nawet z
+    // runami, które gracz ma przed nim, a skład odniesienia go przechodzi.
+    const index = levels.findIndex((level) => level.id === 'w6_l4');
+    const citadel = levels[index];
+    const counter = finaleSquad(content, reference);
+    if (citadel === undefined || counter === null) throw new Error('w6_l4 albo skład kontrujący');
+    const runes = runesForTokens(content, [reference.runes], tokensBefore(levels, index));
+    expect(fightLevel(content, citadel, counter, runes).win).toBe(false);
+    expect(reports[index]?.runed.win).toBe(true);
   });
 
   it('żaden kierunek drzewka nie jest bezużyteczny: każdy, brany najpierw, wygrywa kilka poziomów wymagających run', () => {
@@ -269,7 +287,7 @@ describe('trudność', () => {
 
   it('wygrana nie wisi na limicie czasu', () => {
     for (const report of reports) {
-      const result = report.needsRunes ? report.runed : report.plain;
+      const result = report.counter ?? (report.needsRunes ? report.runed : report.plain);
       expect(result.ticks, report.level).toBeLessThanOrEqual(70 * 30);
     }
   });
