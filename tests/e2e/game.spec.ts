@@ -305,7 +305,7 @@ test('szczep Beasts: zakup w sklepie, drzewo siedmiu form i walka Ignitixa', asy
     gold: 500,
     heroes: [
       { id: 1, line: 'beasts', form: 'ignitix', upgrades: 0, runes: [null, null] },
-      { id: 2, line: 'beasts', form: 'tuskovator', upgrades: 0, runes: [null, null] },
+      { id: 2, line: 'beasts', form: 'reaper', upgrades: 0, runes: [null, null] },
     ],
     nextHeroId: 3,
     runes: [],
@@ -444,7 +444,7 @@ test('szczepy Immortals, Plants i Robots: sklep sześciu szczepów, drzewa i wal
     'Nie atakuje. Co 2 s przyzywa sojusznika (życie 100, atak 20); najwyżej 5 naraz.',
   );
   await tree.getByRole('button', { name: 'Ice Ivy' }).click();
-  await expect(page.locator('.form-card')).toContainText('Co 1 s leczy całą drużynę o 25');
+  await expect(page.locator('.form-card')).toContainText('Co 1 s leczy całą drużynę o 40');
   await tree.getByRole('button', { name: 'Toxic Ivy' }).click();
   await expect(page.locator('.form-card')).toContainText('Pociski przebijają wszystkich wrogów');
 

@@ -24,7 +24,7 @@
   {
     "id": "w6_l3",
     "enemies": [
-      { "slot": 0, "unit": "kaisarix", "level": 10 },
+      { "slot": 0, "unit": "kaisarix", "level": 11 },
       { "slot": 1, "unit": "hornix", "level": 11 },
       { "slot": 2, "unit": "defenix", "level": 12 },
       { "slot": 3, "unit": "poisonix", "level": 12 },

@@ -82,7 +82,7 @@ Decyzja autora gry z 2026-10-06: dawne cztery linie ludzi (Miecznicy, Łucznicy,
 | Zbrojny `swordsman_b` (nowa nazwa) | 1 | 320 | 40 | 60 | 0,8 na s | 30 | 25 | `cleave`, `splash` 45 |
 | Tarczownik `guard_a` | 1 | 520 | 22 | 45 | 0,8 na s | 30 | 35 | `slash` |
 | Rycerz `swordsman_b2` | 2, ze Zbrojnego | 700 | 80 | 60 | 0,8 na s | 30 | 30 | `cleave`, `splash` 60 |
-| Berserker `berserker` (nowa) | 2, ze Zbrojnego | 580 | 55 | 70 | 1,2 na s | 30 | 20 | `slash`, `enrage` poniżej 50%: +80% |
+| Berserker `berserker` (nowa) | 2, ze Zbrojnego | 540 | 55 | 70 | 1,2 na s | 30 | 20 | `slash`, `enrage` poniżej 50%: +80% |
 | Strażnik `guard_b` | 2, z Tarczownika | 1150 | 35 | 45 | 0,8 na s | 30 | 45 | `slash`, `periodicHeal` siebie: 30 co 3 s |
 | Pawężnik `pavise_guard` (nowa) | 2, z Tarczownika | 950 | 32 | 45 | 0,8 na s | 30 | 110 | `slash`, `shield` 35 |
 
@@ -119,8 +119,8 @@ Pierwszy z czterech szczepów autora gry (szkice z 2026-10-05; kolor szczepu: br
 | Batfang (ranged) | 1 | 350 | 35 | 10 | co 1,2 s | *320* | 30 | `fang_spit` |
 | Reaper (melee) | 1 | 400 | 50 | 50 | *1,4 na s* | 30 | 10 | `slash` |
 | Spiker (ranged) | 2, z Batfanga | 700 | 40 | 15 | co 1,0 s | *340* | 10 | `spike_volley`, `periodicHeal` siebie: 25 co 1 s, `pierce` |
-| Ironbeak (melee) | 2, z Batfanga | 900 | 80 | 100 | *1,2 na s* | 30 | 180 | `peck` |
-| Tuskovator (melee) | 2, z Reapera | 800 | 90 | 50 | *1,0 na s* | 30 | 225 | `gore` |
+| Ironbeak (melee) | 2, z Batfanga | 900 | 80 | 100 | *1,2 na s* | 30 | 180 | `peck`, `bleed` 30 co 1 s przez 3 s |
+| Tuskovator (melee) | 2, z Reapera | 800 | 90 | 50 | *1,0 na s* | 30 | 225 | `gore`, `charge` 200 (pierwszy cios potrójny) |
 | Ignitix (ranged) | 2, z Reapera | 1000 | 100 | 5 | co 1,2 s (szkic: 0,8) | 1000 (całe pole) | 50 | `fire_spit`, `targetLast` |
 
 | Typ | Zamach | Trafienie | Klip, postawa | Pocisk |
@@ -157,7 +157,7 @@ Ustalenia z autorem (2026-10-05):
 | Cardinal (ranged) | 1 | 450 | 45 | 25 (szkic: 10) | co 1,0 s | 300 | 20 | `cardinal_gaze` |
 | Guardian of hell (melee) | 1 | 400 | 60 | 45 | *1,0 na s* | 30 | 10 | `gore` |
 | Polaris (ranged) | 2, z Cardinala | 1100 | 80 (szkic: 50) | 0 | co 3,0 s | 1000 (całe pole) | 30 | `star_cast`, `pierce` |
-| Ultimus (ranged) | 2, z Cardinala | 1250 | 250 | 50 (szkic: 30) | co 2,5 s (szkic: 3,0) | 320 | 50 | `ray_flare` |
+| Ultimus (ranged) | 2, z Cardinala | 1250 | 250 | 50 (szkic: 30) | co 2,5 s (szkic: 3,0) | 320 | 50 | `ray_flare`, `lifesteal` 100% |
 | Xartix (melee) | 2, z Guardiana | 850 | 90 | 80 | *1,0 na s* | 30 | 75 | `slash`, `doubleDamage` 50 |
 | Enigmatix (melee) | 2, z Guardiana | 1000 | 160 | 65 | *0,4 na s* | 30 | 100 | `cleave`, `shield` 50 |
 
@@ -168,10 +168,10 @@ Ustalenia z autorem (2026-10-05):
 | Bush (ranged) | bazowa | 400 | 15 | 0 | co 1,5 s | 1000 (całe pole) | 10 | `bush_thorn` |
 | Trunk (ranged) | 1 | 600 | 30 | 25 | co 1,5 s | *300* | 10 | `seed_cast` |
 | Ivy (ranged) | 1 | 500 | 40 | 0 | co 1,7 s | 1000 (całe pole) | 30 | `ivy_thorn` |
-| Oak warrior (melee) | 2, z Trunka | 1250 | 150 | 45 | *0,6 na s* | 30 | 300 | `cleave` |
+| Oak warrior (melee) | 2, z Trunka | 1250 | 150 | 45 | *0,6 na s* | 30 | 300 | `cleave`, `splash` 60 |
 | Mother-tree (summoning) | 2, z Trunka | 5000 (szkic: 10 000) | 0 | 0 | co 2,0 s (przyzwanie) | 1000 (całe pole) | 40 | `summon`: przyzywa „Bush ver. 2” |
 | Bush ver. 2 (melee, przyzywany) | – | 100 | 20 | 30 | *1,0 na s* | 30 | 0 | `peck`; nie jest bohaterem |
-| Ice Ivy (ranged) | 2, z Ivy | 600 (szkic: 900) | 20 | 0 | co 2,0 s | 1000 (całe pole) | 10 | `frost_spit`, `periodicHeal` drużyny: 25 co 1 s (szkic: 50) |
+| Ice Ivy (ranged) | 2, z Ivy | 600 (szkic: 900) | 20 | 0 | co 2,0 s | 1000 (całe pole) | 10 | `frost_spit`, `periodicHeal` drużyny: 40 co 1 s (szkic: 50) |
 | Toxic Ivy (ranged) | 2, z Ivy | 500 (szkic: 800) | 10 | 0 | co 1,0 s | 1000 (całe pole) | 30 | `spore_spit`, `pierce`, `poison`: 20 co 1 s przez 5 s |
 
 **Robots** (kolor szczepu: niebieski, świat: „Mechanus town”). Bot → Egzo-bot albo Holo-bot; Egzo-bot → Thermobot albo Ax-bot; Holo-bot → Whirl-bot albo Titan-bot.
@@ -181,10 +181,10 @@ Ustalenia z autorem (2026-10-05):
 | Bot (melee) | bazowa | 200 | 25 | 50 | *1,2 na s* | 30 | 15 | `jab` |
 | Egzo-bot (melee) | 1 | 400 | 40 | 70 | *1,2 na s* | 30 | 25 | `slash` |
 | Holo-bot (ranged) | 1 | 300 | 30 | 0 | co 1,0 s | 1000 (całe pole) | 30 | `glitch_spit` |
-| Thermobot (ranged) | 2, z Egzo-bota | 900 | 130 (szkic: 100) | 80 | co 1,0 s | *200* | 25 | `slag_cast` |
+| Thermobot (ranged) | 2, z Egzo-bota | 900 | 45 (szkic: 100) | 80 | co 1,0 s | *200* | 25 | `slag_cast`, `pierce` |
 | Ax-bot (melee) | 2, z Egzo-bota | 750 | 75 | 80 | *1,25 na s* | 30 | 40 | `cleave`, `doubleDamage` 20 |
 | Whirl-bot (melee) | 2, z Holo-bota | 400 (szkic: 700) | 70 | 130 | *0,8 na s* | 30 | 30 | `slash`, `dodge` 70 |
-| Titan-bot (melee) | 2, z Holo-bota | 1200 | 75 | 45 | *0,9 na s* | 30 | 70 | `gore`, `shield` 10 |
+| Titan-bot (melee) | 2, z Holo-bota | 1200 | 75 | 45 | *0,9 na s* | 30 | 70 | `gore`, `shield` 60 |
 
 Nowe typy ataków (wszystkie z postawą `beast`, trafienie w połowie zamachu):
 
@@ -228,7 +228,7 @@ Co się zmieniło:
 | Szybkość postaci walczących wręcz (ze szkiców) | Monstrosity 25, Reaper 30, Tuskovator 30, Guardian of hell 30, Oak warrior 40, Titan-bot 40, Xartix 75, Whirl-bot 175 | 40, 50, 50, 45, 45, 45, 80, 130 |
 | Tempo ataków wręcz (wartości robocze) | Monstrosity 1,0, Bot 1,0, Reaper 1,2, Tuskovator 0,7, Ironbeak 1,0, Ax-bot 0,8, Titan-bot 0,7; Enigmatix 0,8, Xartix 1,2, Whirl-bot 1,5 | 1,2, 1,2, 1,4, 1,0, 1,2, 1,25, 0,9; 0,4, 1,0, 0,8 |
 | Zasięg strzelców (wartości robocze) | Batfang 220, Spiker 240, Trunk 240; Cardinal 260, Ultimus 260, Thermobot 220 | 320, 340, 300; 240, 220, 200 (Cardinal i Ultimus mają od 2026-10-08 liczby autora: 300 i 320) |
-| Leczenie drużyny przez Ice Ivy (ze szkicu) | 50 na sekundę | 25 na sekundę |
+| Leczenie drużyny przez Ice Ivy (ze szkicu) | 50 na sekundę | 25 na sekundę, od 2026-12-15 40 (autor) |
 
 Szybkości, które zostały: postacie stojące (0), strzelcy ze szkiców (Ignitix 5, Batfang 10, Cardinal 10, Spiker 15, Orb 15, Trunk 25, Ultimus 30, Thermobot 80), Ironbeak 100, Enigmatix 65, Bot 50, Egzo-bot 70, Ax-bot 80 i ludzie (45–70). Chodzące postacie walczące wręcz mieszczą się teraz w skali 40–130. Szybkość Orba, Cardinala i Ultimusa autor zmienił potem sam (niżej, „Zmiany autora z 2026-10-08”).
 
@@ -256,10 +256,20 @@ Dwie korekty wykonawcy do tych liczb, uzgodnione z autorem, żeby reguły balans
 
 Cardinal wygrywa mimo to wszystkie pojedynki swojego stopnia i jest wyjątkiem w teście reguł. Przy liczbach ze szkicu przegrywał z Trunkiem i Holo-botem tylko dlatego, że z szybkością 10 nie nadążał wracać po odrzucie; każda szybkość od 12 albo zasięg od 260 usuwa obie przegrane. Osłabienie ataku nie pomaga: Cardinal przegrywa wtedy z Reaperem, a wszystkie pojedynki wygrywa Reaper, którego jedyną przegraną był Cardinal.
 
+**Umiejętności drugiego stopnia (2026-12-16).** Autor chciał, żeby każda forma drugiej ewolucji czterech szczepów ze szkiców miała umiejętność. Pięć form, które jej nie miały, dostało istniejące cechy (propozycja wykonawcy przyjęta przez autora):
+
+- **Tuskovator:** szarża 200, pierwszy cios w walce jest potrójny; z odrzutem 225 rozbija szyk wroga na starcie.
+- **Ironbeak:** krwawienie 30 co sekundę przez 3 s; szybkie ciosy ciągle je odnawiają.
+- **Ultimus:** kradzież życia 100%, leczy się o tyle, ile zadał (pomysł autora).
+- **Oak warrior:** cios obszarowy o promieniu 60 (zamach konarem).
+- **Thermobot:** przebicie, strumień ognia przechodzi przez cały szereg. Przy ataku 130 drużyna Robots wygrywała ze wszystkimi szczepami, a Beasts nie wygrywali z nikim. Autor wybrał przebicie z niższym atakiem zamiast innej cechy; reguła równowagi szczepów przechodzi dopiero od ataku 45 w dół (przy 50 Robots znów wygrywają wszystko z ulepszeniami).
+
+Przy okazji: Berserker ma 540 życia zamiast 580. Słabszy Thermobot dał mu przewagę pojedynków (12 wygranych na 11 przegranych), a każda forma ludzi ma więcej przegrywać, niż wygrywać. Autor podniósł też sam leczenie Ice Ivy do 40 i tarczę Titan-bota do 60%. Dwanaście poziomów przestrojono (§7); na czterech zmieniła się jednostka: Ax-bot zamiast Titan-bota w Rdzeniu (Titan-bot z tarczą 60% był za mocny nawet na poziomie siły 0) i Polaris albo Cardinal zamiast jednego Ultimusa w Sali zegarów, Wahadle i Komnacie gwiazd (Ultimus z pełną kradzieżą życia tak samo).
+
 Znane nierówności, zostawione świadomie:
 
 - **Orb** wygrywa pojedynek z każdą inną formą bazową (350 życia i strzał wobec 200 życia form walczących wręcz); to liczby ze szkicu i tylko pierwszy stopień gry.
-- **Ultimus** wygrywa 22 z 23 pojedynków form końcowych, **Enigmatix** 20, **Ignitix** 18; **Toxic Ivy** wygrywa 3 (jej pocisk bije wszystkich po trochu, więc liczy się w drużynie), **Mother-tree** przegrywa jeden. Szczepy jako całość są wyrównane: żaden nie wygrywa i żaden nie przegrywa ze wszystkimi pozostałymi.
+- **Ultimus** wygrywa 22 z 23 pojedynków form końcowych i jeden remisuje (od 2026-12-16, z kradzieżą życia, nie przegrywa żadnego), **Titan-bot** 21, **Enigmatix** 20, **Ignitix** 18; **Toxic Ivy** wygrywa 3 (jej pocisk bije wszystkich po trochu, więc liczy się w drużynie), **Mother-tree** przegrywa jeden. Szczepy jako całość są wyrównane: żaden nie wygrywa i żaden nie przegrywa ze wszystkimi pozostałymi.
 - **Cardinal** wygrywa wszystkie 11 pojedynków pierwszej ewolucji. To drugi po Orbie opisany wyjątek od reguły „żadna forma nie wygrywa wszystkiego” (niżej, „Zmiany autora z 2026-10-08”).
 - **Runy mają wartości płaskie** (§5.3), więc ta sama runa waży więcej u bohatera o niskich liczbach, czyli u ludzi. Od wprowadzenia drzewka run pierwsze runy są mniejsze niż dawniej (życie +50 zamiast +100).
 - Przeciwnicy i nagrody wszystkich światów są zbalansowane osobno, do pięcioosobowego składu odniesienia (§7, „Balans poziomów i nagród”).
@@ -573,7 +583,7 @@ Pomysł i decyzje autora gry (2026-12-12, ADR 0029):
 
 | Jednostka | `maxHp` | `attack` | `moveSpeed` | Tempo ataków | `range` | `knockback` | Typ ataku i cechy |
 |---|---|---|---|---|---|---|---|
-| Dominix (melee, boss finałowy) | 11000 | 200 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 300, `enrage` poniżej 50% życia: +50% ataku |
+| Dominix (melee, boss finałowy) | 11000 | 300 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 300, `enrage` poniżej 50% życia: +50% ataku |
 
 - **Tak trudny jak czwarty poziom Cytadeli, ale dla innego składu** (decyzja autora z 2026-12-15): fala z miecza rani prawie cały szyk naraz. Pokonuje go wytrzymały front z leczeniem całej drużyny (np. enigmatix, whirl_bot, archer_b2, ice_ivy, ignitix), a nie strzelcy z przebiciem i trucizną, którzy wygrywają czwarty poziom. Skład odniesienia przegrywa z nim nawet z runami; zamiast tego balans sprawdza skład kontrujący (ADR 0029).
 
@@ -631,7 +641,7 @@ Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poz
 | Hala montażowa | Egzo-bot +2, Bot +4, Bot +4, Holo-bot +1 | 600 |  | B0 A4 B0 A4 A4 |
 | Odlewnia | Katanix +2, Bot +3, Bot +3, Holo-bot +1 | 700 |  | B0 A4 B0 B0 A4 |
 | Elektrownia | Egzo-bot +3, Egzo-bot +3, Bot +4, Bot +4, Holo-bot +1 | 800 | tak | B1 B0 B0 B0 B0 |
-| Rdzeń (boss) | Titan-bot, Defenix, Bot +3, Bot +3, Holo-bot +2 | 950 |  | 5 × B1, runy: 4 |
+| Rdzeń (boss) | Ax-bot, Defenix, Bot +3, Bot +3, Holo-bot +2 | 950 |  | 5 × B1, runy: 4 |
 
 ### Świat 3: Living swamps (6800 złota)
 
@@ -642,28 +652,28 @@ Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poz
 | Cierniowy gąszcz | Trunk +1, Bush +2, Trunk +3, Ivy +1, Ivy +3 | 850 |  | B4 B3 B4 B3 B3 |
 | Mglista topiel | Hornix +5, Trunk +4, Bush +5, Bush +4, Bush +5 | 1300 |  | 5 × B4 |
 | Trujący gaj | Kaisarix +1, Trunk +2, Bush +1, Ivy +2, Bush +2 | 1600 | tak | C0 B4 B4 B4 B4 |
-| Serce bagien (boss) | Axin 1 +4, Oak warrior +5, Trunk +3, Ivy +4, Bush +5 | 1600 |  | C0 B4 C0 B4 B4, runy: 6 |
+| Serce bagien (boss) | Axin 1 +1, Oak warrior +3, Trunk +3, Ivy +4, Bush +4 | 1600 |  | C0 B4 C0 B4 B4, runy: 6 |
 
 ### Świat 4: Jungle of doom (10900 złota)
 
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
-| Ścieżka łowców | Tuskovator +10, Ironbeak +10, Reaper +11, Batfang +10, Batfang +10 | 1600 |  | C0 B4 C0 C0 B4 |
+| Ścieżka łowców | Tuskovator +7, Ironbeak +8, Reaper +10, Batfang +10, Batfang +10 | 1600 |  | C0 B4 C0 C0 B4 |
 | Wodopój | Ironbeak +8, Tuskovator +7, Defenix +7, Batfang +8, Assasinix +8 | 1600 | tak | C0 B4 C0 C0 C0 |
-| Legowisko | Tuskovator +6, Ironbeak +6, Reaper +4, Ignitix +6, Batfang +6 | 1700 |  | 5 × C0 |
-| Żebra olbrzyma | Hornix +8, Tuskovator +10, Ironbeak +7, Batfang +10, Poisonix +10 | 1800 |  | C1 C0 C1 C0 C0 |
-| Wąwóz kłów | Tuskovator +4, Ironbeak +4, Kaisarix +1, Spiker +1, Ignitix +1 | 1900 | tak | C1 C0 C1 C1 C1 |
-| Paszcza wulkanu (boss) | Axin 2 +2, Tuskovator +3, Ironbeak +2, Ignitix +2, Spiker +2 | 2300 |  | C2 C1 C1 C1 C1, runy: 8 |
+| Legowisko | Tuskovator +6, Ironbeak +6, Reaper +4, Ignitix +4, Batfang +6 | 1700 |  | 5 × C0 |
+| Żebra olbrzyma | Hornix +8, Tuskovator +7, Ironbeak +7, Batfang +10, Poisonix +9 | 1800 |  | C1 C0 C1 C0 C0 |
+| Wąwóz kłów | Tuskovator +4, Ironbeak +4, Kaisarix +1, Spiker +1, Ignitix +2 | 1900 | tak | C1 C0 C1 C1 C1 |
+| Paszcza wulkanu (boss) | Axin 2 +2, Tuskovator +3, Ironbeak +2, Ignitix +4, Spiker +2 | 2300 |  | C2 C1 C1 C1 C1, runy: 8 |
 
 ### Świat 5: Tower of time (13800 złota)
 
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
 | Podnóże wieży | Xartix +6, Xartix +4, Cardinal +5, Cardinal +6, Polaris +4 | 2000 |  | C2 C1 C2 C2 C2 |
-| Schody bez końca | Enigmatix +3, Xartix +2, Cardinal +3, Poisonix +3, Polaris +3 | 2100 | tak | C3 C2 C3 C2 C2 |
-| Sala zegarów | Enigmatix +1, Xartix +2, Cardinal +3, Ultimus +1, Polaris +2 | 2200 |  | C3 C2 C3 C3 C3 |
-| Wahadło | Kaisarix +2, Enigmatix +3, Hornix +3, Ultimus, Polaris +2 | 2300 |  | C4 C3 C4 C3 C3 |
-| Komnata gwiazd | Enigmatix +3, Enigmatix +1, Xartix +1, Ultimus, Ultimus +1 | 2400 | tak | 5 × C4 |
+| Schody bez końca | Enigmatix +3, Xartix +2, Cardinal +3, Poisonix +3, Polaris +4 | 2100 | tak | C3 C2 C3 C2 C2 |
+| Sala zegarów | Enigmatix +1, Xartix +2, Cardinal +3, Polaris +1, Polaris +4 | 2200 |  | C3 C2 C3 C3 C3 |
+| Wahadło | Kaisarix +2, Enigmatix +3, Hornix +3, Polaris, Polaris +2 | 2300 |  | C4 C3 C4 C3 C3 |
+| Komnata gwiazd | Enigmatix +2, Enigmatix +1, Xartix +1, Ultimus, Cardinal +1 | 2400 | tak | 5 × C4 |
 | Szczyt wieży (boss) | Axin 3, Enigmatix +2, Xartix +2, Ultimus, Polaris +2 | 2800 |  | 5 × C4, runy: 10 |
 
 ### Świat 6: Cytadela Akronix (22900 złota)
@@ -672,7 +682,7 @@ Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poz
 |---|---|---|---|---|
 | Czaty zwiadowców | Katanix +25, Defenix +24, Bowix +23, Assasinix +25, Assasinix +25 | 3000 |  | 5 × C4, runy: 10 |
 | Koszary | Defenix +18, Defenix +19, Katanix +18, Katanix +19, Poisonix +19 | 3400 | tak | 5 × C4, runy: 10 |
-| Pracownia trucizn | Kaisarix +10, Hornix +11, Defenix +12, Poisonix +12, Poisonix +12 | 3700 |  | 5 × C4, runy: 11 |
+| Pracownia trucizn | Kaisarix +11, Hornix +11, Defenix +12, Poisonix +12, Poisonix +12 | 3700 |  | 5 × C4, runy: 11 |
 | Stajnie bestii | Kaisarix +10, Kaisarix +12, Hornix +11, Hornix +11, Poisonix +10 | 4000 |  | 5 × C4, runy: 11 |
 | Sala wojenna | Axin 3, Axin 2, Axin 1 +1, Hornix, Poisonix +2 | 4300 | tak | 5 × C4, runy: 11 |
 | Tron Axinów (boss) | Dominix (sam, w środku pozycji wroga) | 4500 |  | 5 × C4, runy: 12 |

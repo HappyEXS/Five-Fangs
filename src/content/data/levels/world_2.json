@@ -52,7 +52,7 @@
   {
     "id": "w2_l6",
     "enemies": [
-      { "slot": 0, "unit": "titan_bot", "level": 0 },
+      { "slot": 0, "unit": "ax_bot", "level": 0 },
       { "slot": 1, "unit": "defenix", "level": 0 },
       { "slot": 2, "unit": "bot", "level": 3 },
       { "slot": 3, "unit": "bot", "level": 3 },

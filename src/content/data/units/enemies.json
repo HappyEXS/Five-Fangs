@@ -200,7 +200,7 @@
     "id": "dominix",
     "kind": "melee",
     "maxHp": 11000,
-    "attack": 200,
+    "attack": 300,
     "moveSpeed": 40,
     "attackSpeed": 0.35,
     "range": 45,

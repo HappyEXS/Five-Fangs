@@ -20,7 +20,7 @@ Jego decyzje na pytania wykonawcy:
 
 ### Boss
 
-- Jednostka `dominix` („Dominix”) w `units/enemies.json`: walczy wręcz, ma 11 000 życia, zadaje 200 obrażeń co ok. 2,9 s (`cleave`), chodzi wolno (40), ma zasięg 45, odrzut 300, tarczę 20%, cios obszarowy o promieniu 300 (fala z miecza dosięga prawie całego szyku gracza) i szał poniżej połowy życia (+50% ataku). Skala 2,2: największy Axin ma 1,5, zwykłe postacie ok. 1,4.
+- Jednostka `dominix` („Dominix”) w `units/enemies.json`: walczy wręcz, ma 11 000 życia, zadaje 300 obrażeń co ok. 2,9 s (autor podniósł atak z 200 sam, 2026-12-15) (`cleave`), chodzi wolno (40), ma zasięg 45, odrzut 300, tarczę 20%, cios obszarowy o promieniu 300 (fala z miecza dosięga prawie całego szyku gracza) i szał poniżej połowy życia (+50% ataku). Skala 2,2: największy Axin ma 1,5, zwykłe postacie ok. 1,4.
 - **Boss spoza szczepów**: nie jest formą żadnej linii ani członkiem szczepu wrogów (`isSoloBoss` w `game/finale.ts`). Dlatego nie ma go w zakładce Bohaterowie, a arena go nie losuje. Nowe pole w danych nie było potrzebne.
 - Grafika powstaje skryptem jak reszta Akronix (`scripts/lib/skins/akronix/dominix.ts`), w zwykłej gęstości atlasu. W podwójnej rozdzielczości ekranu boss jest odrobinę mniej ostry od reszty postaci; osobna gęstość dla jednej skórki wymagałaby zmiany formatu atlasu, na razie niepotrzebnej.
 - **Ostatni poziom** (`w6_l6`): Dominix sam, na poziomie siły 0, w środkowym miejscu pozycji wroga (slot 2). Stamtąd na mapie nie zasłania go tabliczka poziomu, a w walce ma więcej drogi do składu gracza.
