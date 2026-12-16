@@ -139,6 +139,8 @@ describe('buildBattle', () => {
       'axin_1',
       'axin_2',
       'axin_3',
+      // Boss finałowy spoza szczepów (ADR 0029).
+      'dominix',
     ]);
   });
 });

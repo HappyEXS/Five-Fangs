@@ -7,6 +7,8 @@
 //
 // Każda migracja ma test z zapisanym przykładowym plikiem w tests/fixtures/saves/.
 
+import { FNV_OFFSET_BASIS, hashByte } from '../core/hash.ts';
+
 export type Migration = (save: Record<string, unknown>) => Record<string, unknown>;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -125,9 +127,31 @@ function dropRewardRunes(save: Record<string, unknown>): Record<string, unknown>
   return { ...save, saveVersion: 5, heroes, runes: [] };
 }
 
+/**
+ * v5 → v6: ziarno losowania rywali na arenie (ADR 0027). Migracja nie może losować, więc
+ * wylicza je z treści starego zapisu (FNV-1a z tekstu JSON): ten sam plik daje zawsze to samo
+ * ziarno, a różne zapisy różne.
+ */
+function addArenaSeed(save: Record<string, unknown>): Record<string, unknown> {
+  const text = JSON.stringify(save);
+  let hash = FNV_OFFSET_BASIS;
+  for (let index = 0; index < text.length; index++) hash = hashByte(hash, text.charCodeAt(index));
+  return { ...save, saveVersion: 6, arenaSeed: hash >>> 0 };
+}
+
+/**
+ * v6 → v7: licznik rozegranych walk (ADR 0028). Starsze wersje gry walk nie liczyły; autor gry
+ * zdecydował, że stare zapisy zaczynają od zera.
+ */
+function addBattleCount(save: Record<string, unknown>): Record<string, unknown> {
+  return { ...save, saveVersion: 7, battles: 0 };
+}
+
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: linesToHeroes,
   2: formIndexToUnit,
   3: mergeHumanLines,
   4: dropRewardRunes,
+  5: addArenaSeed,
+  6: addBattleCount,
 };

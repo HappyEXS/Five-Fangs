@@ -56,7 +56,8 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
   // Whirl-bot 175 → 130, Titan-bot 40 → 45. Autor zmienił potem sam (2026-10-08): szybkość
   // Orba 15 → 30, Cardinala 10 → 25 i Ultimusa 30 → 50, atak Polarisa 50 → 80 i Thermobota
   // 100 → 130, życie Ice Ivy 900 → 600, Toxic Ivy 800 → 500 i Whirl-bota 700 → 400. Reszta liczb
-  // jest ze szkiców.
+  // jest ze szkiców. Atak Thermobota spadł potem do 45 (2026-12-16), bo z przebiciem, które
+  // wybrał autor, drużyna Robots wygrywała ze wszystkimi szczepami.
   it('życie, atak, szybkość i odrzut to liczby ze szkiców po zmianach autora', () => {
     const stats = (id: string) => {
       const { base } = unit(id);
@@ -110,7 +111,7 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
       bot: [200, 25, 50, 15],
       egzo_bot: [400, 40, 70, 25],
       holo_bot: [300, 30, 0, 30],
-      thermobot: [900, 130, 80, 25],
+      thermobot: [900, 45, 80, 25],
       ax_bot: [750, 75, 80, 40],
       whirl_bot: [400, 70, 130, 30],
       titan_bot: [1200, 75, 45, 70],
@@ -173,14 +174,15 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
     expect(traits('enigmatix')).toEqual([0, 0, 50]);
     expect(traits('ax_bot')).toEqual([20, 0, 0]);
     expect(traits('whirl_bot')).toEqual([0, 70, 0]);
-    expect(traits('titan_bot')).toEqual([0, 0, 10]);
+    // Tarczę Titan Bota autor podniósł z 10 do 60 (2026-12-15).
+    expect(traits('titan_bot')).toEqual([0, 0, 60]);
   });
 
-  // Szkic podaje 50 na sekundę; przy balansie leczenie spadło do 25, bo drużyna z Ice Ivy
-  // była nie do przebicia (ADR 0024). To jedyna zmieniona liczba zdolności ze szkiców.
-  it('Ice Ivy leczy całą drużynę o 25 co sekundę, pocisk Toxic Ivy przebija wszystkich', () => {
+  // Szkic podaje 50 na sekundę; przy balansie leczenie spadło do 25 (ADR 0024), a autor
+  // podniósł je potem do 40 (2026-12-15).
+  it('Ice Ivy leczy całą drużynę o 40 co sekundę, pocisk Toxic Ivy przebija wszystkich', () => {
     const ice = unit('ice_ivy').base;
-    expect([ice.healAmount, ice.healInterval, ice.healTeam]).toEqual([25, 30, true]);
+    expect([ice.healAmount, ice.healInterval, ice.healTeam]).toEqual([40, 30, true]);
     const toxic = unit('toxic_ivy').base;
     expect(toxic.pierce).toBe(true);
     expect(toxic.targetLast).toBe(false);
@@ -192,6 +194,13 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
     // 20 życia co sekundę przez 5 sekund.
     expect([toxic.dotDamage, toxic.dotInterval, toxic.dotTicks]).toEqual([20, 30, 5]);
     expect(unit('polaris').base.pierce).toBe(true);
+  });
+
+  // Umiejętności dla form drugiego stopnia, które ich nie miały (autor gry, 2026-12-16).
+  it('Ultimus leczy się o całe zadane obrażenia, Oak Warrior bije obszarowo, Thermobot przebija', () => {
+    expect(unit('ultimus').base.lifestealPercent).toBe(100);
+    expect(unit('oak_warrior').base.splashRadius).toBe(60 * 256);
+    expect(unit('thermobot').base.pierce).toBe(true);
   });
 
   it('każdy strzelec ma własny pocisk wypuszczany z właściwej wysokości', () => {

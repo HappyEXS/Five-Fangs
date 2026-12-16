@@ -195,5 +195,23 @@
     "traits": [{ "type": "shield", "percent": 10 }],
     "skin": "axin_3",
     "scale": 1.5
+  },
+  {
+    "id": "dominix",
+    "kind": "melee",
+    "maxHp": 11000,
+    "attack": 300,
+    "moveSpeed": 40,
+    "attackSpeed": 0.35,
+    "range": 45,
+    "knockback": 300,
+    "attackType": "cleave",
+    "traits": [
+      { "type": "shield", "percent": 20 },
+      { "type": "splash", "radius": 300 },
+      { "type": "enrage", "hpBelow": 50, "attackBonus": 50 }
+    ],
+    "skin": "dominix",
+    "scale": 2.2
   }
 ]

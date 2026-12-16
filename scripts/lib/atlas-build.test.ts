@@ -116,8 +116,9 @@ describe('atlas placeholder', () => {
         expect(names).toContain(`${skin}/${slot}`);
       }
     }
-    // Cztery szczepy po siedem form, krzak przyzywany przez Mother-tree i dziesięciu Akronixów.
-    expect(tribes).toHaveLength(4 * 7 + 1 + 10);
+    // Cztery szczepy po siedem form, krzak przyzywany przez Mother-tree, dziesięciu Akronixów
+    // i ich Władca, boss finałowy.
+    expect(tribes).toHaveLength(4 * 7 + 1 + 10 + 1);
     for (const projectile of [
       'arrow',
       'fang',

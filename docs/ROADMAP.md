@@ -297,6 +297,17 @@ Autor gry: karta formy w Bohaterach ma pokazywać same statystyki tej formy, bo 
 
 Poza zakresem: cofanie wyboru w drzewku, inne działanie run odrzutu i szybkości (w obecnych regułach walki pomagają tylko w części walk), finałowy boss gry.
 
+## M5s – Arena, licznik walk i koniec gry (2026-12-12)
+
+Autor gry: brakuje poziomu do zdobywania złota, bo powtórki za 25% są nudne. Kafel w rogu mapy, ten sam w każdym świecie; losowi rywale dopasowani do postępu, bez podglądu. Jego decyzje: siła według postępu na mapie, nagroda 100% następnego poziomu, nowi rywale po każdej walce, pula ze światów, do których gracz doszedł, dostępna od początku gry (ADR 0027).
+
+| Id | Zadanie | Dni | Kryterium ukończenia | Status |
+|---|---|---|---|---|
+| M5s-1 | Arena: losowanie rywali z ziarna w zapisie, dobór siły symulacją do poziomu-wzorca, nagroda; zapis v6 z migracją; kafel, tabliczka, walka i wynik | 1,5 | Testy jednostkowe areny, gry, tła i migracji z plikiem `v6.json`; e2e `arena.spec.ts`; pomiar skryptem balansu: skład odniesienia wygrywa arenę w większości losowań | gotowe (wygląd i progi do oceny autora) |
+| M5s-2 | Licznik rozegranych walk jako wynik gracza: zapis v7 z migracją od zera, liczenie przy wejściu do walki (także arena i „Wyjdź”), licznik przy złocie, w walce i na ekranie startowym (ADR 0028) | 0,5 | Testy gry i migracji z plikiem `v7.json`; e2e `battle-count.spec.ts` | gotowe (ikona i miejsca do oceny autora) |
+| M5s-3 | Boss finałowy Dominix spoza szczepów (skórka, jednostka, sam na ostatnim poziomie, Axiny na przedostatnim, oba przestrojone; Dominix potem utrudniony do poziomu w6_l4 i strojony pod skład kontrujący) i napisy końcowe po pierwszym przejściu gry (ADR 0029) | 1 | Testy `finale.test.ts`, reguł poziomów z wyjątkiem finału, gry i tła; e2e `finale.spec.ts`; raport balansu: wszystkie poziomy „zgodne”, finał według składu kontrującego | gotowe (wygląd, nazwa, liczby i treść napisów do oceny autora) |
+| M5s-4 | Umiejętności drugiego stopnia dla pięciu form szczepów ze szkiców bez cech (szarża Tuskovatora, krwawienie Ironbeaka, kradzież życia Ultimusa, cios obszarowy Oak warriora, przebicie Thermobota z atakiem 45), Berserker 540 życia, dwanaście poziomów przestrojonych; opisy cech bez dopisku o stałym rytmie | 0,5 | Testy szczepów, równowagi bohaterów i reguł poziomów; raporty balansu: szczepy wyrównane, wszystkie poziomy „zgodne”; e2e | gotowe (wartości cech do oceny autora) |
+
 ## M6 – Szlif (zakres do doprecyzowania po M5)
 
 | Id | Zadanie | Dni | Kryterium ukończenia | Status |

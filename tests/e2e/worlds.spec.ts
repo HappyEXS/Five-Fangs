@@ -54,7 +54,7 @@ test('mapa sześciu światów: strzałki zmieniają tło, szlak i nazwy poziomó
   const previous = page.getByRole('button', { name: /^Poprzedni świat/ });
   const next = page.getByRole('button', { name: /^Następny świat/ });
   const pips = page.locator('.world-pip');
-  const tiles = page.locator('.tile');
+  const tiles = page.locator('.trail .tile');
 
   // Mapa otwiera się na świecie, do którego gracz doszedł, na pierwszym nieprzeszłym poziomie.
   await expect(page.locator('.world-name')).toHaveText('Mechanus town');
@@ -105,16 +105,10 @@ test('mapa sześciu światów: strzałki zmieniają tło, szlak i nazwy poziomó
   await expect(page.locator('.fight-note')).toHaveText(
     'Zablokowany. Najpierw przejdź „Szczyt wieży”.',
   );
-  // Także dalszy zablokowany poziom da się obejrzeć: finał gry z trzema Axinami i ich świtą.
+  // Także dalszy zablokowany poziom da się obejrzeć: finał gry z samym Władcą Akronix (ADR 0029).
   await tiles.last().click();
   await expect(page.locator('.plaque')).toContainText('Tron Axinów');
-  await expect(page.locator('.unit-tag-enemy .unit-name')).toHaveText([
-    'Axin 3',
-    'Axin 2',
-    'Axin 1',
-    'Kaisarix',
-    'Poisonix',
-  ]);
+  await expect(page.locator('.unit-tag-enemy .unit-name')).toHaveText(['Dominix']);
   await expect(page.locator('.fight-note')).toHaveText(
     'Zablokowany. Najpierw przejdź „Sala wojenna”.',
   );

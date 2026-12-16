@@ -1,20 +1,34 @@
 // HUD walki i arkusz wyniku. W walce gracz może tylko wstrzymać, zmienić prędkość albo wyjść;
-// w dolnych rogach widzi miniaturki postaci, które jeszcze żyją: swoje z lewej, wroga z prawej.
+// w dolnych rogach widzi miniaturki postaci, które jeszcze żyją: swoje z lewej, wroga z prawej,
+// a pod nazwą poziomu licznik rozegranych walk (ADR 0028), z tą walką włącznie.
 // Po walce widzi nagrody i jednym przyciskiem wraca na mapę.
 import { useEffect, useRef } from 'preact/hooks';
 import { levelNameKey } from '../content/i18n/keys.ts';
+import type { CompiledLevel } from '../content/load-progression.ts';
 import type { StageControls } from '../game/battle-stage.ts';
+import { finalLevel } from '../game/finale.ts';
 import type { BattleOutcome, Game } from '../game/game.ts';
 import { t, tName } from '../game/i18n.ts';
 import type { Rewards } from '../game/progress.ts';
 import type { BattleSpeed } from '../game/save-schema.ts';
 import { formatBattleTime } from '../game/stats.ts';
-import { formatNumber, unitName } from './common.tsx';
+import { BattleCount, formatNumber, unitName } from './common.tsx';
 import type { Gate } from './gate.ts';
 import { Coin, FangMark, RuneMark } from './icons.tsx';
 import { Portrait } from './Portrait.tsx';
 
 const SPEEDS: readonly BattleSpeed[] = [1, 2, 4];
+
+/** Nazwa poziomu walki; arena nie jest poziomem z treści, więc ma własny tekst. */
+function battleName(level: string, arena: CompiledLevel | undefined): string {
+  return arena === undefined ? tName(levelNameKey(level)) : t('arena.name');
+}
+
+/** Powrót na mapę po walce: z areny do areny w tym samym świecie, inaczej do poziomu. */
+function backToMap(game: Game, level: string | undefined, arena: CompiledLevel | undefined): void {
+  if (arena === undefined) game.openMap(level);
+  else game.openArena(arena.world);
+}
 
 /**
  * Miniaturki jednej strony w kolejności ze sceny. Poległy zostaje w drzewie jeszcze na czas
@@ -42,14 +56,20 @@ function Faces(props: { stage: StageControls; side: 'player' | 'enemy' }) {
   );
 }
 
-export function BattleHud(props: { game: Game; gate: Gate; stage: StageControls; level: string }) {
+export function BattleHud(props: {
+  game: Game;
+  gate: Gate;
+  stage: StageControls;
+  level: string;
+  arena?: CompiledLevel | undefined;
+}) {
   const { game, gate, stage } = props;
   const paused = stage.paused.value;
   const speed = game.save.value.settings.battleSpeed;
   return (
     <div class="screen hud">
       <header class="hud-level">
-        <h2 class="hud-name">{tName(levelNameKey(props.level))}</h2>
+        <h2 class="hud-name">{battleName(props.level, props.arena)}</h2>
         <p class="hud-time">
           {stage.assets.value === 'ready'
             ? t('battle.time', {
@@ -58,6 +78,7 @@ export function BattleHud(props: { game: Game; gate: Gate; stage: StageControls;
               })
             : t('battle.loading')}
         </p>
+        <BattleCount game={game} />
       </header>
       <div class="hud-controls">
         <button type="button" class="btn" aria-pressed={paused} onClick={stage.togglePause}>
@@ -79,7 +100,7 @@ export function BattleHud(props: { game: Game; gate: Gate; stage: StageControls;
         <button
           type="button"
           class="btn"
-          onClick={() => void gate.pass(() => game.openMap(props.level))}
+          onClick={() => void gate.pass(() => backToMap(game, props.level, props.arena))}
         >
           {t('battle.exit')}
         </button>
@@ -106,7 +127,7 @@ function RewardList(props: { game: Game; rewards: Rewards }) {
           </li>
         )}
       </ul>
-      {!rewards.firstClear && (
+      {!rewards.firstClear && rewards.arena !== true && (
         <p class="note">
           {t('result.reward.replay', { percent: game.content.progression.replayGoldPercent })}
         </p>
@@ -119,6 +140,7 @@ export function ResultScreen(props: {
   game: Game;
   gate: Gate;
   level: string;
+  arena?: CompiledLevel | undefined;
   battle: BattleOutcome;
   rewards: Rewards | null;
 }) {
@@ -131,6 +153,8 @@ export function ResultScreen(props: {
   }, []);
   // Po pierwszym przejściu mapa wybiera kolejny poziom; po porażce i powtórce zostaje na tym samym.
   const advance = rewards?.firstClear === true;
+  // Pierwsze pokonanie bossa finałowego kończy grę napisami (ADR 0029).
+  const finale = advance && props.arena === undefined && level === finalLevel(game.content);
   return (
     <div class="screen result">
       <section class="sheet result-sheet" data-outcome={battle.outcome}>
@@ -138,10 +162,11 @@ export function ResultScreen(props: {
         <h2 class="result-title">{t(won ? 'result.win' : 'result.loss')}</h2>
         <p class="result-level">
           {t('result.summary', {
-            level: tName(levelNameKey(level)),
+            level: battleName(level, props.arena),
             time: formatBattleTime(battle.ticks),
           })}
         </p>
+        {finale && <p class="result-finale">{t('result.finale')}</p>}
         {rewards !== null ? (
           <RewardList game={game} rewards={rewards} />
         ) : (
@@ -155,7 +180,13 @@ export function ResultScreen(props: {
           type="button"
           class="btn btn-primary btn-big"
           data-action="ok"
-          onClick={() => void props.gate.pass(() => game.openMap(advance ? undefined : level))}
+          onClick={() =>
+            void props.gate.pass(() =>
+              finale
+                ? game.openCredits()
+                : backToMap(game, advance ? undefined : level, props.arena),
+            )
+          }
         >
           {t('common.ok')}
         </button>

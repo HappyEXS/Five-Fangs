@@ -57,11 +57,11 @@
   {
     "id": "w3_l6",
     "enemies": [
-      { "slot": 0, "unit": "axin_1", "level": 4 },
-      { "slot": 1, "unit": "oak_warrior", "level": 5 },
+      { "slot": 0, "unit": "axin_1", "level": 1 },
+      { "slot": 1, "unit": "oak_warrior", "level": 3 },
       { "slot": 2, "unit": "trunk", "level": 3 },
       { "slot": 3, "unit": "ivy", "level": 4 },
-      { "slot": 4, "unit": "bush", "level": 5 }
+      { "slot": 4, "unit": "bush", "level": 4 }
     ],
     "rewards": { "gold": 1600 }
   }

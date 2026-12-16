@@ -20,6 +20,9 @@
   position: absolute;
   top: 2.2%;
   right: 1.6%;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
 }
 
 .rail {
@@ -427,4 +430,79 @@
   .world-arrow {
     transition: none;
   }
+}
+
+/* Arena (ADR 0027): kafel w lewym dolnym rogu, pod linią podłogi, ten sam w każdym świecie.
+   Ma kształt tarczy, żeby nie mylił się z kaflami szlaku. */
+
+.arena-spot {
+  top: calc(var(--floor) + 4.6em);
+  left: 6.4%;
+}
+
+/* Arena to nie kolejny poziom szlaku: czerwony kafel z jasnym napisem. Wybrana dostaje
+   nagietkowy kolor jak każdy wybrany kafel. */
+.tile-arena {
+  gap: 0.1em;
+  padding-top: 0.9em;
+  justify-items: center;
+}
+
+.tile-arena:not([aria-pressed="true"]) {
+  color: var(--paper);
+}
+
+.tile-arena:not([aria-pressed="true"]) .tile-face {
+  fill: var(--madder);
+}
+
+.tile-arena .icon-arena {
+  position: static;
+  width: 1.6em;
+  height: 1.6em;
+  fill: currentcolor;
+  stroke: currentcolor;
+}
+
+/* Nagroda w rogu kafla: plakietka jak żetony przy przycisku sklepu. */
+.tile-reward {
+  position: absolute;
+  top: -0.7em;
+  right: -1.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.05em 0.45em 0.05em 0.25em;
+  border: var(--line) solid var(--ink);
+  border-radius: 1em;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.85em;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tile-reward .icon {
+  position: static;
+}
+
+.tile-arena .tile-name {
+  font: 400 1.2em / 1 var(--display);
+}
+
+.plaque-name-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+}
+
+.plaque-name-arena .info-btn {
+  font-size: 0.6em;
+}
+
+/* Rywal areny: przed walką widać tylko znak zapytania. */
+.unit-tag-unknown .unit-name {
+  font: 400 1.6em / 1 var(--display);
 }

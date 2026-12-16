@@ -325,3 +325,115 @@ describe('eksport, import i reset', () => {
     expect(game.save.value.settings.lang).toBe('pl');
   });
 });
+
+describe('arena', () => {
+  it('wybór areny zostawia mapę przy oglądanym świecie', () => {
+    const game = start();
+    game.openArena('world_3');
+    expect(game.scene.value).toEqual({ name: 'map', selected: 'w3_l1', arena: true });
+    // Bez świata: świat, do którego gracz doszedł.
+    game.openArena();
+    expect(game.scene.value).toEqual({ name: 'map', selected: 'w1_l1', arena: true });
+  });
+
+  it('wejście do walki losuje rywali i od razu zapisuje ziarno następnej walki', () => {
+    const { storage, items } = memory();
+    const game = start(storage);
+    const seed = game.save.value.arenaSeed;
+    expect(game.startArena('world_2')).toBe(true);
+    const scene = game.scene.value;
+    if (scene.name !== 'battle' || scene.arena === undefined) throw new Error('no arena battle');
+    expect(scene.level).toBe('arena');
+    expect(scene.arena.world).toBe('world_2');
+    expect(scene.arena.enemies.length).toBeGreaterThan(0);
+    expect(game.save.value.arenaSeed).not.toBe(seed);
+    const stored = decodeSave(items.get(SAVE_KEY) ?? '');
+    expect(stored.kind === 'ok' && stored.save.arenaSeed).toBe(game.save.value.arenaSeed);
+  });
+
+  it('wygrana daje złoto areny bez zaliczania poziomu; przegrana nic', () => {
+    const game = start();
+    game.startArena('world_1');
+    const scene = game.scene.value;
+    if (scene.name !== 'battle' || scene.arena === undefined) throw new Error('no arena battle');
+    const arena = scene.arena;
+    game.finishBattle('arena', WIN);
+    expect(game.save.value.gold).toBe(FIRST);
+    expect(game.save.value.levels).toEqual({});
+    expect(game.scene.value).toEqual({
+      name: 'result',
+      level: 'arena',
+      battle: WIN,
+      rewards: { firstClear: false, gold: FIRST, runeToken: false, arena: true },
+      arena,
+    });
+    game.startArena('world_1');
+    game.finishBattle('arena', LOSS);
+    expect(game.save.value.gold).toBe(FIRST);
+    expect(game.scene.value).toMatchObject({ name: 'result', rewards: null });
+  });
+
+  it('pusty skład nie wchodzi na arenę i nie zużywa ziarna', () => {
+    const game = start();
+    game.removeFromSquad(0);
+    game.removeFromSquad(1);
+    const seed = game.save.value.arenaSeed;
+    expect(game.startArena('world_1')).toBe(false);
+    expect(game.save.value.arenaSeed).toBe(seed);
+  });
+});
+
+describe('licznik rozegranych walk (ADR 0028)', () => {
+  it('liczy każde wejście do walki: poziom, powtórkę, przegraną, wyjście i arenę', () => {
+    const { storage, items } = memory();
+    const game = start(storage);
+    expect(game.save.value.battles).toBe(0);
+    game.startBattle('w1_l1');
+    expect(game.save.value.battles).toBe(1);
+    game.finishBattle('w1_l1', LOSS);
+    // Wyjście w trakcie walki nie cofa licznika: walka liczy się już przy wejściu.
+    game.startBattle('w1_l1');
+    game.openMap();
+    game.startBattle('w1_l1');
+    game.finishBattle('w1_l1', WIN);
+    game.startBattle('w1_l1');
+    game.finishBattle('w1_l1', WIN);
+    game.startArena('world_1');
+    game.finishBattle('arena', LOSS);
+    expect(game.save.value.battles).toBe(5);
+    const stored = decodeSave(items.get(SAVE_KEY) ?? '');
+    expect(stored.kind === 'ok' && stored.save.battles).toBe(5);
+  });
+
+  it('nie liczy walki, która się nie zaczęła, a nowa gra zaczyna od zera', () => {
+    const game = start();
+    expect(game.startBattle('w1_l2')).toBe(false);
+    game.removeFromSquad(0);
+    game.removeFromSquad(1);
+    expect(game.startBattle('w1_l1')).toBe(false);
+    expect(game.startArena('world_1')).toBe(false);
+    expect(game.save.value.battles).toBe(0);
+    game.resetProgress();
+    game.startBattle('w1_l1');
+    game.resetProgress();
+    expect(game.save.value.battles).toBe(0);
+  });
+});
+
+describe('koniec gry (ADR 0029)', () => {
+  it('napisy końcowe otwierają się dopiero po przejściu ostatniego poziomu', () => {
+    const game = start();
+    game.openCredits();
+    expect(game.scene.value.name).toBe('title');
+    const levels: Record<string, { cleared: boolean; bestTicks: number }> = {};
+    for (const id of content.worlds.flatMap((world) => world.levels)) {
+      levels[id] = { cleared: true, bestTicks: 500 };
+    }
+    const { storage } = memory({
+      [SAVE_KEY]: JSON.stringify({ ...game.save.value, levels }),
+    });
+    const done = start(storage);
+    done.openCredits();
+    expect(done.scene.value).toEqual({ name: 'credits' });
+  });
+});

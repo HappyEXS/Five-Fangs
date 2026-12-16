@@ -1,8 +1,10 @@
-// Okno ustawień: język, zapis gry (eksport, import, reset), zgłoszenie problemu.
+// Okno ustawień: język, zapis gry (eksport, import, reset), napisy końcowe po przejściu gry,
+// zgłoszenie problemu.
 import { useSignal } from '@preact/signals';
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { LANGUAGES } from '../content/i18n/index.ts';
 import { recentErrors } from '../game/errors.ts';
+import { isGameCompleted } from '../game/finale.ts';
 import type { Game } from '../game/game.ts';
 import { language, t } from '../game/i18n.ts';
 import { buildReport } from '../game/report.ts';
@@ -143,6 +145,22 @@ export function Settings(props: { game: Game; onClose: () => void }) {
           </button>
         )}
       </fieldset>
+      {isGameCompleted(game.content, game.save.value) && (
+        <fieldset class="settings-group">
+          <legend>{t('settings.finale')}</legend>
+          <button
+            type="button"
+            class="btn"
+            data-action="credits"
+            onClick={() => {
+              onClose();
+              game.openCredits();
+            }}
+          >
+            {t('settings.credits')}
+          </button>
+        </fieldset>
+      )}
       <fieldset class="settings-group">
         <legend>{t('settings.report')}</legend>
         <button type="button" class="btn" onClick={onReport}>

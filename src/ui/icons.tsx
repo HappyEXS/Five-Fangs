@@ -32,6 +32,15 @@ export function Coin() {
   );
 }
 
+/** Karb na karbie: rozegrane walki, cztery kreski przekreślone piątą. */
+export function TallyMark() {
+  return (
+    <svg class="icon icon-tally" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 4.5v15M9.5 4.5v15M14 4.5v15M18.5 4.5v15M2.5 16.5L21.5 7.5" />
+    </svg>
+  );
+}
+
 /** Żeton run: kamień z wyrytym znakiem drzewka; wydaje się go w drzewku run w sklepie. */
 export function RuneMark() {
   return (
@@ -91,6 +100,17 @@ export function BookIcon() {
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 6.5C9.5 4.8 6 4.6 3 5.4v13c3-.8 6.5-.6 9 1.1 2.5-1.7 6-1.9 9-1.1v-13c-3-.8-6.5-.6-9 1.1z" />
       <path d="M12 6.5v13" class="icon-hole" />
+    </svg>
+  );
+}
+
+/** Skrzyżowane miecze: arena. */
+export function ArenaIcon() {
+  return (
+    <svg class="icon icon-arena" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 3l11 11M20 3L9 14" fill="none" />
+      <path d="M13 16l3-3 3 3-3 3zM11 16l-3-3-3 3 3 3z" />
+      <path d="M17.5 17.5l3 3M6.5 17.5l-3 3" fill="none" />
     </svg>
   );
 }

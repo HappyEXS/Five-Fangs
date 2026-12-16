@@ -5,7 +5,7 @@ import type { Game } from '../game/game.ts';
 import { t, tName } from '../game/i18n.ts';
 import { displayStats, traitsOf, type UnitSpec } from '../game/stats.ts';
 import { InfoButton } from './InfoButton.tsx';
-import { Coin, RuneMark } from './icons.tsx';
+import { Coin, RuneMark, TallyMark } from './icons.tsx';
 
 export function unitName(unitId: string): string {
   return tName(unitNameKey(unitId));
@@ -57,6 +57,22 @@ export function Purse(props: { game: Game }) {
   );
 }
 
+/**
+ * Licznik rozegranych walk (ADR 0028): karb i liczba. Im mniej walk, tym lepszy wynik, więc
+ * licznik stoi zawsze przy sakiewce, w walce i na ekranie startowym.
+ */
+export function BattleCount(props: { game: Game }) {
+  const { battles } = props.game.save.value;
+  const label = t('common.battles', { count: formatNumber(battles) });
+  return (
+    <span class="battle-count" title={label} data-battles={battles}>
+      <TallyMark />
+      <span class="battle-count-amount">{formatNumber(battles)}</span>
+      <span class="visually-hidden">{label}</span>
+    </span>
+  );
+}
+
 /** Liczba żetonów run: kamień i liczba. Tak samo wygląda zapas gracza i cena runy. */
 export function RuneTokens(props: { count: number }) {
   return (
@@ -95,6 +111,7 @@ export function ScreenHead(props: { game: Game; title: string; info?: readonly s
       <h2 class="screen-title">{props.title}</h2>
       {props.info !== undefined && <InfoButton topic={props.title} lines={props.info} />}
       <span class="spacer" />
+      <BattleCount game={props.game} />
       <Purse game={props.game} />
     </header>
   );

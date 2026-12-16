@@ -15,7 +15,7 @@ import { SAVE_VERSION, type Save } from './save-schema.ts';
 
 // Przykładowe pliki zapisów z kolejnych wersji gry sprawdza tests/saves/fixtures.test.ts.
 const sample: Save = {
-  saveVersion: 5,
+  saveVersion: 7,
   gameVersion: '0.1.0',
   gold: 135,
   heroes: [
@@ -26,6 +26,8 @@ const sample: Save = {
   nextHeroId: 4,
   runes: ['hp_2', 'attack_2'],
   levels: { w1_l1: { cleared: true, bestTicks: 412 } },
+  arenaSeed: 123,
+  battles: 9,
   squad: [1, 2, null, 3, null],
   settings: { lang: 'pl', battleSpeed: 2 },
 };

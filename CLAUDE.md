@@ -66,7 +66,7 @@ Granice są sprawdzane w CI (`pnpm deps:check`). Nie omijaj ich; jeśli są niew
 
 - Musi działać w Node bez DOM. Zero importów z `render`, `ui`, `game`.
 - Stały krok 30 Hz. Czas wyłącznie w **całkowitych tickach**. Konwersja „na sekundę” → „na tick” tylko w kompilacji treści.
-- **Sim nie używa losowości** (ADR 0002). Zakaz: `Math.random`, `Date.now`, `performance.now`. RNG z `core` służy tylko efektom kosmetycznym w `render`.
+- **Sim nie używa losowości** (ADR 0002). Zakaz: `Math.random`, `Date.now`, `performance.now`. RNG z `core` służy tylko efektom kosmetycznym w `render` i losowaniu rywali areny w `game` przed walką, z ziarnem w zapisie (ADR 0027).
 - Stan wyłącznie w liczbach całkowitych w tablicach typowanych: pozycje i zasięgi w podjednostkach (1 jednostka świata = 256), HP i obrażenia jako inty.
 - Zakaz funkcji przestępnych (`Math.sin/cos/tan/exp/log/pow`, `**` z niecałkowitym wykładnikiem). Dozwolone: `+ - * /` z jawnym zaokrągleniem, `abs`, `min`, `max`, `floor`, `ceil`, `round`, `trunc`, `Math.imul`.
 - Iteracja w stałej kolejności (po `unitId`). Remisy rozstrzygane jawnie (niższe id).
@@ -95,7 +95,7 @@ Granice są sprawdzane w CI (`pnpm deps:check`). Nie omijaj ich; jeśli są niew
 - Dane surowe są czytelne dla człowieka (sekundy, stopnie, stringowe id). Kompilacja zamienia je na struktury runtime (ticki, indeksy, tablice typowane).
 - Walidator sprawdza spójność odwołań, unikalność id i zgodność znacznika `hit` w klipie animacji z `hitFraction` ataku.
 - Balans zmieniaj w danych, nie w kodzie. Po zmianie balansu uruchom `pnpm balance` i `pnpm balance:heroes` i porównaj raporty.
-- Reguły poziomów i nagród (ADR 0025) pilnuje test `scripts/lib/level-rules.test.ts`: ok. 60 000 złota w grze, 3–5 wrogów na poziom (dwóch na dwóch pierwszych), Akronix w kolejności pocztu, Axiny jako bossowie światów 3–5, a każdy poziom „zgodny”: zwykły bez zapasu dla składu odniesienia, boss wymaga run. Zmiana kosztów, liczb bohaterów albo nagród przesuwa skład odniesienia, więc po niej dostrój poziomy, które przestały być zgodne.
+- Reguły poziomów i nagród (ADR 0025) pilnuje test `scripts/lib/level-rules.test.ts`: ok. 60 000 złota w grze, 3–5 wrogów na poziom (dwóch na dwóch pierwszych; na ostatnim sam boss finałowy spoza szczepów, ADR 0029), Akronix w kolejności pocztu, Axiny jako bossowie światów 3–5, a każdy poziom „zgodny”: zwykły bez zapasu dla składu odniesienia, boss wymaga run; boss finałowy kontruje inny typ składu, więc skład odniesienia przegrywa z nim nawet z runami, a wygrywa skład kontrujący z pola `finale` w `balance/reference-squads.json` (ADR 0029). Zmiana kosztów, liczb bohaterów albo nagród przesuwa skład odniesienia, więc po niej dostrój poziomy, które przestały być zgodne.
 - Runy bierze się z drzewka run (ADR 0026): cztery kierunki po sześć run w `runes.json`, żeton run za drugi i piąty poziom każdego świata. Bossowie i Cytadela są strojeni do planu run składu odniesienia (życie i atak na zmianę), więc zmiana wartości run życia albo ataku też wymaga ich dostrojenia. Runa szybkości ma wartość będącą wielokrotnością 15 i nie działa na jednostkę o szybkości 0.
 - Reguły balansu bohaterów (ADR 0024) pilnuje test `scripts/lib/hero-balance.test.ts`: ludzie słabsi od szczepów ze szkiców, szczepy ze szkiców wyrównane między sobą, postacie walczące wręcz w skali szybkości 40–130. Liczby ze szkiców autora zmieniaj tylko, gdy wyraźnie odstają, i wypisz każdą zmianę.
 

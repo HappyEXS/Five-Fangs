@@ -12,8 +12,18 @@ import v2 from '../fixtures/saves/v2.json' with { type: 'json' };
 import v3 from '../fixtures/saves/v3.json' with { type: 'json' };
 import v4 from '../fixtures/saves/v4.json' with { type: 'json' };
 import v5 from '../fixtures/saves/v5.json' with { type: 'json' };
+import v6 from '../fixtures/saves/v6.json' with { type: 'json' };
+import v7 from '../fixtures/saves/v7.json' with { type: 'json' };
 
-const FIXTURES: Readonly<Record<number, unknown>> = { 1: v1, 2: v2, 3: v3, 4: v4, 5: v5 };
+const FIXTURES: Readonly<Record<number, unknown>> = {
+  1: v1,
+  2: v2,
+  3: v3,
+  4: v4,
+  5: v5,
+  6: v6,
+  7: v7,
+};
 
 describe('przykładowe pliki zapisów', () => {
   it('istnieje plik dla każdej wersji zapisu', () => {
@@ -31,7 +41,7 @@ describe('przykładowe pliki zapisów', () => {
   });
 
   it('zapis w bieżącej wersji wczytuje się bez zmian', () => {
-    expect(decodeSave(JSON.stringify(v5))).toEqual({ kind: 'ok', save: v5, migratedFrom: null });
+    expect(decodeSave(JSON.stringify(v7))).toEqual({ kind: 'ok', save: v7, migratedFrom: null });
   });
 
   it('migracje od v1 zamieniają stan linii na bohaterów, a indeks formy na jej id', () => {
@@ -40,7 +50,7 @@ describe('przykładowe pliki zapisów', () => {
       kind: 'ok',
       migratedFrom: 1,
       save: {
-        saveVersion: 5,
+        saveVersion: 7,
         gameVersion: '0.1.0',
         gold: 135,
         // Każda linia z v1 to jeden bohater; id nadane w kolejności linii w zapisie. Dawne runy
@@ -57,6 +67,9 @@ describe('przykładowe pliki zapisów', () => {
           w1_l3: { cleared: true, bestTicks: 731 },
           w1_l4: { cleared: true, bestTicks: 1180 },
         },
+        arenaSeed: expect.any(Number),
+        // Starsze wersje gry walk nie liczyły: licznik zaczyna od zera.
+        battles: 0,
         squad: [1, 2, null, null, null],
         settings: { lang: 'pl', battleSpeed: 2 },
       },
@@ -174,6 +187,38 @@ describe('przykładowe pliki zapisów', () => {
     });
     // Gracz przeszedł trzy pierwsze poziomy; drugi daje dziś żeton run, więc ma go do wydania.
     expect(runeTokens(requireContent(), decoded.save)).toBe(1);
+  });
+
+  it('migracja v5 → v6 dodaje ziarno areny: stałe dla pliku, różne dla różnych zapisów', () => {
+    const decoded = decodeSave(JSON.stringify(v5));
+    if (decoded.kind !== 'ok') throw new Error('v5 does not decode');
+    expect(decoded.migratedFrom).toBe(5);
+    const { arenaSeed, saveVersion, battles, ...rest } = decoded.save;
+    // Reszta zapisu przechodzi bez zmian.
+    const { saveVersion: oldVersion, ...old } = v5;
+    expect(oldVersion).toBe(5);
+    expect(saveVersion).toBe(7);
+    expect(battles).toBe(0);
+    expect(rest).toEqual(old);
+    expect(Number.isInteger(arenaSeed)).toBe(true);
+    const again = decodeSave(JSON.stringify(v5));
+    expect(again.kind === 'ok' && again.save.arenaSeed).toBe(arenaSeed);
+    const other = decodeSave(JSON.stringify({ ...v5, gold: v5.gold + 1 }));
+    expect(other.kind === 'ok' && other.save.arenaSeed).not.toBe(arenaSeed);
+  });
+
+  it('migracja v6 → v7 dodaje licznik rozegranych walk od zera, reszta zostaje', () => {
+    const decoded = decodeSave(JSON.stringify(v6));
+    if (decoded.kind !== 'ok') throw new Error('v6 does not decode');
+    expect(decoded.migratedFrom).toBe(6);
+    const { battles, saveVersion, ...rest } = decoded.save;
+    const { saveVersion: oldVersion, ...old } = v6;
+    expect(oldVersion).toBe(6);
+    expect(saveVersion).toBe(7);
+    // Autor gry: stare zapisy zaczynają licznik od zera, mimo przeszłych poziomów.
+    expect(Object.keys(v6.levels).length).toBeGreaterThan(0);
+    expect(battles).toBe(0);
+    expect(rest).toEqual(old);
   });
 
   it('zapis v5 ma runy drzewka w zapasie i w gniazdach oraz żeton do wydania', () => {

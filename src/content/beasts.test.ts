@@ -45,12 +45,18 @@ describe('szczep Beasts w treści gry', () => {
     expect(base.range).toBeGreaterThanOrEqual(content.arena.width);
   });
 
-  it('Spiker leczy sam siebie co sekundę; pozostałe bestie nie mają cech', () => {
+  it('Spiker leczy sam siebie co sekundę; Ironbeak rani do krwi, Tuskovator szarżuje', () => {
     const { base } = unit('spiker');
     expect([base.healAmount, base.healInterval, base.healTeam]).toEqual([25, 30, false]);
     // Przebijające kolce dodał autor gry 2026-10-08.
     expect(base.pierce).toBe(true);
-    for (const id of ['monstrosity', 'batfang', 'reaper', 'ironbeak', 'tuskovator']) {
+    // Umiejętności drugiego stopnia od autora gry (2026-12-16): krwawienie 30 co sekundę przez
+    // 3 sekundy i pierwszy cios w walce potrójny.
+    const ironbeak = unit('ironbeak').base;
+    expect([ironbeak.dotDamage, ironbeak.dotInterval, ironbeak.dotTicks]).toEqual([30, 30, 3]);
+    expect(unit('tuskovator').base.chargePercent).toBe(200);
+    // Formy niższych stopni nie mają cech.
+    for (const id of ['monstrosity', 'batfang', 'reaper']) {
       const spec = unit(id).base;
       expect([spec.healAmount, spec.targetLast, spec.pierce, spec.splashRadius], id).toEqual([
         0,
