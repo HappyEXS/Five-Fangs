@@ -84,11 +84,11 @@ function FormCard(props: { game: Game; stage: StageControls; line: CompiledLine;
         </span>
         <Gold amount={node.from === null ? line.price : node.evolveCost} />
       </p>
-      <p class="form-next">
-        {node.next.length === 0
-          ? t('heroes.last')
-          : t('heroes.into', { names: node.next.map((next) => unitName(next)).join(', ') })}
-      </p>
+      {node.next.length > 0 && (
+        <p class="form-next">
+          {t('heroes.into', { names: node.next.map((next) => unitName(next)).join(', ') })}
+        </p>
+      )}
       {/* Same liczby tej formy: porównanie z poprzednią formą strzałkami myliło (uwaga autora). */}
       <StatTable spec={unit.base} />
       <div class="form-upgrades">

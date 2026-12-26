@@ -239,7 +239,8 @@ test('ewolucja z wyborem drogi i drzewo ewolucji w zakładce Bohaterowie', async
   ]);
   await tree.getByRole('button', { name: 'Pawężnik' }).click();
   await expect(page.locator('.form-card')).toContainText('Ewolucja 2. stopnia');
-  await expect(page.locator('.form-card')).toContainText('Ostatni stopień tej drogi');
+  // Forma końcowa nie ma wiersza o następnych formach (napis „ostatni stopień” usunięty na prośbę autora).
+  await expect(page.locator('.form-card .form-next')).toHaveCount(0);
   // Koszty zależą od stopnia formy: ewolucja na trzeci stopień i cztery równe ulepszenia.
   await expect(page.locator('.form-card .form-origin')).toContainText('1 600');
   await expect(page.locator('.form-card .form-upgrades')).toHaveText(/Ulepszenia\s*4 ×\s*800/);
