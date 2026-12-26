@@ -4,68 +4,68 @@ Wygenerowany przez `pnpm balance:heroes` (ADR 0024). Walki bez ulepszeń i run, 
 
 ## Pojedynki form tego samego stopnia
 
-„W drużynie” to różnica pozostałego życia, gdy forma staje w trójce ludzi swojego stopnia przeciw takiej samej trójce (0 = forma ludzi z tej trójki).
+Wartość w drużynie: o ile procent silniejszą (życie i atak) trójkę ludzi swojego stopnia pokonuje drużyna z tą formą, ponad to, co pokonuje sama trójka; średnia z obu stron pola. „Na swoim miejscu”: forma walcząca wręcz stoi z przodu zamiast tarczownika, strzelec i przyzywacz z tyłu zamiast strzelca (0 = forma ludzi z tego miejsca). „W środku”: forma stoi za tarczownikiem zamiast formy środkowej. Pojedynki nie pokazują wartości leczenia ani strzelania zza pleców, wartość w drużynie tak.
 
 ### Formy bazowe
 
-| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie |
-|---|---|---|---|---|---|
-| Orb | Immortals | 5 | 0 | 0 | +60 |
-| Bush | Plants | 3 | 0 | 2 | +38 |
-| Monstrosity | Beasts | 3 | 0 | 2 | +31 |
-| Bot | Robots | 3 | 0 | 2 | +27 |
-| Miecznik | Miecznicy | 1 | 0 | 4 | 0 |
-| Łucznik | Łucznicy | 0 | 0 | 5 | -18 |
+| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie: na swoim miejscu | W drużynie: w środku |
+|---|---|---|---|---|---|---|
+| Orb | Immortals | 5 | 0 | 0 | +47% | +54% |
+| Monstrosity | Beasts | 3 | 0 | 2 | +22% | +10% |
+| Bush | Plants | 3 | 0 | 2 | +15% | +29% |
+| Bot | Robots | 3 | 0 | 2 | +14% | +12% |
+| Miecznik | Miecznicy | 1 | 0 | 4 | 0% | 0% |
+| Łucznik | Łucznicy | 0 | 0 | 5 | 0% | 0% |
 
-Średni bilans (wygrane minus przegrane): Immortals 5.0, Plants 1.0, Beasts 1.0, Robots 1.0, Miecznicy -3.0, Łucznicy -5.0.
+Średni bilans (wygrane minus przegrane): Immortals 5.0, Beasts 1.0, Plants 1.0, Robots 1.0, Miecznicy -3.0, Łucznicy -5.0.
 
 ### Pierwsza ewolucja
 
-| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie |
-|---|---|---|---|---|---|
-| Cardinal | Immortals | 11 | 0 | 0 | +22 |
-| Reaper | Beasts | 10 | 0 | 1 | 0 |
-| Guardian of hell | Immortals | 8 | 1 | 2 | 0 |
-| Egzo-bot | Robots | 8 | 0 | 3 | -1 |
-| Ivy | Plants | 7 | 0 | 4 | +22 |
-| Holo-bot | Robots | 5 | 1 | 5 | +11 |
-| Batfang | Beasts | 5 | 0 | 6 | +15 |
-| Trunk | Plants | 5 | 0 | 6 | +10 |
-| Zbrojny | Miecznicy | 3 | 0 | 8 | 0 |
-| Tarczownik | Miecznicy | 2 | 0 | 9 | -7 |
-| Strzelec | Łucznicy | 1 | 0 | 10 | +19 |
-| Akolita | Łucznicy | 0 | 0 | 11 | -12 |
+| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie: na swoim miejscu | W drużynie: w środku |
+|---|---|---|---|---|---|---|
+| Cardinal | Immortals | 11 | 0 | 0 | +18% | +20% |
+| Reaper | Beasts | 10 | 0 | 1 | +6% | -5% |
+| Guardian of hell | Immortals | 8 | 1 | 2 | +9% | -5% |
+| Egzo-bot | Robots | 8 | 0 | 3 | -5% | -11% |
+| Ivy | Plants | 7 | 0 | 4 | +4% | +6% |
+| Holo-bot | Robots | 5 | 1 | 5 | +4% | +1% |
+| Batfang | Beasts | 5 | 0 | 6 | +8% | +4% |
+| Trunk | Plants | 5 | 0 | 6 | +1% | +5% |
+| Zbrojny | Miecznicy | 3 | 0 | 8 | -5% | 0% |
+| Tarczownik | Miecznicy | 2 | 0 | 9 | 0% | -9% |
+| Strzelec | Łucznicy | 1 | 0 | 10 | 0% | +14% |
+| Akolita | Łucznicy | 0 | 0 | 11 | -21% | -11% |
 
 Średni bilans (wygrane minus przegrane): Immortals 8.5, Beasts 4.0, Robots 2.5, Plants 1.0, Miecznicy -6.0, Łucznicy -10.0.
 
 ### Druga ewolucja
 
-| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie |
-|---|---|---|---|---|---|
-| Ultimus | Immortals | 22 | 1 | 0 | +48 |
-| Titan-bot | Robots | 21 | 0 | 2 | +24 |
-| Enigmatix | Immortals | 20 | 0 | 3 | +19 |
-| Oak warrior | Plants | 19 | 0 | 4 | +45 |
-| Mother-tree | Plants | 16 | 6 | 1 | -4 |
-| Ignitix | Beasts | 18 | 0 | 5 | +57 |
-| Xartix | Immortals | 18 | 0 | 5 | +20 |
-| Ironbeak | Beasts | 16 | 0 | 7 | +39 |
-| Whirl-bot | Robots | 14 | 0 | 9 | -5 |
-| Tuskovator | Beasts | 13 | 0 | 10 | +21 |
-| Ax-bot | Robots | 13 | 0 | 10 | -10 |
-| Spiker | Beasts | 10 | 3 | 10 | +55 |
-| Thermobot | Robots | 11 | 1 | 11 | +51 |
-| Berserker | Miecznicy | 10 | 0 | 13 | -19 |
-| Rycerz | Miecznicy | 9 | 0 | 14 | 0 |
-| Ice Ivy | Plants | 5 | 5 | 13 | +46 |
-| Pawężnik | Miecznicy | 7 | 1 | 15 | +12 |
-| Strażnik | Miecznicy | 7 | 1 | 15 | -27 |
-| Polaris | Immortals | 5 | 2 | 16 | +43 |
-| Inkwizytor | Łucznicy | 4 | 1 | 18 | -19 |
-| Toxic Ivy | Plants | 3 | 2 | 18 | +22 |
-| Strzelec wyborowy | Łucznicy | 2 | 1 | 20 | +22 |
-| Łowca | Łucznicy | 1 | 0 | 22 | +2 |
-| Kapłan | Łucznicy | 0 | 0 | 23 | -19 |
+| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie: na swoim miejscu | W drużynie: w środku |
+|---|---|---|---|---|---|---|
+| Ultimus | Immortals | 22 | 1 | 0 | +62% | +57% |
+| Titan-bot | Robots | 21 | 0 | 2 | +31% | +17% |
+| Enigmatix | Immortals | 20 | 0 | 3 | +16% | +11% |
+| Oak warrior | Plants | 19 | 0 | 4 | +31% | +31% |
+| Mother-tree | Plants | 16 | 6 | 1 | -14% | -1% |
+| Ignitix | Beasts | 18 | 0 | 5 | +40% | +58% |
+| Xartix | Immortals | 18 | 0 | 5 | +4% | +9% |
+| Ironbeak | Beasts | 16 | 0 | 7 | +15% | +18% |
+| Whirl-bot | Robots | 14 | 0 | 9 | +4% | -4% |
+| Tuskovator | Beasts | 13 | 0 | 10 | +11% | +6% |
+| Ax-bot | Robots | 13 | 0 | 10 | -8% | -5% |
+| Spiker | Beasts | 10 | 3 | 10 | +40% | +40% |
+| Thermobot | Robots | 11 | 1 | 11 | +28% | +47% |
+| Berserker | Miecznicy | 10 | 0 | 13 | -5% | -7% |
+| Rycerz | Miecznicy | 9 | 0 | 14 | +3% | 0% |
+| Pawężnik | Miecznicy | 7 | 1 | 15 | +4% | +3% |
+| Ice Ivy | Plants | 5 | 5 | 13 | +3% | +19% |
+| Strażnik | Miecznicy | 7 | 1 | 15 | 0% | -5% |
+| Polaris | Immortals | 5 | 2 | 16 | +15% | +21% |
+| Inkwizytor | Łucznicy | 4 | 1 | 18 | -13% | -5% |
+| Toxic Ivy | Plants | 3 | 2 | 18 | +4% | +17% |
+| Strzelec wyborowy | Łucznicy | 2 | 1 | 20 | 0% | +22% |
+| Łowca | Łucznicy | 1 | 0 | 22 | -12% | +1% |
+| Kapłan | Łucznicy | 0 | 0 | 23 | -18% | -7% |
 
 Średni bilans (wygrane minus przegrane): Immortals 10.3, Robots 6.8, Plants 1.8, Beasts 6.3, Miecznicy -6.0, Łucznicy -19.0.
 

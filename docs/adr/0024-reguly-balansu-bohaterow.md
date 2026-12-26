@@ -37,7 +37,7 @@ Pełne tabele i lista zmian: GAME_DESIGN.md §3.
 `pnpm balance:heroes` (`scripts/lib/hero-balance.ts`) liczy symulacją, bez ulepszeń i run:
 
 - **pojedynki** każdej formy z każdą inną formą tego samego stopnia, z obu stron pola (formy tego samego stopnia kosztują tyle samo, ADR 0023);
-- **wartość w drużynie:** forma staje między tarczownikiem a strzelcem ludzi swojego stopnia przeciw trójce ludzi tego stopnia; wynik to różnica pozostałego życia. Pojedynek nie pokazuje wartości leczenia ani strzelania zza pleców, a ten pomiar tak;
+- **wartość w drużynie** (od 2026-12-26, `scripts/lib/team-value.ts`): o ile procent silniejszą (życie i atak) trójkę ludzi swojego stopnia pokonuje drużyna z mierzoną formą, ponad to, co pokonuje sama trójka. Próg siły przeciwnika szuka się bisekcją co 1%, z obu stron pola; przy limicie czasu wygrywa strona z większym procentem życia. Raport podaje dwie pozycje: „na swoim miejscu” (forma walcząca wręcz z przodu zamiast tarczownika, strzelec i przyzywacz z tyłu zamiast strzelca) i „w środku” (za tarczownikiem). Pojedynek nie pokazuje wartości leczenia ani strzelania zza pleców, a ten pomiar tak;
 - **walki drużyn szczepów** 5 na 5 (cztery formy końcowe i jedna forma pierwszej ewolucji), bez ulepszeń i z kompletem.
 
 Raport trafia do `reports/heroes.md`, bez daty. Test obok biblioteki pilnuje reguł, nie liczb:
@@ -59,7 +59,7 @@ Startowi bohaterowie i wrogowie pierwszego świata to ludzie, więc Zamek trzeba
 - **Runy ważą więcej.** Mają wartości płaskie (życie +100 do +400, atak +10 do +50); runa +100 przy Mieczniku o 160 życia to 62%. Do osobnej decyzji.
 - **Dwuosobowy skład startowy ludzi przegrywa w światach 2–6 częściej** niż przedtem (17 z 30 poziomów poza zasięgiem). To zamierzony skutek reguły 1; rangi tych poziomów w składach referencyjnych to nadal pomiar stanu, a przeciwnicy pochodzą ze wzoru.
 - **Znane nierówności zostawione świadomie** (reguła 2): Orb wygrywa z każdą inną formą bazową; Ignitix, Ultimus i Enigmatix wygrywają po 21 z 23 pojedynków form końcowych; Toxic Ivy nie wygrywa żadnego pojedynku, bo jej pocisk bije wszystkich po trochu; Mother-tree z 10 000 życia praktycznie nie da się zabić w 90 sekund, więc walki z nią kończą się limitem czasu. Szczepy jako całość są wyrównane.
-- Wartość w drużynie jest wrażliwa na progi (jeden punkt ataku potrafi zmienić liczbę strzałów potrzebnych do zabicia), więc służy do porównań zgrubnych, a nie do strojenia co do punktu.
+- Pierwsza wersja wartości w drużynie (różnica życia, które zostało po jednej walce, forma zawsze w środku trójki) była skokowa: leczenie Ice Ivy 40 dawało +70, a 30 już −58, bo walka przechodziła z wygranej w przegraną. Środkowe miejsce zawyżało też strzelców (strzelają zza tarczownika) i zaniżało obrońców. Autor gry zobaczył w raporcie rozrzut od −50 do +60 i 2026-12-26 przyjął obecną miarę: kilka punktów ataku przesuwa ją o kilka procent, a nie o 100 punktów.
 
 ## Odrzucone warianty
 

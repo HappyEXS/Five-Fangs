@@ -234,7 +234,7 @@ Szybkości, które zostały: postacie stojące (0), strzelcy ze szkiców (Igniti
 
 **Przy balansie z 2026-10-07 jedyną zmienioną liczbą ze szkiców poza szybkością było leczenie Ice Ivy.** Leczyła każdą jednostkę drużyny o 50 na sekundę, w jednej walce próbnej łącznie 16 000 punktów życia, i drużyna Plants była nie do przebicia. Enigmatix (tarcza 50%, atak 160) i Whirl-bot (unik 70 na 100) wygrywali prawie każdy pojedynek; wystarczyło im zwolnić tempo ataków, które jest wartością roboczą.
 
-Miernik: `pnpm balance:heroes` zapisuje w `reports/heroes.md` pojedynki form tego samego stopnia (z obu stron pola), wartość formy w drużynie i walki drużyn szczepów 5 na 5. Stan po zmianach:
+Miernik: `pnpm balance:heroes` zapisuje w `reports/heroes.md` pojedynki form tego samego stopnia (z obu stron pola), wartość formy w drużynie (od 2026-12-26 w procentach: o ile silniejszą trójkę ludzi pokonuje drużyna z tą formą, ADR 0024) i walki drużyn szczepów 5 na 5. Stan po zmianach:
 
 - W pojedynkach każda forma ludzi przegrywa więcej, niż wygrywa, a średni bilans obu szczepów ludzi jest na każdym stopniu niższy niż każdego szczepu ze szkiców.
 - Drużyny Mieczników, Łuczników i mieszana drużyna ludzi przegrywają z drużyną każdego szczepu ze szkiców, z obu stron pola, bez ulepszeń i z kompletem.
