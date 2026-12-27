@@ -1,5 +1,5 @@
 // Pociski Akronixów (lecą w prawo, pivot w środku, jak strzała) i znaczki efektów nad paskiem
-// życia: krwawienie i trucizna (ADR 0021).
+// życia: krwawienie i trucizna (ADR 0021) oraz podpalenie (ADR 0030).
 import { PIXELS_PER_UNIT } from '../../part-spec.ts';
 import { inset, intersect, union } from '../../raster.ts';
 import { type PartCanvas, partCanvas, STEEL } from '../kit.ts';
@@ -69,6 +69,24 @@ function drop(color: string, shine: string): PartCanvas {
   return c;
 }
 
+/**
+ * Płomień podpalenia (ADR 0030): ten sam rozmiar i obwódka co krople, żeby znaczki stały równo.
+ * Pomarańczowy język z dwoma bocznymi płomykami i żółtym środkiem.
+ */
+function flame(): PartCanvas {
+  const c = partCanvas(-5, -6, 5, 6);
+  const shape = union(
+    c.dot(0, 2, 2.6),
+    c.horn(0, 1.5, 0.5, -4.4, 2.1, 0.2),
+    c.horn(-0.8, 1.6, -2.5, -2, 1.3, 0.2),
+    c.horn(0.8, 1.6, 2.4, -1.4, 1.2, 0.2),
+  );
+  c.fill(inset(shape, -0.8 * PIXELS_PER_UNIT), UI_INK);
+  c.fill(shape, '#e8742a');
+  c.fill(union(c.dot(0, 2.6, 1.4), c.horn(0, 2.2, 0.3, -1.2, 1.1, 0.15)), '#ffd166');
+  return c;
+}
+
 export function akronixFx(): Record<string, PartCanvas> {
   return {
     barb: barb(),
@@ -76,5 +94,6 @@ export function akronixFx(): Record<string, PartCanvas> {
     flask: flask(),
     bleed: drop(UI_RED, '#f2b0a8'),
     poison: drop(VENOM, '#eef8c2'),
+    burn: flame(),
   };
 }

@@ -47,7 +47,13 @@ export const PROJECTILE_AIMED = 2;
 /** Rodzaje obrażeń w czasie (ADR 0021). Jednostka może mieć naraz po jednym efekcie każdego. */
 export const DOT_BLEED = 0;
 export const DOT_POISON = 1;
-export const DOT_KINDS = 2;
+/**
+ * Podpalenie (ADR 0030): obrażenia w czasie, a dopóki trwają, trafiony nie dostaje leczenia.
+ * Rodzaj ostatni: walka bez podpalenia ma tablice efektów tylko na dwa pierwsze rodzaje, więc
+ * jej hash jest taki sam jak przed dodaniem podpalenia.
+ */
+export const DOT_BURN = 2;
+export const DOT_KINDS = 3;
 
 export const OUTCOME_IN_PROGRESS = 0;
 export const OUTCOME_WIN = 1;
@@ -118,16 +124,16 @@ export interface UnitSpec {
    */
   readonly shieldPercent: number;
   /**
-   * Obrażenia w czasie (krwawienie, trucizna; ADR 0021): każde trafienie tej jednostki nakłada
-   * na trafionego efekt, który co `dotInterval` ticków zabiera `dotDamage` życia. Wartość
-   * jednego tyknięcia; 0 oznacza brak cechy.
+   * Obrażenia w czasie (krwawienie, trucizna, podpalenie; ADR 0021, 0030): każde trafienie tej
+   * jednostki nakłada na trafionego efekt, który co `dotInterval` ticków zabiera `dotDamage`
+   * życia. Wartość jednego tyknięcia; 0 oznacza brak cechy.
    */
   readonly dotDamage: number;
   /** Obrażenia w czasie: odstęp tyknięć w tickach. */
   readonly dotInterval: number;
   /** Obrażenia w czasie: ile razy efekt tyka po ostatnim trafieniu. */
   readonly dotTicks: number;
-  /** Obrażenia w czasie: rodzaj efektu, `DOT_BLEED` albo `DOT_POISON`. */
+  /** Obrażenia w czasie: rodzaj efektu, `DOT_BLEED`, `DOT_POISON` albo `DOT_BURN`. */
   readonly dotKind: number;
   /**
    * Szarża: o tyle procent większe są obrażenia pierwszego ataku jednostki w walce (200 to cios

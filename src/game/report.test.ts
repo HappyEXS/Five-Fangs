@@ -153,6 +153,13 @@ describe('statystyki dla gracza', () => {
     expect(traitsOf(poisoning.base)).toEqual([
       { key: 'trait.poison', params: { damage: 15, every: 0.5, seconds: 4 } },
     ]);
+    const burning = compileUnit(
+      { ...raw, traits: [{ type: 'burn', damage: 10, interval: 1, duration: 2 }] },
+      attack,
+    );
+    expect(traitsOf(burning.base)).toEqual([
+      { key: 'trait.burn', params: { damage: 10, every: 1, seconds: 2 } },
+    ]);
     // Równa krotność premii szarży jest opisana krotnością, pozostałe procentem.
     expect(traitsOf({ ...sword.base, chargePercent: 200 })).toEqual([
       { key: 'trait.charge.times', params: { times: 3 } },

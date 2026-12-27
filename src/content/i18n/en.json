@@ -204,6 +204,7 @@
   "shop.info.again": "You can buy the same hero more than once.",
   "trait.bleed": "Bleeding: the target loses {damage} health every {every} s for {seconds} s. Another hit restarts the timer.",
   "trait.poison": "Poison: the target loses {damage} health every {every} s for {seconds} s. Another hit restarts the timer.",
+  "trait.burn": "Burning: the target loses {damage} health every {every} s for {seconds} s and cannot be healed meanwhile. Another hit restarts the timer.",
   "trait.charge": "Charge: the first blow of a battle deals {bonus}% more damage.",
   "trait.charge.times": "Charge: the first blow of a battle deals {times} times the damage.",
   "unit.bowix.name": "Bowix",

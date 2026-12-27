@@ -302,6 +302,24 @@ describe('szczepy wrogów', () => {
       'units/heroes.json: swordsman: cechy "bleed" i "poison" wykluczają się',
     ]);
   });
+
+  it('podpalenie wyklucza się z krwawieniem i trucizną (ADR 0030)', () => {
+    const burnAnd = (type: string) => ({
+      ...unit,
+      traits: [
+        { type, damage: 30, duration: 10 },
+        { type: 'burn', damage: 10, duration: 2 },
+      ],
+    });
+    expect(messages(withHeroes([burnAnd('poison')]))).toEqual([
+      'units/heroes.json: swordsman: cechy "poison" i "burn" wykluczają się',
+    ]);
+    expect(messages(withHeroes([burnAnd('bleed')]))).toEqual([
+      'units/heroes.json: swordsman: cechy "bleed" i "burn" wykluczają się',
+    ]);
+    const burning = { ...unit, traits: [{ type: 'burn', damage: 10, duration: 2 }] };
+    expect(messages(withHeroes([burning]))).toEqual([]);
+  });
 });
 
 describe('validateContent', () => {

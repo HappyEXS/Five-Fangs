@@ -275,6 +275,15 @@ describe('cechy pasywne', () => {
     expect(compileUnit(brief, slash).base.dotTicks).toBe(1);
   });
 
+  it('podpalenie to trzeci rodzaj obrażeń w czasie (DOT_BURN = 2, ADR 0030)', () => {
+    const burning: RawUnit = {
+      ...swordsman,
+      traits: [{ type: 'burn', damage: 10, interval: 1, duration: 2 }],
+    };
+    const burn = compileUnit(burning, slash).base;
+    expect([burn.dotDamage, burn.dotInterval, burn.dotTicks, burn.dotKind]).toEqual([10, 30, 2, 2]);
+  });
+
   it('szarża zapisuje premię w procentach', () => {
     const charger: RawUnit = { ...swordsman, traits: [{ type: 'charge', bonus: 200 }] };
     expect(compileUnit(charger, slash).base.chargePercent).toBe(200);

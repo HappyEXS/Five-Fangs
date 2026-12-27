@@ -4,7 +4,7 @@
 //
 // Setupy celowo nie korzystają z danych treści gry: zmiana balansu nie może ruszać goldenów.
 import { CLOSE_SLOTS, melee, ranged, setupOf, u } from '../../src/sim/fixtures.ts';
-import { type BattleSetup, DOT_BLEED, DOT_POISON } from '../../src/sim/types.ts';
+import { type BattleSetup, DOT_BLEED, DOT_BURN, DOT_POISON } from '../../src/sim/types.ts';
 
 const brute = () =>
   melee({ maxHp: 800, attack: 35, moveStep: 384, attackInterval: 43, knockback: u(25) });
@@ -188,6 +188,34 @@ export const GOLDEN_SETUPS: Readonly<Record<string, BattleSetup>> = {
           dotTicks: 9,
           dotKind: DOT_BLEED,
         }),
+      }),
+    ],
+  ),
+  // Podpalenie (ADR 0030): przebijający pocisk podpala całą linię, podpaleni nie dostają
+  // leczenia drużyny, własnego ani z kradzieży życia; krwawienie obok podpalenia; leczeni
+  // przyzwani.
+  burning: setupOf(
+    [
+      melee({ maxHp: 900, lifestealPercent: 60 }),
+      ranged({ pierce: true, dotDamage: 8, dotInterval: 30, dotTicks: 2, dotKind: DOT_BURN }),
+      melee({
+        attackInterval: 25,
+        dotDamage: 10,
+        dotInterval: 30,
+        dotTicks: 4,
+        dotKind: DOT_BLEED,
+      }),
+    ],
+    [
+      melee({ maxHp: 1000, healAmount: 25, healInterval: 30 }),
+      melee({ lifestealPercent: 50, shieldPercent: 30 }),
+      ranged({ healAmount: 15, healInterval: 45, healTeam: true }),
+      melee({
+        maxHp: 900,
+        attack: 0,
+        range: u(300),
+        attackInterval: 60,
+        summon: melee({ maxHp: 120, attack: 15, healAmount: 10, healInterval: 30 }),
       }),
     ],
   ),

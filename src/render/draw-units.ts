@@ -1,9 +1,8 @@
 // Rysowanie jednostki w walce: poza z animatora, macierze kości, postać (draw-rig.ts), pasek HP
-// z liczbą życia i znaczkami efektów (krwawienie, trucizna).
+// z liczbą życia i znaczkami efektów (krwawienie, trucizna, podpalenie).
 // Gorąca ścieżka: bez alokacji.
 import {
   type Battle,
-  DOT_KINDS,
   isAlive,
   isPlayerUnit,
   SQUAD_UNITS,
@@ -84,22 +83,22 @@ function drawHpNumber(scene: Scene, battle: Battle, unit: number, viewport: View
 }
 
 /**
- * Znaczki efektów obrażeń w czasie (ADR 0021) za paskiem życia: kropla krwawienia i kropla
- * trucizny. Czytane wprost ze stanu symulacji, bo efekty mają tylko żywe jednostki. Wołane tylko
- * w walce, w której ktoś takie efekty nakłada.
+ * Znaczki efektów obrażeń w czasie (ADR 0021, 0030) za paskiem życia: kropla krwawienia, kropla
+ * trucizny i płomień podpalenia. Czytane wprost ze stanu symulacji, bo efekty mają tylko żywe
+ * jednostki. Wołane tylko w walce, w której ktoś takie efekty nakłada.
  *
  * Środek pierwszego znaczka przychodzi w `scene.local[4]` i `[5]` (powód przy drawHpNumber).
  */
 function drawStatusMarks(scene: Scene, battle: Battle, unit: number, viewport: Viewport): void {
   const image = scene.atlas.images[VARIANT_NORMAL];
   if (image === undefined) return;
-  const { dotLeft, unitSpan } = battle.state;
+  const { dotLeft, dotKinds, unitSpan } = battle.state;
   const { local } = scene;
   local[0] = MARK_SCALE;
   local[1] = 0;
   local[2] = 0;
   local[3] = MARK_SCALE;
-  for (let kind = 0; kind < DOT_KINDS; kind++) {
+  for (let kind = 0; kind < dotKinds; kind++) {
     if ((dotLeft[kind * unitSpan + unit] ?? 0) === 0) continue;
     const sprite = scene.statusSprites[kind];
     if (sprite !== null && sprite !== undefined) blit(scene, image, sprite, local, 0, viewport);
