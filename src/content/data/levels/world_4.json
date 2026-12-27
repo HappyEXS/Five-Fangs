@@ -13,11 +13,11 @@
   {
     "id": "w4_l2",
     "enemies": [
-      { "slot": 0, "unit": "ironbeak", "level": 8 },
+      { "slot": 0, "unit": "ironbeak", "level": 4 },
       { "slot": 1, "unit": "tuskovator", "level": 7 },
       { "slot": 2, "unit": "defenix", "level": 7 },
-      { "slot": 3, "unit": "batfang", "level": 8 },
-      { "slot": 4, "unit": "assasinix", "level": 8 }
+      { "slot": 3, "unit": "batfang", "level": 4 },
+      { "slot": 4, "unit": "assasinix", "level": 4 }
     ],
     "rewards": { "gold": 1600, "runeToken": true }
   },
@@ -35,11 +35,11 @@
   {
     "id": "w4_l4",
     "enemies": [
-      { "slot": 0, "unit": "hornix", "level": 8 },
-      { "slot": 1, "unit": "tuskovator", "level": 7 },
-      { "slot": 2, "unit": "ironbeak", "level": 7 },
-      { "slot": 3, "unit": "batfang", "level": 10 },
-      { "slot": 4, "unit": "poisonix", "level": 9 }
+      { "slot": 0, "unit": "hornix", "level": 7 },
+      { "slot": 1, "unit": "tuskovator", "level": 6 },
+      { "slot": 2, "unit": "ironbeak", "level": 6 },
+      { "slot": 3, "unit": "batfang", "level": 4 },
+      { "slot": 4, "unit": "poisonix", "level": 4 }
     ],
     "rewards": { "gold": 1800 }
   },
@@ -57,11 +57,11 @@
   {
     "id": "w4_l6",
     "enemies": [
-      { "slot": 0, "unit": "axin_2", "level": 2 },
+      { "slot": 0, "unit": "axin_2", "level": 3 },
       { "slot": 1, "unit": "tuskovator", "level": 3 },
-      { "slot": 2, "unit": "ironbeak", "level": 2 },
-      { "slot": 3, "unit": "ignitix", "level": 4 },
-      { "slot": 4, "unit": "spiker", "level": 2 }
+      { "slot": 2, "unit": "ironbeak", "level": 6 },
+      { "slot": 3, "unit": "ignitix", "level": 6 },
+      { "slot": 4, "unit": "spiker", "level": 3 }
     ],
     "rewards": { "gold": 2300 }
   }

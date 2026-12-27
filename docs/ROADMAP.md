@@ -316,7 +316,7 @@ Autor gry stroi liczby bohaterów sam (od 2026-10-08). Zadania tego etapu to nar
 |---|---|---|---|---|
 | M5t-1 | Płynna wartość formy w drużynie w raporcie `pnpm balance:heroes` (próg siły trójki ludzi w procentach, na swoim miejscu i w środku; limit czasu rozstrzyga procent życia); karta formy końcowej bez napisu o ostatnim stopniu | 0,5 | Testy `team-value.test.ts`; raport na danych z commita | gotowe |
 | M5t-2 | Podpalenie (`burn`): trzeci rodzaj obrażeń w czasie, który blokuje leczenie trafionego; znaczek płomienia; walka golden `burning` (ADR 0030) | 0,5 | Testy `burn.test.ts`, treści i opisu cechy; stare hashe golden bez zmian; pomiar A/B w granicach szumu | gotowe (liczby Thermobota w kopii roboczej autora) |
-| M5t-3 | Liczby autora doprowadzone do zielonego CI: testy przypiętych liczb, reguła szczepów, poziomy przestrojone, światy 5–6 trudne według ustaleń z autorem | — | Wszystkie kroki CI przechodzą lokalnie; raport balansu bez niezgodnych poziomów | czeka na liczby autora |
+| M5t-3 | Liczby autora doprowadzone do zielonego CI: testy przypiętych liczb, nowe składy wrogów światów 5 i 6 (Cytadela z bohaterami wszystkich szczepów i co najmniej jednym Akronixem na poziomie), trzy poziomy świata 4 przestrojone, Dominix z 7500 życia (ADR 0031) | 1 | Wszystkie kroki CI przechodzą lokalnie; raport balansu bez niezgodnych poziomów; próbka losowych składów: światy 5–6 trudne także dla innych składów | gotowe (składy wrogów do oceny autora) |
 
 ## M6 – Szlif (zakres do doprecyzowania po M5)
 

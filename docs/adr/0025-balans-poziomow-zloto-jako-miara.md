@@ -58,7 +58,7 @@ Runy: życia na trzecim poziomie każdego świata (przed bossem), ataku za bossa
 
 - Dwa pierwsze poziomy gry mają po dwóch wrogów, reszta Zamku trzech albo czterech, świat 2 od trzech do pięciu, światy 3–6 zawsze pięciu.
 - Każdy świat wystawia swój szczep; Akronix stoi przy bossie każdego świata i na jednym do trzech zwykłych poziomów. Kolejność pierwszych pojawień: Bowix i Assasinix w Zamku, Katanix i Defenix w Mechanus town, Poisonix, Hornix, Kaisarix i Axin 1 na bagnach, Axin 2 kończy dżunglę, Axin 3 wieżę.
-- Cytadela to sami Akronix; w finale stoją trzej Axiny z Kaisarixem i Poisonixem, do czasu aż autor zaprojektuje własnego bossa.
+- Cytadela to sami Akronix; w finale stoją trzej Axiny z Kaisarixem i Poisonixem, do czasu aż autor zaprojektuje własnego bossa. (Zmienione: finał ma bossa z ADR 0029, a Cytadela od ADR 0031 miesza Akronixów z bohaterami wszystkich szczepów.)
 - Pełne tabele: GAME_DESIGN.md §7.
 
 ### Miernik i testy

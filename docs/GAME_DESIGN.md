@@ -83,7 +83,7 @@ Decyzja autora gry z 2026-10-06: dawne cztery linie ludzi (Miecznicy, Łucznicy,
 | Tarczownik `guard_a` | 1 | 520 | 22 | 45 | 0,8 na s | 30 | 35 | `slash` |
 | Rycerz `swordsman_b2` | 2, ze Zbrojnego | 700 | 80 | 60 | 0,8 na s | 30 | 30 | `cleave`, `splash` 60 |
 | Berserker `berserker` (nowa) | 2, ze Zbrojnego | 540 | 55 | 70 | 1,2 na s | 30 | 20 | `slash`, `enrage` poniżej 50%: +80% |
-| Strażnik `guard_b` | 2, z Tarczownika | 1150 | 35 | 45 | 0,8 na s | 30 | 45 | `slash`, `periodicHeal` siebie: 30 co 3 s |
+| Strażnik `guard_b` | 2, z Tarczownika | 1150 | 35 | 45 | 0,8 na s | 30 | 45 | `slash`, `periodicHeal` siebie: 100 co 3 s |
 | Pawężnik `pavise_guard` (nowa) | 2, z Tarczownika | 950 | 32 | 45 | 0,8 na s | 30 | 110 | `slash`, `shield` 35 |
 
 **Łucznicy** (linia `archer`, startowa). Łucznik → Strzelec albo Akolita; Strzelec → Strzelec wyborowy albo Łowca; Akolita → Kapłan albo Inkwizytor. Gałąź Strzelca zadaje obrażenia z daleka, gałąź Akolity wspiera.
@@ -94,8 +94,8 @@ Decyzja autora gry z 2026-10-06: dawne cztery linie ludzi (Miecznicy, Łucznicy,
 | Strzelec `archer_b` (nowa nazwa) | 1 | 200 | 28 | 50 | 0,6 na s | 280 | 0 | `snipe`, `pierce` |
 | Akolita `cleric_a` | 1 | 190 | 12 | 50 | 0,8 na s | 170 | 0 | `shoot`, `periodicHeal` drużyny: 8 co 3 s |
 | Strzelec wyborowy `archer_b2` | 2, ze Strzelca | 360 | 55 | 50 | 0,6 na s | 300 | 0 | `snipe`, `pierce` |
-| Łowca `hunter` (nowa) | 2, ze Strzelca | 320 | 45 | 50 | 0,7 na s | 1000 (całe pole) | 0 | `snipe`, `targetLast` |
-| Kapłan `cleric_b` | 2, z Akolity | 340 | 18 | 50 | 0,8 na s | 190 | 0 | `shoot`, `periodicHeal` drużyny: 16 co 2,5 s |
+| Łowca `hunter` (nowa) | 2, ze Strzelca | 400 | 45 | 50 | 0,7 na s | 1000 (całe pole) | 0 | `snipe`, `targetLast` |
+| Kapłan `cleric_b` | 2, z Akolity | 390 | 18 | 50 | 0,8 na s | 190 | 0 | `shoot`, `periodicHeal` drużyny: 30 co 2,5 s |
 | Inkwizytor `inquisitor` (nowa) | 2, z Akolity | 340 | 40 | 50 | 0,8 na s | 220 | 0 | `shoot`, `lifesteal` 50% |
 
 Skąd te liczby i nazwy:
@@ -118,10 +118,10 @@ Pierwszy z czterech szczepów autora gry (szkice z 2026-10-05; kolor szczepu: br
 | Monstrosity (melee) | bazowa | 200 | 30 | 40 | *1,2 na s* | 30 | 50 | `slash` |
 | Batfang (ranged) | 1 | 350 | 35 | 10 | co 1,2 s | *320* | 30 | `fang_spit` |
 | Reaper (melee) | 1 | 400 | 50 | 50 | *1,4 na s* | 30 | 10 | `slash` |
-| Spiker (ranged) | 2, z Batfanga | 700 | 40 | 15 | co 1,0 s | *340* | 10 | `spike_volley`, `periodicHeal` siebie: 25 co 1 s, `pierce` |
+| Spiker (ranged) | 2, z Batfanga | 550 | 40 | 15 | co 1,0 s | *340* | 10 | `spike_volley`, `periodicHeal` siebie: 25 co 1 s, `pierce` |
 | Ironbeak (melee) | 2, z Batfanga | 900 | 80 | 100 | *1,2 na s* | 30 | 180 | `peck`, `bleed` 30 co 1 s przez 3 s |
 | Tuskovator (melee) | 2, z Reapera | 800 | 90 | 50 | *1,0 na s* | 30 | 225 | `gore`, `charge` 200 (pierwszy cios potrójny) |
-| Ignitix (ranged) | 2, z Reapera | 1000 | 100 | 5 | co 1,2 s (szkic: 0,8) | 1000 (całe pole) | 50 | `fire_spit`, `targetLast` |
+| Ignitix (ranged) | 2, z Reapera | 500 | 100 | 5 | co 1,2 s (szkic: 0,8) | 1000 (całe pole) | 40 | `fire_spit`, `targetLast` |
 
 | Typ | Zamach | Trafienie | Klip, postawa | Pocisk |
 |---|---|---|---|---|
@@ -157,9 +157,9 @@ Ustalenia z autorem (2026-10-05):
 | Cardinal (ranged) | 1 | 450 | 45 | 25 (szkic: 10) | co 1,0 s | 300 | 20 | `cardinal_gaze` |
 | Guardian of hell (melee) | 1 | 400 | 60 | 45 | *1,0 na s* | 30 | 10 | `gore` |
 | Polaris (ranged) | 2, z Cardinala | 1100 | 80 (szkic: 50) | 0 | co 3,0 s | 1000 (całe pole) | 30 | `star_cast`, `pierce` |
-| Ultimus (ranged) | 2, z Cardinala | 1250 | 250 | 50 (szkic: 30) | co 2,5 s (szkic: 3,0) | 320 | 50 | `ray_flare`, `lifesteal` 100% |
-| Xartix (melee) | 2, z Guardiana | 850 | 90 | 80 | *1,0 na s* | 30 | 75 | `slash`, `doubleDamage` 50 |
-| Enigmatix (melee) | 2, z Guardiana | 1000 | 160 | 65 | *0,4 na s* | 30 | 100 | `cleave`, `shield` 50 |
+| Ultimus (ranged) | 2, z Cardinala | 600 | 150 | 50 (szkic: 30) | co 2,5 s (szkic: 3,0) | 320 | 50 | `ray_flare`, `lifesteal` 100% |
+| Xartix (melee) | 2, z Guardiana | 850 | 70 | 80 | *1,0 na s* | 30 | 75 | `slash`, `doubleDamage` 50 |
+| Enigmatix (melee) | 2, z Guardiana | 800 | 160 | 65 | *0,4 na s* | 30 | 100 | `cleave`, `shield` 50 |
 
 **Plants** (kolor szczepu: jasna zieleń, świat: „Living swamps”). Bush → Trunk albo Ivy; Trunk → Oak warrior albo Mother-tree; Ivy → Ice Ivy albo Toxic Ivy.
 
@@ -168,11 +168,11 @@ Ustalenia z autorem (2026-10-05):
 | Bush (ranged) | bazowa | 400 | 15 | 0 | co 1,5 s | 1000 (całe pole) | 10 | `bush_thorn` |
 | Trunk (ranged) | 1 | 600 | 30 | 25 | co 1,5 s | *300* | 10 | `seed_cast` |
 | Ivy (ranged) | 1 | 500 | 40 | 0 | co 1,7 s | 1000 (całe pole) | 30 | `ivy_thorn` |
-| Oak warrior (melee) | 2, z Trunka | 1250 | 150 | 45 | *0,6 na s* | 30 | 300 | `cleave`, `splash` 60 |
-| Mother-tree (summoning) | 2, z Trunka | 5000 (szkic: 10 000) | 0 | 0 | co 2,0 s (przyzwanie) | 1000 (całe pole) | 40 | `summon`: przyzywa „Bush ver. 2” |
-| Bush ver. 2 (melee, przyzywany) | – | 100 | 20 | 30 | *1,0 na s* | 30 | 0 | `peck`; nie jest bohaterem |
-| Ice Ivy (ranged) | 2, z Ivy | 600 (szkic: 900) | 20 | 0 | co 2,0 s | 1000 (całe pole) | 10 | `frost_spit`, `periodicHeal` drużyny: 40 co 1 s (szkic: 50) |
-| Toxic Ivy (ranged) | 2, z Ivy | 500 (szkic: 800) | 10 | 0 | co 1,0 s | 1000 (całe pole) | 30 | `spore_spit`, `pierce`, `poison`: 20 co 1 s przez 5 s |
+| Oak warrior (melee) | 2, z Trunka | 1250 | 100 | 45 | *0,6 na s* | 30 | 300 | `cleave`, `splash` 60 |
+| Mother-tree (summoning) | 2, z Trunka | 3000 (szkic: 10 000) | 0 | 0 | co 2,0 s (przyzwanie) | 1000 (całe pole) | 40 | `summon`: przyzywa „Bush ver. 2” |
+| Bush ver. 2 (melee, przyzywany) | – | 130 (szkic: 100) | 20 | 30 | *1,0 na s* | 30 | 0 | `peck`; nie jest bohaterem |
+| Ice Ivy (ranged) | 2, z Ivy | 600 (szkic: 900) | 20 | 0 | co 2,0 s | 1000 (całe pole) | 10 | `frost_spit`, `periodicHeal` drużyny: 30 co 1 s (szkic: 50) |
+| Toxic Ivy (ranged) | 2, z Ivy | 500 (szkic: 800) | 10 | 0 | co 1,2 s | 1000 (całe pole) | 30 | `spore_spit`, `pierce`, `poison`: 20 co 1 s przez 5 s |
 
 **Robots** (kolor szczepu: niebieski, świat: „Mechanus town”). Bot → Egzo-bot albo Holo-bot; Egzo-bot → Thermobot albo Ax-bot; Holo-bot → Whirl-bot albo Titan-bot.
 
@@ -181,10 +181,10 @@ Ustalenia z autorem (2026-10-05):
 | Bot (melee) | bazowa | 200 | 25 | 50 | *1,2 na s* | 30 | 15 | `jab` |
 | Egzo-bot (melee) | 1 | 400 | 40 | 70 | *1,2 na s* | 30 | 25 | `slash` |
 | Holo-bot (ranged) | 1 | 300 | 30 | 0 | co 1,0 s | 1000 (całe pole) | 30 | `glitch_spit` |
-| Thermobot (ranged) | 2, z Egzo-bota | 900 | 45 (szkic: 100) | 80 | co 1,0 s | *200* | 25 | `slag_cast`, `pierce` |
-| Ax-bot (melee) | 2, z Egzo-bota | 750 | 75 | 80 | *1,25 na s* | 30 | 40 | `cleave`, `doubleDamage` 20 |
-| Whirl-bot (melee) | 2, z Holo-bota | 400 (szkic: 700) | 70 | 130 | *0,8 na s* | 30 | 30 | `slash`, `dodge` 70 |
-| Titan-bot (melee) | 2, z Holo-bota | 1200 | 75 | 45 | *0,9 na s* | 30 | 70 | `gore`, `shield` 60 |
+| Thermobot (ranged) | 2, z Egzo-bota | 800 | 30 (szkic: 100) | 80 | co 1,2 s | *200* | 25 | `slag_cast`, `pierce`, `burn`: 8 co 1 s przez 2 s, blokuje leczenie |
+| Ax-bot (melee) | 2, z Egzo-bota | 750 | 75 | 80 | *1,25 na s* | 30 | 140 | `cleave`, `doubleDamage` 40 |
+| Whirl-bot (melee) | 2, z Holo-bota | 400 (szkic: 700) | 70 | 130 | *0,8 na s* | 30 | 180 | `slash`, `dodge` 70 |
+| Titan-bot (melee) | 2, z Holo-bota | 1000 | 60 | 45 | *0,9 na s* | 30 | 100 | `gore`, `shield` 50 |
 
 Nowe typy ataków (wszystkie z postawą `beast`, trafienie w połowie zamachu):
 
@@ -269,7 +269,7 @@ Przy okazji: Berserker ma 540 życia zamiast 580. Słabszy Thermobot dał mu prz
 Znane nierówności, zostawione świadomie:
 
 - **Orb** wygrywa pojedynek z każdą inną formą bazową (350 życia i strzał wobec 200 życia form walczących wręcz); to liczby ze szkicu i tylko pierwszy stopień gry.
-- **Ultimus** wygrywa 22 z 23 pojedynków form końcowych i jeden remisuje (od 2026-12-16, z kradzieżą życia, nie przegrywa żadnego), **Titan-bot** 21, **Enigmatix** 20, **Ignitix** 18; **Toxic Ivy** wygrywa 3 (jej pocisk bije wszystkich po trochu, więc liczy się w drużynie), **Mother-tree** przegrywa jeden. Szczepy jako całość są wyrównane: żaden nie wygrywa i żaden nie przegrywa ze wszystkimi pozostałymi.
+- Po liczbach autora z 2026-12-27 (§3, tabele form; podpalenie Thermobota, ADR 0030) **Titan-bot** wygrywa 21 z 23 pojedynków form końcowych, **Enigmatix** 20, **Ultimus** 19 i jeden remisuje; **Toxic Ivy** i **Ice Ivy** wygrywają po 3 (liczą się w drużynie: pocisk przez cały szereg, leczenie wszystkich), **Mother-tree** przegrywa jeden. Szczepy jako całość są wyrównane: żaden nie wygrywa i żaden nie przegrywa ze wszystkimi pozostałymi. Robots wygrywają z Plants i Immortals, a przegrywają z Beasts; Plants i Immortals kończą walkę ze sobą limitem czasu.
 - **Cardinal** wygrywa wszystkie 11 pojedynków pierwszej ewolucji. To drugi po Orbie opisany wyjątek od reguły „żadna forma nie wygrywa wszystkiego” (niżej, „Zmiany autora z 2026-10-08”).
 - **Runy mają wartości płaskie** (§5.3), więc ta sama runa waży więcej u bohatera o niskich liczbach, czyli u ludzi. Od wprowadzenia drzewka run pierwsze runy są mniejsze niż dawniej (życie +50 zamiast +100).
 - Przeciwnicy i nagrody wszystkich światów są zbalansowane osobno, do pięcioosobowego składu odniesienia (§7, „Balans poziomów i nagród”).
@@ -584,9 +584,9 @@ Pomysł i decyzje autora gry (2026-12-12, ADR 0029):
 
 | Jednostka | `maxHp` | `attack` | `moveSpeed` | Tempo ataków | `range` | `knockback` | Typ ataku i cechy |
 |---|---|---|---|---|---|---|---|
-| Dominix (melee, boss finałowy) | 11000 | 300 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 300, `enrage` poniżej 50% życia: +50% ataku |
+| Dominix (melee, boss finałowy) | 7500 | 300 | 40 | co ok. 2,9 s | 45 | 300 | `cleave`, `shield` 20%, `splash` 300, `enrage` poniżej 50% życia: +50% ataku |
 
-- **Tak trudny jak czwarty poziom Cytadeli, ale dla innego składu** (decyzja autora z 2026-12-15): fala z miecza rani prawie cały szyk naraz. Pokonuje go wytrzymały front z leczeniem całej drużyny (np. enigmatix, whirl_bot, archer_b2, ice_ivy, ignitix), a nie strzelcy z przebiciem i trucizną, którzy wygrywają czwarty poziom. Skład odniesienia przegrywa z nim nawet z runami; zamiast tego balans sprawdza skład kontrujący (ADR 0029).
+- **Tak trudny jak czwarty poziom Cytadeli, ale dla innego składu** (decyzja autora z 2026-12-15): fala z miecza rani prawie cały szyk naraz. Pokonuje go wytrzymały front z leczeniem całej drużyny (np. enigmatix, whirl_bot, archer_b2, ice_ivy, ignitix), a nie skład, który przechodzi czwarty poziom. Skład odniesienia przegrywa z nim nawet z runami; zamiast tego balans sprawdza skład kontrujący (ADR 0029). Po zmianach bohaterów z 2026-12-27 boss z 11 000 życia był dużo trudniejszy od czwartego poziomu (z runami wygrywało 0,7% składów z pięciu różnych form, na czwartym poziomie 8,1%), więc jego życie spadło do 7500: 7,8% (ADR 0031).
 
 - **Napisy końcowe** po pierwszym pokonaniu Dominixa: wynik walki ma dodatkowy wiersz „Władca Akronix upadł. Wszystkie światy są wolne.”, a OK otwiera napisy. Przewijają się jak w filmie nad składem gracza w odbitej Cytadeli: epilog, wynik gracza (rozegrane walki i suma najlepszych czasów), twórca gry i podziękowanie. „Pomiń” od razu przenosi do ostatniej planszy z przyciskiem powrotu na mapę. Po przejściu gry napisy są też w ustawieniach.
 
@@ -618,9 +618,9 @@ Nagrody: trzy pierwsze poziomy dają po 200 złota, czyli po jednym bohaterze, w
 | 5 Tower of time | 13 800 | 37 100 |
 | 6 Cytadela Akronix | 22 900 | 60 000 |
 
-Poziom siły przy wrogu („+N”) to +10% życia i ataku na punkt. Liczby dobrał skrypt: dla każdego poziomu najtrudniejsze ustawienie, które skład odniesienia jeszcze przechodzi. Raport `pnpm balance` (`reports/balance.md`) pokazuje wynik każdego poziomu, a test reguł pilnuje, żeby wszystkie zostały „zgodne”. Po wprowadzeniu drzewka run (ADR 0026) bossowie i poziomy Cytadeli dostali nowe poziomy siły wrogów, dobrane do run z drzewka. Po zmianach liczb bohaterów i run przez autora (2026-10-08, §3 i §5.3) wszystkie 36 poziomów przeszło wyszukiwanie od nowa; na kilku zmienił się też wariant składu wrogów.
+Poziom siły przy wrogu („+N”) to +10% życia i ataku na punkt. Liczby dobrał skrypt: dla każdego poziomu najtrudniejsze ustawienie, które skład odniesienia jeszcze przechodzi. Raport `pnpm balance` (`reports/balance.md`) pokazuje wynik każdego poziomu, a test reguł pilnuje, żeby wszystkie zostały „zgodne”. Po wprowadzeniu drzewka run (ADR 0026) bossowie i poziomy Cytadeli dostali nowe poziomy siły wrogów, dobrane do run z drzewka. Po zmianach liczb bohaterów i run przez autora (2026-10-08, §3 i §5.3) wszystkie 36 poziomów przeszło wyszukiwanie od nowa; na kilku zmienił się też wariant składu wrogów. Po ostatnich zmianach liczb bohaterów przez autora (2026-12-27) światy 5 i 6 dostały nowe składy wrogów, a świat 4 nowe poziomy siły na trzech poziomach (ADR 0031).
 
-Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poziomach wymagających run, gdy żetony pójdą inaczej. Na 11 takich poziomach plan odniesienia wygrywa wszystkie, „najpierw życie” i „najpierw atak” po 10, „najpierw odrzut” 7, „najpierw szybkość” 4, a wszystkie kierunki po równo 4.
+Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poziomach wymagających run, gdy żetony pójdą inaczej. Na 10 takich poziomach (bez finału) plan odniesienia wygrywa wszystkie, „najpierw życie” 8, „najpierw atak” 7, „najpierw odrzut” 4, „najpierw szybkość” 3, a wszystkie kierunki po równo 2.
 
 ### Świat 1: Zamek (1600 złota)
 
@@ -660,43 +660,44 @@ Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poz
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
 | Ścieżka łowców | Tuskovator +7, Ironbeak +8, Reaper +10, Batfang +10, Batfang +10 | 1600 |  | C0 B4 C0 C0 B4 |
-| Wodopój | Ironbeak +8, Tuskovator +7, Defenix +7, Batfang +8, Assasinix +8 | 1600 | tak | C0 B4 C0 C0 C0 |
+| Wodopój | Ironbeak +4, Tuskovator +7, Defenix +7, Batfang +4, Assasinix +4 | 1600 | tak | C0 B4 C0 C0 C0 |
 | Legowisko | Tuskovator +6, Ironbeak +6, Reaper +4, Ignitix +4, Batfang +6 | 1700 |  | 5 × C0 |
-| Żebra olbrzyma | Hornix +8, Tuskovator +7, Ironbeak +7, Batfang +10, Poisonix +9 | 1800 |  | C1 C0 C1 C0 C0 |
+| Żebra olbrzyma | Hornix +7, Tuskovator +6, Ironbeak +6, Batfang +4, Poisonix +4 | 1800 |  | C1 C0 C1 C0 C0 |
 | Wąwóz kłów | Tuskovator +4, Ironbeak +4, Kaisarix +1, Spiker +1, Ignitix +2 | 1900 | tak | C1 C0 C1 C1 C1 |
-| Paszcza wulkanu (boss) | Axin 2 +2, Tuskovator +3, Ironbeak +2, Ignitix +4, Spiker +2 | 2300 |  | C2 C1 C1 C1 C1, runy: 8 |
+| Paszcza wulkanu (boss) | Axin 2 +3, Tuskovator +3, Ironbeak +6, Ignitix +6, Spiker +3 | 2300 |  | C2 C1 C1 C1 C1, runy: 8 |
 
 ### Świat 5: Tower of time (13800 złota)
 
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
-| Podnóże wieży | Xartix +6, Xartix +4, Cardinal +5, Cardinal +6, Polaris +4 | 2000 |  | C2 C1 C2 C2 C2 |
-| Schody bez końca | Enigmatix +3, Xartix +2, Cardinal +3, Poisonix +3, Polaris +4 | 2100 | tak | C3 C2 C3 C2 C2 |
-| Sala zegarów | Enigmatix +1, Xartix +2, Cardinal +3, Polaris +1, Polaris +4 | 2200 |  | C3 C2 C3 C3 C3 |
-| Wahadło | Kaisarix +2, Enigmatix +3, Hornix +3, Polaris, Polaris +2 | 2300 |  | C4 C3 C4 C3 C3 |
-| Komnata gwiazd | Enigmatix +2, Enigmatix +1, Xartix +1, Ultimus, Cardinal +1 | 2400 | tak | 5 × C4 |
-| Szczyt wieży (boss) | Axin 3, Enigmatix +2, Xartix +2, Ultimus, Polaris +2 | 2800 |  | 5 × C4, runy: 10 |
+| Podnóże wieży | Enigmatix +10, Guardian of hell +7, Xartix +8, Cardinal +10, Cardinal +9 | 2000 |  | C2 C1 C2 C2 C2 |
+| Schody bez końca | Defenix +5, Xartix +3, Enigmatix +6, Poisonix +6, Ultimus +5 | 2100 | tak | C3 C2 C3 C2 C2 |
+| Sala zegarów | Enigmatix +5, Xartix +3, Polaris +2, Ultimus +5, Cardinal +2 | 2200 |  | C3 C2 C3 C3 C3 |
+| Wahadło | Enigmatix +4, Kaisarix +7, Xartix +4, Ultimus +5, Poisonix +4 | 2300 |  | C4 C3 C4 C3 C3 |
+| Komnata gwiazd | Xartix +5, Enigmatix +8, Xartix +7, Ultimus +6, Ultimus +5 | 2400 | tak | 5 × C4 |
+| Szczyt wieży (boss) | Axin 3 +2, Xartix +2, Enigmatix +4, Cardinal +2, Ultimus +5 | 2800 |  | 5 × C4, runy: 10 |
 
 ### Świat 6: Cytadela Akronix (22900 złota)
 
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
-| Czaty zwiadowców | Katanix +25, Defenix +24, Bowix +23, Assasinix +25, Assasinix +25 | 3000 |  | 5 × C4, runy: 10 |
-| Koszary | Defenix +18, Defenix +19, Katanix +18, Katanix +19, Poisonix +19 | 3400 | tak | 5 × C4, runy: 10 |
-| Pracownia trucizn | Kaisarix +11, Hornix +11, Defenix +12, Poisonix +12, Poisonix +12 | 3700 |  | 5 × C4, runy: 11 |
-| Stajnie bestii | Kaisarix +10, Kaisarix +12, Hornix +11, Hornix +11, Poisonix +10 | 4000 |  | 5 × C4, runy: 11 |
-| Sala wojenna | Axin 3, Axin 2, Axin 1 +1, Hornix, Poisonix +2 | 4300 | tak | 5 × C4, runy: 11 |
+| Czaty zwiadowców | Defenix +15, Whirl-bot +16, Katanix +13, Łowca +13, Ignitix +16 | 3000 |  | 5 × C4, runy: 10 |
+| Koszary | Pawężnik +7, Titan-bot +10, Defenix +7, Ice Ivy +7, Polaris +9 | 3400 | tak | 5 × C4, runy: 10 |
+| Pracownia trucizn | Oak warrior +6, Kaisarix +6, Thermobot +7, Toxic Ivy +6, Poisonix +4 | 3700 |  | 5 × C4, runy: 11 |
+| Stajnie bestii | Hornix +17, Tuskovator +17, Ax-bot +17, Ironbeak +17, Spiker +17 | 4000 |  | 5 × C4, runy: 11 |
+| Sala wojenna | Axin 3, Axin 2 +1, Axin 1 +2, Ultimus, Mother-tree | 4300 | tak | 5 × C4, runy: 11 |
 | Tron Axinów (boss) | Dominix (sam, w środku pozycji wroga) | 4500 |  | 5 × C4, runy: 12 |
 
 Co warto wiedzieć:
 
 - **Pierwsza nagroda jest na trzeciego bohatera.** Kto wyda ją na ulepszenia, na drugim poziomie przegra i będzie musiał powtarzać pierwszy; gra tego dziś nie podpowiada.
 - **Drugi Łucznik zamiast bohatera innego szczepu** też nie wystarcza na drugi poziom, a drugi Miecznik wystarcza ledwo: ludzie są najsłabszym wyborem (§3).
-- **Poziomy siły w Cytadeli są wysokie** (do +25), bo niskie stopnie Akronixów mają liczby dużo niższe niż rozwinięty skład gracza. Liczba maleje z poziomu na poziom, choć poziomy są coraz trudniejsze, bo stają na nich mocniejsze postacie.
-- **Mother-tree nie stoi na żadnym poziomie:** z 10 000 życia jako przeciwnik kończyła walkę limitem czasu. Po obniżeniu życia do 5000 nie była sprawdzana jako wróg.
+- **Cytadela zbiera wszystkie szczepy** (decyzja autora z 2026-12-27): na każdym poziomie stoi co najmniej jeden Akronix, a obok bohaterowie każdego szczepu gry, każdy poziom w innym ustawieniu (zwiadowcy i strzelcy z daleka, tarcze z leczeniem, trucizna z podpaleniem, odrzut bestii i robotów, Axiny z leczącą Mother-tree).
+- **Poziomy siły różnią się między poziomami** (od 0 do +17), bo postacie mają bardzo różne liczby bazowe: formy końcowe szczepów są mocne już na niskich poziomach, a Axiny są tak silne, że w Sali wojennej stoją prawie bez dodatków.
+- **Światy 5 i 6 są trudne także dla innych składów.** Próbka 300 losowych piątek z form drugiego stopnia, rozwiniętych jak skład odniesienia: w świecie 5 bez run wygrywa 6–18% z nich, z runami planu odniesienia 31–48%; w Cytadeli bez run 1–6%, z runami 11–25%.
 - **Bossem Zamku jest Zbrojny**, nie Rycerz: forma końcowa jest za mocna na skład z form bazowych.
-- **W Cytadeli odrzut jest mocniejszy niż plan odniesienia.** Poziom siły wroga skaluje życie i atak, ale nie odrzut, więc mocni wrogowie dają się odpychać jak słabi. Droga „najpierw odrzut” wygrywa pięć z sześciu poziomów Cytadeli z zapasem 28–57% życia (plan odniesienia: 8–9%) i przegrywa tylko finał.
-- **Drzewko po równo jest słabe** (4 z 11 poziomów wymagających run): dalsze runy są mocniejsze, więc opłaca się iść w głąb kierunku.
+- **Odrzut nie jest już przepustką przez Cytadelę.** Poziom siły wroga skaluje życie i atak, ale nie odrzut, więc mocni wrogowie dają się odpychać jak słabi; dopóki Cytadela stała z samych Akronixów, droga „najpierw odrzut” wygrywała pięć z sześciu jej poziomów. W mieszanych składach wygrywa jeden (Pracownia trucizn, z zapasem 39%).
+- **Drzewko po równo jest słabe** (2 z 10 poziomów wymagających run): dalsze runy są mocniejsze, więc opłaca się iść w głąb kierunku.
 
 ## 8. Prezentacja
 
@@ -719,9 +720,9 @@ Do rozstrzygnięcia z autorem gry; do tego czasu nie zgadujemy.
 |---|---|
 | Roster: sześć szczepów po siedem form | W grze. 2026-10-08 autor zmienił sam liczby jedenastu form (§3, „Zmiany autora z 2026-10-08”). Pozostałe liczby po balansie z 2026-10-07 (§3, „Balans bohaterów”, ADR 0024) do oceny autora: ludzie ok. 70% siły innych szczepów, ściśnięta skala szybkości, jedna zmiana liczby ze szkicu (leczenie Ice Ivy). Nazwy sześciu nowych form ludzi to nadal propozycja wykonawcy |
 | Drzewko run | System i cztery kierunki od autora (2026-10-07, §5.3, ADR 0026). Wartości run ustawił autor 2026-10-08. Do jego oceny: sześć run w kierunku przy dwunastu żetonach i to, że wyboru nie da się cofnąć. „Szybkość” jest odczytana jako szybkość ruchu, nie tempo ataków |
-| Odrzut i szybkość jako kierunki | W obecnych regułach walki nie są zwykłą siłą: pomagają w jednych walkach, szkodzą w innych (§5.3). Odrzut jest przy tym bardzo mocny w Cytadeli (§7). Do decyzji, czy tak ma zostać, czy runy tych kierunków mają działać inaczej (np. sam opór przed odrzutem) |
+| Odrzut i szybkość jako kierunki | W obecnych regułach walki nie są zwykłą siłą: pomagają w jednych walkach, szkodzą w innych (§5.3). Odrzut był przy tym bardzo mocny w Cytadeli z samych Akronixów; w mieszanej Cytadeli (ADR 0031) już nie (§7). Do decyzji, czy tak ma zostać, czy runy tych kierunków mają działać inaczej (np. sam opór przed odrzutem) |
 | Siła run | Wartości płaskie ważą dużo, zwłaszcza u ludzi. Bossowie są strojeni tak, żeby run wymagać, a na zwykłych poziomach runy życia i ataku dają duży margines (skład odniesienia kończy wtedy zwykle z 20–33% życia zamiast z ok. 8%). Do decyzji, czy mają zostać tak mocne |
-| Boss finałowy i napisy | Pomysł i decyzje od autora (2026-12-12, ADR 0029). Do jego oceny: nazwa „Dominix”, wygląd, liczby (11 000 życia, atak 200, tarcza 20%, rozprysk 300; przestrojone 2026-12-15 do trudności czwartego poziomu Cytadeli dla innego składu), treść epilogu i podpis twórcy „HappyEXS” |
+| Boss finałowy i napisy | Pomysł i decyzje od autora (2026-12-12, ADR 0029). Do jego oceny: nazwa „Dominix”, wygląd, liczby (7500 życia, atak 300, tarcza 20%, rozprysk 300; przestrojone 2026-12-15 i 2026-12-27 do trudności czwartego poziomu Cytadeli dla innego składu), treść epilogu i podpis twórcy „HappyEXS” |
 | Podpowiedź na początek gry | Pierwsza nagroda jest pomyślana na trzeciego bohatera; kto wyda ją na ulepszenia, utknie na drugim poziomie. Do rozwiązania przy wprowadzeniu do gry (M6) |
 | Koszty ulepszeń i ewolucji | Reguły od autora (2026-10-07): stała cena ulepszenia, ewolucja droższa, ceny rosną ze stopniem. Liczby (50 / 200 / 800 i 400 / 1600) to propozycja wykonawcy, do oceny autora i do balansu (§5.2, ADR 0023) |
 | Sześć światów: nazwy, tła, przeciwnicy | Światy i motyw od autora (2026-10-07); w grze jest sześć światów z tłami, szlakami i nazwami poziomów (§7). Do oceny autora: nazwy „Zamek” i „Cytadela Akronix”, nazwy 36 poziomów, wygląd teł, podgląd zablokowanych poziomów. Przeciwnicy i nagrody są zbalansowane od 2026-10-07 (§7, ADR 0025); rozkład nagród, składy wrogów i skład odniesienia do oceny autora |

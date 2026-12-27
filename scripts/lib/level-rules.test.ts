@@ -195,8 +195,13 @@ describe('Akronix', () => {
       const invaders = enemies.filter((enemy) => isAkronix(enemy.unit)).length;
       expect(invaders * 2, world[0]?.world).toBeLessThan(enemies.length);
     }
-    const citadel = (worlds[5] ?? []).flatMap((level) => level.enemies);
-    expect(citadel.every((enemy) => isAkronix(enemy.unit))).toBe(true);
+    // W Cytadeli Akronix ściąga posiłki ze wszystkich szczepów, ale żaden poziom nie jest bez nich.
+    for (const level of worlds[5] ?? []) {
+      expect(
+        level.enemies.some((enemy) => isAkronix(enemy.unit)),
+        level.id,
+      ).toBe(true);
+    }
   });
 
   it('Axiny kończą światy 3, 4 i 5, a przed Władcą stają wszyscy trzej', () => {
