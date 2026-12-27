@@ -4,7 +4,7 @@
 import type { MessageKey } from '../content/i18n/index.ts';
 import type { MessageParams } from '../core/i18n.ts';
 import { subunitsToUnits, TICKS_PER_SECOND } from '../core/units.ts';
-import { DOT_BLEED, TEAM_SIZE, type UnitSpec } from '../sim/types.ts';
+import { DOT_BLEED, DOT_POISON, TEAM_SIZE, type UnitSpec } from '../sim/types.ts';
 
 // UI nie importuje z symulacji; typ specyfikacji dostaje stąd.
 export type { UnitSpec };
@@ -83,7 +83,12 @@ export function traitsOf(spec: UnitSpec): TraitView[] {
   }
   if (spec.dotDamage > 0) {
     traits.push({
-      key: spec.dotKind === DOT_BLEED ? 'trait.bleed' : 'trait.poison',
+      key:
+        spec.dotKind === DOT_BLEED
+          ? 'trait.bleed'
+          : spec.dotKind === DOT_POISON
+            ? 'trait.poison'
+            : 'trait.burn',
       params: {
         damage: spec.dotDamage,
         every: tenths(spec.dotInterval / TICKS_PER_SECOND),

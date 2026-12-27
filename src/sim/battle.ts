@@ -13,6 +13,7 @@ import {
 } from './state.ts';
 import {
   type BattleSetup,
+  DOT_BURN,
   MAX_UNITS,
   SQUAD_UNITS,
   STATUS_IDLE,
@@ -49,6 +50,11 @@ export interface Battle {
    * walka nie ma tablic tych cech i żadna faza ticka do nich nie zagląda.
    */
   readonly hasDot: boolean;
+  /**
+   * Czy ktoś podpala (ADR 0030). Tylko wtedy rozstrzygnięcie ticka sprawdza, czy leczony nie
+   * jest podpalony.
+   */
+  readonly hasBurn: boolean;
   readonly hasCharge: boolean;
   /**
    * Czy w walce jest przyzywacz (ADR 0020). Bez nich walka ma tylko jednostki składów
@@ -129,6 +135,7 @@ export function createBattle(setup: BattleSetup): Battle {
   let hasDoubleDamage = false;
   let hasGuards = false;
   let hasDot = false;
+  let hasBurn = false;
   let hasCharge = false;
   // Leczący przyzwani: leczenie okresowe musi wtedy zaglądać do miejsc przyzwanych tej strony.
   let healingPlayerSummons = false;
@@ -143,6 +150,7 @@ export function createBattle(setup: BattleSetup): Battle {
     if (spec.doubleDamagePercent > 0) hasDoubleDamage = true;
     if (spec.dodgePercent > 0 || spec.shieldPercent > 0) hasGuards = true;
     if (spec.dotDamage > 0) hasDot = true;
+    if (spec.dotDamage > 0 && spec.dotKind === DOT_BURN) hasBurn = true;
     if (spec.chargePercent > 0) hasCharge = true;
     if (summon === null) continue;
     // Cechy przyzwanych liczą się tak samo jak cechy składu: mogą pojawić się w walce.
@@ -150,6 +158,7 @@ export function createBattle(setup: BattleSetup): Battle {
     if (summon.doubleDamagePercent > 0) hasDoubleDamage = true;
     if (summon.dodgePercent > 0 || summon.shieldPercent > 0) hasGuards = true;
     if (summon.dotDamage > 0) hasDot = true;
+    if (summon.dotDamage > 0 && summon.dotKind === DOT_BURN) hasBurn = true;
     if (summon.chargePercent > 0) hasCharge = true;
     summoners.push(unitId);
     if (summon.healAmount > 0) {
@@ -163,7 +172,7 @@ export function createBattle(setup: BattleSetup): Battle {
     width: setup.arena.width,
     timeLimitTicks: setup.arena.timeLimitTicks,
     specs: createSpecs(unitSpan, hasDot),
-    state: createState(unitSpan, { dot: hasDot, charge: hasCharge }),
+    state: createState(unitSpan, { dot: hasDot, burn: hasBurn, charge: hasCharge }),
     events: createEventBuffer(),
     pending: createPending(unitSpan),
     healers,
@@ -171,6 +180,7 @@ export function createBattle(setup: BattleSetup): Battle {
     hasDoubleDamage,
     hasGuards,
     hasDot,
+    hasBurn,
     hasCharge,
     hasSummons,
     summoners,

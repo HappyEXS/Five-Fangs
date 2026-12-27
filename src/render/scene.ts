@@ -101,8 +101,12 @@ export function createScene(
     digitSprites,
     plusSprite: atlas.sprites.get('fx/heal_plus') ?? null,
     dodgeSprite: atlas.sprites.get('fx/dodge') ?? null,
-    // W kolejności DOT_BLEED, DOT_POISON.
-    statusSprites: [atlas.sprites.get('fx/bleed') ?? null, atlas.sprites.get('fx/poison') ?? null],
+    // Kolejność rodzajów efektów z symulacji: DOT_BLEED, DOT_POISON, DOT_BURN.
+    statusSprites: [
+      atlas.sprites.get('fx/bleed') ?? null,
+      atlas.sprites.get('fx/poison') ?? null,
+      atlas.sprites.get('fx/burn') ?? null,
+    ],
     topUnit: -1,
     showcase: false,
     backdrop: DEFAULT_BACKDROP,

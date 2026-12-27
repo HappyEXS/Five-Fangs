@@ -6,6 +6,7 @@ import { hashState } from './hash.ts';
 import { stepBattle } from './step.ts';
 import {
   DOT_BLEED,
+  DOT_BURN,
   DOT_KINDS,
   DOT_POISON,
   MAX_UNITS,
@@ -281,7 +282,7 @@ describe('obrażenia w czasie: pociski, cios obszarowy, przyzwani', () => {
       summon: bleeder({ maxHp: 100, attack: 0, moveStep: 512 }),
     });
     const battle = createBattle(setupOf([summoner], [dummy()], CLOSE_SLOTS));
-    expect(battle.state.dotLeft.length).toBe(MAX_UNITS * DOT_KINDS);
+    expect(battle.state.dotLeft.length).toBe(MAX_UNITS * DOT_BURN);
     const afflicted = log(battle, 200, EVENT_AFFLICTED);
     expect(afflicted.length).toBe(1);
     const source = afflicted[0]?.[3] ?? 0;
@@ -312,7 +313,8 @@ describe('obrażenia w czasie: stan walki i walidacja', () => {
 
     const afflicting = createBattle(setupOf([bleeder()], [melee()]));
     expect(afflicting.hasDot).toBe(true);
-    expect(afflicting.state.dotLeft.length).toBe(SQUAD_UNITS * DOT_KINDS);
+    // Bez podpalenia tablice mają miejsce tylko na krwawienie i truciznę (ADR 0030).
+    expect(afflicting.state.dotLeft.length).toBe(SQUAD_UNITS * DOT_BURN);
     // Cecha jednostki przyzywanej też się liczy: może pojawić się w walce.
     const viaSummon = createBattle(
       setupOf([dummy({ range: u(1000), summon: bleeder() })], [melee()]),

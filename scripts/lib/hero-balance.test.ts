@@ -10,7 +10,6 @@ import {
   squadBattle,
   squadMatrix,
   TRIBE_SQUADS,
-  teamValue,
   tribeBalance,
   versus,
 } from './hero-balance.ts';
@@ -62,12 +61,6 @@ describe('pomiar', () => {
     const forward = versus(content, ['enigmatix'], ['cleric_b']);
     expect(forward).toBe(1);
     expect(versus(content, ['cleric_b'], ['enigmatix'])).toBe(-forward);
-  });
-
-  it('forma środkowa trójki ludzi ma wartość w drużynie zero', () => {
-    expect(teamValue(content, 'swordsman_a', 0)).toBe(0);
-    expect(teamValue(content, 'swordsman_b', 1)).toBe(0);
-    expect(teamValue(content, 'swordsman_b2', 2)).toBe(0);
   });
 });
 

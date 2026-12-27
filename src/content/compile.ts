@@ -9,10 +9,11 @@ import {
 } from '../core/units.ts';
 import type { ArenaSpec, UnitSpec } from '../sim/types.ts';
 
-// Rodzaje obrażeń w czasie; te same liczby co DOT_BLEED i DOT_POISON w symulacji, skąd treść
-// może brać tylko typy (pilnuje tego test kompilacji).
+// Rodzaje obrażeń w czasie; te same liczby co DOT_BLEED, DOT_POISON i DOT_BURN w symulacji,
+// skąd treść może brać tylko typy (pilnuje tego test kompilacji).
 const KIND_BLEED = 0;
 const KIND_POISON = 1;
+const KIND_BURN = 2;
 
 import type { RawArena, RawAttackType, RawUnit } from './schema.ts';
 
@@ -134,11 +135,13 @@ export function compileUnit(
         break;
       case 'bleed':
       case 'poison':
+      case 'burn':
         dotDamage = trait.damage;
         dotInterval = Math.max(1, secondsToTicks(trait.interval));
         // Liczba tyknięć z czasu trwania: 10 s co 1 s to dziesięć tyknięć.
         dotTicks = Math.max(1, Math.round(trait.duration / trait.interval));
-        dotKind = trait.type === 'bleed' ? KIND_BLEED : KIND_POISON;
+        dotKind =
+          trait.type === 'bleed' ? KIND_BLEED : trait.type === 'poison' ? KIND_POISON : KIND_BURN;
         break;
       case 'charge':
         chargePercent = trait.bonus;

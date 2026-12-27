@@ -4,6 +4,7 @@
 import type { GameContent } from '../../src/content/load.ts';
 import { resolveUnitSpec } from '../../src/content/resolve-spec.ts';
 import { type BattleResult, createBattle, runBattleToEnd } from '../../src/sim/index.ts';
+import { teamValue } from './team-value.ts';
 
 /** Szczepy ludzi: z decyzji autora słabsze od szczepów ze szkiców. */
 export const HUMAN_TRIBES: readonly string[] = ['swordsman', 'archer'];
@@ -24,16 +25,6 @@ export const TRIBE_SQUADS: Readonly<Record<string, readonly string[]>> = {
 /** Drużyny ludzi i drużyny szczepów ze szkiców, w kolejności raportu. */
 export const HUMAN_SQUADS: readonly string[] = ['swordsman', 'archer', 'humans'];
 export const SKETCH_SQUADS: readonly string[] = ['beasts', 'immortals', 'plants', 'robots'];
-
-/**
- * Trójki ludzi do pomiaru wartości w drużynie, po jednej na stopień: front, środek i tył.
- * Mierzona forma staje na środku zamiast formy środkowej.
- */
-const REFERENCE_TRIOS: readonly (readonly [front: string, mid: string, back: string])[] = [
-  ['swordsman_a', 'swordsman_a', 'archer_a'],
-  ['guard_a', 'swordsman_b', 'archer_b'],
-  ['guard_b', 'swordsman_b2', 'archer_b2'],
-];
 
 export type Squad = readonly string[];
 
@@ -79,47 +70,10 @@ export interface FormRow {
   readonly wins: number;
   readonly draws: number;
   readonly losses: number;
-  /** Wartość w drużynie, patrz `teamValue`. */
+  /** Wartość w drużynie na swoim miejscu, w procentach (team-value.ts). */
   readonly teamValue: number;
-}
-
-/** Procent życia, który został drużynie na koniec walki. */
-function remaining(
-  content: GameContent,
-  result: BattleResult,
-  firstId: number,
-  squad: Squad,
-): number {
-  let left = 0;
-  let total = 0;
-  squad.forEach((id, index) => {
-    total += content.heroes.get(id)?.base.maxHp ?? 0;
-    left += Math.max(0, result.finalHp[firstId + index] ?? 0);
-  });
-  return total === 0 ? 0 : (100 * left) / total;
-}
-
-/**
- * Wartość formy w drużynie: forma staje między tarczownikiem a strzelcem ludzi swojego stopnia
- * przeciw trójce ludzi tego stopnia. Wynik to różnica pozostałego życia obu stron w procentach,
- * średnia z obu stron pola: 0 ma forma środkowa trójki, więcej znaczy, że drużyna z mierzoną
- * formą wygrywa wyraźniej. Pojedynek nie pokazuje wartości leczenia ani strzelania zza pleców.
- */
-export function teamValue(content: GameContent, unit: string, tier: number): number {
-  const trio = REFERENCE_TRIOS[tier];
-  if (trio === undefined) return 0;
-  const [front, mid, back] = trio;
-  const mine: Squad = [front, unit, back];
-  const theirs: Squad = [front, mid, back];
-  const enemyFrom = content.arena.playerSlots.length;
-  const asPlayer = squadBattle(content, mine, theirs);
-  const asEnemy = squadBattle(content, theirs, mine);
-  const margin =
-    remaining(content, asPlayer, 0, mine) -
-    remaining(content, asPlayer, enemyFrom, theirs) +
-    remaining(content, asEnemy, enemyFrom, mine) -
-    remaining(content, asEnemy, 0, theirs);
-  return Math.round(margin / 2);
+  /** Wartość w drużynie w środku trójki, za tarczownikiem. */
+  readonly teamValueMiddle: number;
 }
 
 /** Wiersz każdej formy bohatera, od formy bazowej, w kolejności szczepów z treści. */
@@ -141,7 +95,14 @@ export function formRows(content: GameContent): FormRow[] {
       else if (score < 0) losses++;
       else draws++;
     }
-    return { ...form, wins, draws, losses, teamValue: teamValue(content, form.unit, form.tier) };
+    return {
+      ...form,
+      wins,
+      draws,
+      losses,
+      teamValue: teamValue(content, form.unit, form.tier, 'own'),
+      teamValueMiddle: teamValue(content, form.unit, form.tier, 'middle'),
+    };
   });
 }
 
@@ -180,6 +141,11 @@ export function squadMatrix(
   return matrix;
 }
 
+/** Procent ze znakiem, np. „+12%”, „0%”, „-5%”. */
+function percentText(value: number): string {
+  return `${value > 0 ? '+' : ''}${value}%`;
+}
+
 const TIER_NAMES = ['Formy bazowe', 'Pierwsza ewolucja', 'Druga ewolucja'];
 
 function cellText(cell: SquadCell | undefined): string {
@@ -206,7 +172,7 @@ export function formatHeroReport(content: GameContent, names: ReportNames): stri
     '',
     '## Pojedynki form tego samego stopnia',
     '',
-    '„W drużynie” to różnica pozostałego życia, gdy forma staje w trójce ludzi swojego stopnia przeciw takiej samej trójce (0 = forma ludzi z tej trójki).',
+    'Wartość w drużynie: o ile procent silniejszą (życie i atak) trójkę ludzi swojego stopnia pokonuje drużyna z tą formą, ponad to, co pokonuje sama trójka; średnia z obu stron pola. „Na swoim miejscu”: forma walcząca wręcz stoi z przodu zamiast tarczownika, strzelec i przyzywacz z tyłu zamiast strzelca (0 = forma ludzi z tego miejsca). „W środku”: forma stoi za tarczownikiem zamiast formy środkowej. Pojedynki nie pokazują wartości leczenia ani strzelania zza pleców, wartość w drużynie tak.',
   ];
   for (const [tier, title] of TIER_NAMES.entries()) {
     const own = rows.filter((row) => row.tier === tier);
@@ -216,12 +182,12 @@ export function formatHeroReport(content: GameContent, names: ReportNames): stri
       '',
       `### ${title}`,
       '',
-      '| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie |',
-      '|---|---|---|---|---|---|',
+      '| Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie: na swoim miejscu | W drużynie: w środku |',
+      '|---|---|---|---|---|---|---|',
     );
     for (const row of own) {
       lines.push(
-        `| ${names.unit(row.unit)} | ${names.tribe(row.tribe)} | ${row.wins} | ${row.draws} | ${row.losses} | ${row.teamValue > 0 ? '+' : ''}${row.teamValue} |`,
+        `| ${names.unit(row.unit)} | ${names.tribe(row.tribe)} | ${row.wins} | ${row.draws} | ${row.losses} | ${percentText(row.teamValue)} | ${percentText(row.teamValueMiddle)} |`,
       );
     }
     const tribes = [...new Set(own.map((row) => row.tribe))];

@@ -166,9 +166,11 @@ function compileUnits(
       issues.push({ source, message: `${unit.id}: cecha "targetLast" wymaga ataku z pociskiem` });
       continue;
     }
-    if (traitTypes.includes('bleed') && traitTypes.includes('poison')) {
-      // Trafienie nakłada jeden efekt obrażeń w czasie (ADR 0021).
-      issues.push({ source, message: `${unit.id}: cechy "bleed" i "poison" wykluczają się` });
+    const overTime = traitTypes.filter((t) => t === 'bleed' || t === 'poison' || t === 'burn');
+    if (overTime.length > 1) {
+      // Trafienie nakłada jeden efekt obrażeń w czasie (ADR 0021, 0030).
+      const names = overTime.map((type) => `"${type}"`).join(' i ');
+      issues.push({ source, message: `${unit.id}: cechy ${names} wykluczają się` });
       continue;
     }
     if (traitTypes.includes('targetLast') && traitTypes.includes('pierce')) {

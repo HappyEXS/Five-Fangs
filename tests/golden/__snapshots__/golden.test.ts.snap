@@ -33,6 +33,17 @@ exports[`walki golden > archers-focus 1`] = `
 }
 `;
 
+exports[`walki golden > burning 1`] = `
+{
+  "eventHash": "6f2e3925",
+  "finalHp": "91 350 600 0 0 -14 -4 0 -16 0 0 0 0 0 0 -20 -36 -28 -28 -28",
+  "outcome": "win",
+  "reason": "eliminated",
+  "stateHash": "555e72b1",
+  "ticks": 773,
+}
+`;
+
 exports[`walki golden > duel-melee 1`] = `
 {
   "eventHash": "a7480d26",

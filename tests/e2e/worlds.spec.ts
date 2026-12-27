@@ -94,11 +94,11 @@ test('mapa sześciu światów: strzałki zmieniają tło, szlak i nazwy poziomó
   await expect(page.locator('.plaque')).toContainText('Czaty zwiadowców');
   await expect(tiles.first()).toHaveAttribute('data-state', 'locked');
   await expect(page.locator('.unit-tag-enemy .unit-name')).toHaveText([
-    'Katanix',
     'Defenix',
-    'Bowix',
-    'Assasinix',
-    'Assasinix',
+    'Whirl-bot',
+    'Katanix',
+    'Ignitix',
+    'Polaris',
   ]);
   const fight = page.getByRole('button', { name: 'Walcz' });
   await expect(fight).toBeDisabled();

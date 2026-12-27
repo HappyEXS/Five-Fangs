@@ -91,8 +91,8 @@ describe('skórki szczepów', () => {
         expect(byName.has(`${skin}/${part}`), `${skin}/${part}`).toBe(true);
     }
     const fx = sprites.filter((sprite) => sprite.name.startsWith('fx/'));
-    // Piętnaście pocisków, znak uniku oraz znaczki krwawienia i trucizny.
-    expect(fx).toHaveLength(18);
+    // Piętnaście pocisków, znak uniku oraz znaczki krwawienia, trucizny i podpalenia.
+    expect(fx).toHaveLength(19);
     expect(sprites.filter((sprite) => sprite.name.endsWith('/offhand')).map((s) => s.name)).toEqual(
       OFFHAND.map((skin) => `${skin}/offhand`),
     );

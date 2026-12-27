@@ -308,6 +308,16 @@ Autor gry: brakuje poziomu do zdobywania złota, bo powtórki za 25% są nudne. 
 | M5s-3 | Boss finałowy Dominix spoza szczepów (skórka, jednostka, sam na ostatnim poziomie, Axiny na przedostatnim, oba przestrojone; Dominix potem utrudniony do poziomu w6_l4 i strojony pod skład kontrujący) i napisy końcowe po pierwszym przejściu gry (ADR 0029) | 1 | Testy `finale.test.ts`, reguł poziomów z wyjątkiem finału, gry i tła; e2e `finale.spec.ts`; raport balansu: wszystkie poziomy „zgodne”, finał według składu kontrującego | gotowe (wygląd, nazwa, liczby i treść napisów do oceny autora) |
 | M5s-4 | Umiejętności drugiego stopnia dla pięciu form szczepów ze szkiców bez cech (szarża Tuskovatora, krwawienie Ironbeaka, kradzież życia Ultimusa, cios obszarowy Oak warriora, przebicie Thermobota z atakiem 45), Berserker 540 życia, dwanaście poziomów przestrojonych; opisy cech bez dopisku o stałym rytmie | 0,5 | Testy szczepów, równowagi bohaterów i reguł poziomów; raporty balansu: szczepy wyrównane, wszystkie poziomy „zgodne”; e2e | gotowe (wartości cech do oceny autora) |
 
+## M5t – Balans bohaterów autora (2026-12-26)
+
+Autor gry stroi liczby bohaterów sam (od 2026-10-08). Zadania tego etapu to narzędzia i mechaniki, o które prosi przy strojeniu, oraz doprowadzenie jego liczb do zielonego CI.
+
+| Id | Zadanie | Dni | Kryterium ukończenia | Status |
+|---|---|---|---|---|
+| M5t-1 | Płynna wartość formy w drużynie w raporcie `pnpm balance:heroes` (próg siły trójki ludzi w procentach, na swoim miejscu i w środku; limit czasu rozstrzyga procent życia); karta formy końcowej bez napisu o ostatnim stopniu | 0,5 | Testy `team-value.test.ts`; raport na danych z commita | gotowe |
+| M5t-2 | Podpalenie (`burn`): trzeci rodzaj obrażeń w czasie, który blokuje leczenie trafionego; znaczek płomienia; walka golden `burning` (ADR 0030) | 0,5 | Testy `burn.test.ts`, treści i opisu cechy; stare hashe golden bez zmian; pomiar A/B w granicach szumu | gotowe (liczby Thermobota w kopii roboczej autora) |
+| M5t-3 | Liczby autora doprowadzone do zielonego CI: testy przypiętych liczb, nowe składy wrogów światów 5 i 6 (Cytadela z bohaterami wszystkich szczepów i co najmniej jednym Akronixem na poziomie), trzy poziomy świata 4 przestrojone, Dominix z 7500 życia (ADR 0031) | 1 | Wszystkie kroki CI przechodzą lokalnie; raport balansu bez niezgodnych poziomów; próbka losowych składów: światy 5–6 trudne także dla innych składów | gotowe (składy wrogów do oceny autora) |
+
 ## M6 – Szlif (zakres do doprecyzowania po M5)
 
 | Id | Zadanie | Dni | Kryterium ukończenia | Status |

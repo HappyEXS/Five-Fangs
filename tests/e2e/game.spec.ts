@@ -239,7 +239,8 @@ test('ewolucja z wyborem drogi i drzewo ewolucji w zakładce Bohaterowie', async
   ]);
   await tree.getByRole('button', { name: 'Pawężnik' }).click();
   await expect(page.locator('.form-card')).toContainText('Ewolucja 2. stopnia');
-  await expect(page.locator('.form-card')).toContainText('Ostatni stopień tej drogi');
+  // Forma końcowa nie ma wiersza o następnych formach (napis „ostatni stopień” usunięty na prośbę autora).
+  await expect(page.locator('.form-card .form-next')).toHaveCount(0);
   // Koszty zależą od stopnia formy: ewolucja na trzeci stopień i cztery równe ulepszenia.
   await expect(page.locator('.form-card .form-origin')).toContainText('1 600');
   await expect(page.locator('.form-card .form-upgrades')).toHaveText(/Ulepszenia\s*4 ×\s*800/);
@@ -441,10 +442,10 @@ test('szczepy Immortals, Plants i Robots: sklep sześciu szczepów, drzewa i wal
   await tree.getByRole('button', { name: 'Mother-tree' }).click();
   await expect(page.locator('.path-name')).toHaveText(['Bush', 'Trunk', 'Mother-tree']);
   await expect(page.locator('.form-card')).toContainText(
-    'Nie atakuje. Co 2 s przyzywa sojusznika (życie 100, atak 20); najwyżej 5 naraz.',
+    'Nie atakuje. Co 2 s przyzywa sojusznika (życie 130, atak 20); najwyżej 5 naraz.',
   );
   await tree.getByRole('button', { name: 'Ice Ivy' }).click();
-  await expect(page.locator('.form-card')).toContainText('Co 1 s leczy całą drużynę o 40');
+  await expect(page.locator('.form-card')).toContainText('Co 1 s leczy całą drużynę o 30');
   await tree.getByRole('button', { name: 'Toxic Ivy' }).click();
   await expect(page.locator('.form-card')).toContainText('Pociski przebijają wszystkich wrogów');
 

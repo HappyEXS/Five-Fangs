@@ -96,10 +96,18 @@ export const traitSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('dodge'), percent: z.number().int().min(1).max(99) }),
   /** Tarcza: otrzymywane obrażenia są mniejsze o `percent` procent. */
   z.strictObject({ type: z.literal('shield'), percent: z.number().int().min(1).max(99) }),
-  /** Krwawienie: obrażenia w czasie. Jednostka może mieć albo `bleed`, albo `poison`. */
+  /**
+   * Krwawienie: obrażenia w czasie. Jednostka ma najwyżej jedną z cech `bleed`, `poison`
+   * i `burn`.
+   */
   z.strictObject({ type: z.literal('bleed'), ...overTime }),
   /** Trucizna: obrażenia w czasie, osobny efekt obok krwawienia. */
   z.strictObject({ type: z.literal('poison'), ...overTime }),
+  /**
+   * Podpalenie (ADR 0030): obrażenia w czasie, osobny efekt obok krwawienia i trucizny; dopóki
+   * trwa, trafiony nie dostaje żadnego leczenia.
+   */
+  z.strictObject({ type: z.literal('burn'), ...overTime }),
   /** Szarża: pierwszy atak jednostki w walce zadaje o `bonus` procent więcej (200 to cios potrójny). */
   z.strictObject({ type: z.literal('charge'), bonus: z.number().int().positive() }),
 ]);

@@ -89,7 +89,7 @@ describe('statystyki dla gracza', () => {
     const tree = content.heroes.get('mother_tree');
     if (tree === undefined) throw new Error('no mother_tree');
     expect(traitsOf(tree.base)).toEqual([
-      { key: 'trait.summon', params: { seconds: 2, hp: 100, attack: 20, limit: 5 } },
+      { key: 'trait.summon', params: { seconds: 2, hp: 130, attack: 20, limit: 5 } },
     ]);
     expect(traitsOf({ ...sniper.base, pierce: false, targetLast: true })).toEqual([
       { key: 'trait.targetLast', params: {} },
@@ -152,6 +152,13 @@ describe('statystyki dla gracza', () => {
     );
     expect(traitsOf(poisoning.base)).toEqual([
       { key: 'trait.poison', params: { damage: 15, every: 0.5, seconds: 4 } },
+    ]);
+    const burning = compileUnit(
+      { ...raw, traits: [{ type: 'burn', damage: 10, interval: 1, duration: 2 }] },
+      attack,
+    );
+    expect(traitsOf(burning.base)).toEqual([
+      { key: 'trait.burn', params: { damage: 10, every: 1, seconds: 2 } },
     ]);
     // Równa krotność premii szarży jest opisana krotnością, pozostałe procentem.
     expect(traitsOf({ ...sword.base, chargePercent: 200 })).toEqual([

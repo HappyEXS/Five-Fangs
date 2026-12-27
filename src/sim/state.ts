@@ -5,6 +5,7 @@
 // dla `undefined`, i nie kosztuje nic w zoptymalizowanym kodzie.
 import { int32Arrays } from '../core/int-arrays.ts';
 import {
+  DOT_BURN,
   DOT_KINDS,
   MAX_PROJECTILES,
   OUTCOME_IN_PROGRESS,
@@ -22,11 +23,13 @@ const NONE = new Int32Array(0);
 export interface StateFeatures {
   /** Ktoś nakłada obrażenia w czasie (ADR 0021). */
   readonly dot: boolean;
+  /** Ktoś podpala (ADR 0030); wtedy także `dot`. */
+  readonly burn: boolean;
   /** Ktoś ma szarżę. */
   readonly charge: boolean;
 }
 
-const NO_FEATURES: StateFeatures = { dot: false, charge: false };
+const NO_FEATURES: StateFeatures = { dot: false, burn: false, charge: false };
 
 export interface BattleState {
   /**
@@ -70,6 +73,12 @@ export interface BattleState {
    * `dotLeft` to liczba pozostałych tyknięć efektu; 0 oznacza brak efektu.
    */
   readonly dotLeft: Int32Array;
+  /**
+   * Liczba rodzajów efektów, na które są tablice: 0 bez obrażeń w czasie, `DOT_BURN` bez
+   * podpalenia (krwawienie i trucizna), `DOT_KINDS` z nim. Tablice walki bez podpalenia mają
+   * długość taką jak przed jego dodaniem, więc hash starszych walk golden się nie zmienia.
+   */
+  readonly dotKinds: number;
   /** Numer ticka, w którym efekt zada następne obrażenia. */
   readonly dotNext: Int32Array;
   /** Obrażenia jednego tyknięcia, już po tarczy trafionego. */
@@ -118,7 +127,8 @@ export function createState(
   // Liczby tablic poniżej muszą pokrywać pola stanu; za mała rzuca błąd przy tworzeniu walki.
   const units = int32Arrays(unitSpan, 14);
   const projectiles = int32Arrays(MAX_PROJECTILES, 10);
-  const dots = features.dot ? int32Arrays(unitSpan * DOT_KINDS, 5) : null;
+  const dotKinds = features.burn ? DOT_KINDS : features.dot ? DOT_BURN : 0;
+  const dots = dotKinds > 0 ? int32Arrays(unitSpan * dotKinds, 5) : null;
   return {
     unitSpan,
     tick: 0,
@@ -136,6 +146,7 @@ export function createState(
     dodgeCharge: units(),
     chargeBonus: features.charge ? new Int32Array(unitSpan) : NONE,
     dotLeft: dots === null ? NONE : dots(),
+    dotKinds,
     dotNext: dots === null ? NONE : dots(),
     dotDamage: dots === null ? NONE : dots(),
     dotInterval: dots === null ? NONE : dots(),

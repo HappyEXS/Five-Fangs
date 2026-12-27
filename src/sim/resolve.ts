@@ -3,7 +3,7 @@
 // fazach nie daje przewagi.
 import type { Battle } from './battle.ts';
 import { isAlive } from './decide.ts';
-import { clearDots } from './dot.ts';
+import { blockBurningHeals, clearDots } from './dot.ts';
 import {
   EVENT_BATTLE_ENDED,
   EVENT_DIED,
@@ -79,6 +79,9 @@ export function resolveAndFinish(battle: Battle): void {
   const { status, swingTick, sinceAttack } = state;
   let players = 0;
   let enemies = 0;
+  // Osobne przejście zamiast warunku w applyPending: dłuższa applyPending przestaje być
+  // wstawiana w tę pętlę i zwykła walka zwalnia o 5–10% (pomiar A/B, ADR 0030).
+  if (battle.hasBurn) blockBurningHeals(battle);
   for (let i = 0; i < state.unitSpan; i++) {
     // Kolejka martwych i pustych slotów jest zawsze pusta: trafienia i leczenie omijają je.
     if (!isAlive(status[i] ?? 0)) continue;

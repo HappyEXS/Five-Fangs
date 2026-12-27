@@ -168,7 +168,7 @@ describe('battleFromSetupJson', () => {
       player: [{ unit: 'mother_tree', rank: 2 }],
       enemy: [{ unit: 'brute', rank: 0 }],
     }).setup;
-    expect(summoning.player[0]?.summon).toMatchObject({ maxHp: 120, attack: 24 });
+    expect(summoning.player[0]?.summon).toMatchObject({ maxHp: 156, attack: 24 });
     const battle = battleFromSetupJson(content, JSON.stringify(summoning));
     expect(battle?.setup).toEqual(summoning);
     expect(battle?.visuals[0]?.summon?.attackClip).toBe('slash');
