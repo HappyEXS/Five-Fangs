@@ -2,44 +2,44 @@
   {
     "id": "w6_l1",
     "enemies": [
-      { "slot": 0, "unit": "defenix", "level": 15 },
-      { "slot": 1, "unit": "whirl_bot", "level": 16 },
-      { "slot": 2, "unit": "katanix", "level": 13 },
-      { "slot": 3, "unit": "hunter", "level": 13 },
-      { "slot": 4, "unit": "ignitix", "level": 16 }
+      { "slot": 0, "unit": "defenix", "level": 11 },
+      { "slot": 1, "unit": "whirl_bot", "level": 11 },
+      { "slot": 2, "unit": "katanix", "level": 8 },
+      { "slot": 3, "unit": "ignitix", "level": 11 },
+      { "slot": 4, "unit": "polaris", "level": 8 }
     ],
     "rewards": { "gold": 3000 }
   },
   {
     "id": "w6_l2",
     "enemies": [
-      { "slot": 0, "unit": "pavise_guard", "level": 7 },
-      { "slot": 1, "unit": "titan_bot", "level": 10 },
-      { "slot": 2, "unit": "defenix", "level": 7 },
-      { "slot": 3, "unit": "ice_ivy", "level": 7 },
-      { "slot": 4, "unit": "polaris", "level": 9 }
+      { "slot": 0, "unit": "defenix", "level": 12 },
+      { "slot": 1, "unit": "titan_bot", "level": 12 },
+      { "slot": 2, "unit": "xartix", "level": 14 },
+      { "slot": 3, "unit": "ice_ivy", "level": 12 },
+      { "slot": 4, "unit": "ignitix", "level": 15 }
     ],
     "rewards": { "gold": 3400, "runeToken": true }
   },
   {
     "id": "w6_l3",
     "enemies": [
-      { "slot": 0, "unit": "oak_warrior", "level": 6 },
-      { "slot": 1, "unit": "kaisarix", "level": 6 },
-      { "slot": 2, "unit": "thermobot", "level": 7 },
-      { "slot": 3, "unit": "toxic_ivy", "level": 6 },
-      { "slot": 4, "unit": "poisonix", "level": 4 }
+      { "slot": 0, "unit": "oak_warrior", "level": 7 },
+      { "slot": 1, "unit": "ax_bot", "level": 7 },
+      { "slot": 2, "unit": "thermobot", "level": 10 },
+      { "slot": 3, "unit": "toxic_ivy", "level": 7 },
+      { "slot": 4, "unit": "poisonix", "level": 8 }
     ],
     "rewards": { "gold": 3700 }
   },
   {
     "id": "w6_l4",
     "enemies": [
-      { "slot": 0, "unit": "hornix", "level": 17 },
-      { "slot": 1, "unit": "tuskovator", "level": 17 },
-      { "slot": 2, "unit": "ax_bot", "level": 17 },
-      { "slot": 3, "unit": "ironbeak", "level": 17 },
-      { "slot": 4, "unit": "spiker", "level": 17 }
+      { "slot": 0, "unit": "hornix", "level": 13 },
+      { "slot": 1, "unit": "oak_warrior", "level": 13 },
+      { "slot": 2, "unit": "ax_bot", "level": 12 },
+      { "slot": 3, "unit": "tuskovator", "level": 13 },
+      { "slot": 4, "unit": "ignitix", "level": 14 }
     ],
     "rewards": { "gold": 4000 }
   },
@@ -48,9 +48,9 @@
     "enemies": [
       { "slot": 0, "unit": "axin_3", "level": 0 },
       { "slot": 1, "unit": "axin_2", "level": 1 },
-      { "slot": 2, "unit": "axin_1", "level": 2 },
-      { "slot": 3, "unit": "ultimus", "level": 0 },
-      { "slot": 4, "unit": "mother_tree", "level": 0 }
+      { "slot": 2, "unit": "axin_1", "level": 0 },
+      { "slot": 3, "unit": "thermobot", "level": 0 },
+      { "slot": 4, "unit": "ice_ivy", "level": 2 }
     ],
     "rewards": { "gold": 4300, "runeToken": true }
   },

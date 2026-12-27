@@ -2,11 +2,11 @@
   {
     "id": "w5_l1",
     "enemies": [
-      { "slot": 0, "unit": "enigmatix", "level": 10 },
-      { "slot": 1, "unit": "guardian_of_hell", "level": 7 },
-      { "slot": 2, "unit": "xartix", "level": 8 },
-      { "slot": 3, "unit": "cardinal", "level": 10 },
-      { "slot": 4, "unit": "cardinal", "level": 9 }
+      { "slot": 0, "unit": "enigmatix", "level": 2 },
+      { "slot": 1, "unit": "enigmatix", "level": 3 },
+      { "slot": 2, "unit": "enigmatix", "level": 2 },
+      { "slot": 3, "unit": "ultimus", "level": 4 },
+      { "slot": 4, "unit": "ultimus", "level": 5 }
     ],
     "rewards": { "gold": 2000 }
   },
@@ -14,54 +14,54 @@
     "id": "w5_l2",
     "enemies": [
       { "slot": 0, "unit": "defenix", "level": 5 },
-      { "slot": 1, "unit": "xartix", "level": 3 },
-      { "slot": 2, "unit": "enigmatix", "level": 6 },
-      { "slot": 3, "unit": "poisonix", "level": 6 },
-      { "slot": 4, "unit": "ultimus", "level": 5 }
+      { "slot": 1, "unit": "xartix", "level": 5 },
+      { "slot": 2, "unit": "enigmatix", "level": 8 },
+      { "slot": 3, "unit": "poisonix", "level": 5 },
+      { "slot": 4, "unit": "ultimus", "level": 8 }
     ],
     "rewards": { "gold": 2100, "runeToken": true }
   },
   {
     "id": "w5_l3",
     "enemies": [
-      { "slot": 0, "unit": "enigmatix", "level": 5 },
-      { "slot": 1, "unit": "xartix", "level": 3 },
-      { "slot": 2, "unit": "polaris", "level": 2 },
-      { "slot": 3, "unit": "ultimus", "level": 5 },
-      { "slot": 4, "unit": "cardinal", "level": 2 }
+      { "slot": 0, "unit": "enigmatix", "level": 8 },
+      { "slot": 1, "unit": "guardian_of_hell", "level": 8 },
+      { "slot": 2, "unit": "xartix", "level": 11 },
+      { "slot": 3, "unit": "cardinal", "level": 8 },
+      { "slot": 4, "unit": "ultimus", "level": 9 }
     ],
     "rewards": { "gold": 2200 }
   },
   {
     "id": "w5_l4",
     "enemies": [
-      { "slot": 0, "unit": "enigmatix", "level": 4 },
-      { "slot": 1, "unit": "kaisarix", "level": 7 },
-      { "slot": 2, "unit": "xartix", "level": 4 },
-      { "slot": 3, "unit": "ultimus", "level": 5 },
-      { "slot": 4, "unit": "poisonix", "level": 4 }
+      { "slot": 0, "unit": "kaisarix", "level": 3 },
+      { "slot": 1, "unit": "enigmatix", "level": 5 },
+      { "slot": 2, "unit": "enigmatix", "level": 4 },
+      { "slot": 3, "unit": "ultimus", "level": 6 },
+      { "slot": 4, "unit": "ultimus", "level": 6 }
     ],
     "rewards": { "gold": 2300 }
   },
   {
     "id": "w5_l5",
     "enemies": [
-      { "slot": 0, "unit": "xartix", "level": 5 },
-      { "slot": 1, "unit": "enigmatix", "level": 8 },
-      { "slot": 2, "unit": "xartix", "level": 7 },
-      { "slot": 3, "unit": "ultimus", "level": 6 },
-      { "slot": 4, "unit": "ultimus", "level": 5 }
+      { "slot": 0, "unit": "xartix", "level": 8 },
+      { "slot": 1, "unit": "enigmatix", "level": 7 },
+      { "slot": 2, "unit": "xartix", "level": 6 },
+      { "slot": 3, "unit": "ultimus", "level": 9 },
+      { "slot": 4, "unit": "ultimus", "level": 6 }
     ],
     "rewards": { "gold": 2400, "runeToken": true }
   },
   {
     "id": "w5_l6",
     "enemies": [
-      { "slot": 0, "unit": "axin_3", "level": 2 },
-      { "slot": 1, "unit": "xartix", "level": 2 },
+      { "slot": 0, "unit": "axin_3", "level": 1 },
+      { "slot": 1, "unit": "kaisarix", "level": 4 },
       { "slot": 2, "unit": "enigmatix", "level": 4 },
-      { "slot": 3, "unit": "cardinal", "level": 2 },
-      { "slot": 4, "unit": "ultimus", "level": 5 }
+      { "slot": 3, "unit": "ultimus", "level": 3 },
+      { "slot": 4, "unit": "polaris", "level": 1 }
     ],
     "rewards": { "gold": 2800 }
   }

@@ -97,8 +97,8 @@ test('mapa sześciu światów: strzałki zmieniają tło, szlak i nazwy poziomó
     'Defenix',
     'Whirl-bot',
     'Katanix',
-    'Łowca',
     'Ignitix',
+    'Polaris',
   ]);
   const fight = page.getByRole('button', { name: 'Walcz' });
   await expect(fight).toBeDisabled();

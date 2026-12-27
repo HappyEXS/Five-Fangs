@@ -83,7 +83,7 @@ Decyzja autora gry z 2026-10-06: dawne cztery linie ludzi (Miecznicy, Łucznicy,
 | Tarczownik `guard_a` | 1 | 520 | 22 | 45 | 0,8 na s | 30 | 35 | `slash` |
 | Rycerz `swordsman_b2` | 2, ze Zbrojnego | 700 | 80 | 60 | 0,8 na s | 30 | 30 | `cleave`, `splash` 60 |
 | Berserker `berserker` (nowa) | 2, ze Zbrojnego | 540 | 55 | 70 | 1,2 na s | 30 | 20 | `slash`, `enrage` poniżej 50%: +80% |
-| Strażnik `guard_b` | 2, z Tarczownika | 1150 | 35 | 45 | 0,8 na s | 30 | 45 | `slash`, `periodicHeal` siebie: 100 co 3 s |
+| Strażnik `guard_b` | 2, z Tarczownika | 1150 | 35 | 45 | 0,8 na s | 30 | 45 | `slash`, `periodicHeal` siebie: 90 co 3 s |
 | Pawężnik `pavise_guard` (nowa) | 2, z Tarczownika | 950 | 32 | 45 | 0,8 na s | 30 | 110 | `slash`, `shield` 35 |
 
 **Łucznicy** (linia `archer`, startowa). Łucznik → Strzelec albo Akolita; Strzelec → Strzelec wyborowy albo Łowca; Akolita → Kapłan albo Inkwizytor. Gałąź Strzelca zadaje obrażenia z daleka, gałąź Akolity wspiera.
@@ -94,7 +94,7 @@ Decyzja autora gry z 2026-10-06: dawne cztery linie ludzi (Miecznicy, Łucznicy,
 | Strzelec `archer_b` (nowa nazwa) | 1 | 200 | 28 | 50 | 0,6 na s | 280 | 0 | `snipe`, `pierce` |
 | Akolita `cleric_a` | 1 | 190 | 12 | 50 | 0,8 na s | 170 | 0 | `shoot`, `periodicHeal` drużyny: 8 co 3 s |
 | Strzelec wyborowy `archer_b2` | 2, ze Strzelca | 360 | 55 | 50 | 0,6 na s | 300 | 0 | `snipe`, `pierce` |
-| Łowca `hunter` (nowa) | 2, ze Strzelca | 400 | 45 | 50 | 0,7 na s | 1000 (całe pole) | 0 | `snipe`, `targetLast` |
+| Łowca `hunter` (nowa) | 2, ze Strzelca | 320 | 45 | 50 | 0,7 na s | 1000 (całe pole) | 0 | `snipe`, `targetLast` |
 | Kapłan `cleric_b` | 2, z Akolity | 390 | 18 | 50 | 0,8 na s | 190 | 0 | `shoot`, `periodicHeal` drużyny: 30 co 2,5 s |
 | Inkwizytor `inquisitor` (nowa) | 2, z Akolity | 340 | 40 | 50 | 0,8 na s | 220 | 0 | `shoot`, `lifesteal` 50% |
 
@@ -118,10 +118,10 @@ Pierwszy z czterech szczepów autora gry (szkice z 2026-10-05; kolor szczepu: br
 | Monstrosity (melee) | bazowa | 200 | 30 | 40 | *1,2 na s* | 30 | 50 | `slash` |
 | Batfang (ranged) | 1 | 350 | 35 | 10 | co 1,2 s | *320* | 30 | `fang_spit` |
 | Reaper (melee) | 1 | 400 | 50 | 50 | *1,4 na s* | 30 | 10 | `slash` |
-| Spiker (ranged) | 2, z Batfanga | 550 | 40 | 15 | co 1,0 s | *340* | 10 | `spike_volley`, `periodicHeal` siebie: 25 co 1 s, `pierce` |
+| Spiker (ranged) | 2, z Batfanga | 550 | 30 | 15 | co 1,0 s | *340* | 10 | `spike_volley`, `periodicHeal` siebie: 25 co 1 s, `pierce` |
 | Ironbeak (melee) | 2, z Batfanga | 900 | 80 | 100 | *1,2 na s* | 30 | 180 | `peck`, `bleed` 30 co 1 s przez 3 s |
 | Tuskovator (melee) | 2, z Reapera | 800 | 90 | 50 | *1,0 na s* | 30 | 225 | `gore`, `charge` 200 (pierwszy cios potrójny) |
-| Ignitix (ranged) | 2, z Reapera | 500 | 100 | 5 | co 1,2 s (szkic: 0,8) | 1000 (całe pole) | 40 | `fire_spit`, `targetLast` |
+| Ignitix (ranged) | 2, z Reapera | 500 | 90 | 5 | co 1,2 s (szkic: 0,8) | 1000 (całe pole) | 40 | `fire_spit`, `targetLast` |
 
 | Typ | Zamach | Trafienie | Klip, postawa | Pocisk |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@ Ustalenia z autorem (2026-10-05):
 | Mother-tree (summoning) | 2, z Trunka | 3000 (szkic: 10 000) | 0 | 0 | co 2,0 s (przyzwanie) | 1000 (całe pole) | 40 | `summon`: przyzywa „Bush ver. 2” |
 | Bush ver. 2 (melee, przyzywany) | – | 130 (szkic: 100) | 20 | 30 | *1,0 na s* | 30 | 0 | `peck`; nie jest bohaterem |
 | Ice Ivy (ranged) | 2, z Ivy | 600 (szkic: 900) | 20 | 0 | co 2,0 s | 1000 (całe pole) | 10 | `frost_spit`, `periodicHeal` drużyny: 30 co 1 s (szkic: 50) |
-| Toxic Ivy (ranged) | 2, z Ivy | 500 (szkic: 800) | 10 | 0 | co 1,2 s | 1000 (całe pole) | 30 | `spore_spit`, `pierce`, `poison`: 20 co 1 s przez 5 s |
+| Toxic Ivy (ranged) | 2, z Ivy | 500 (szkic: 800) | 10 | 0 | co 1,2 s | 1000 (całe pole) | 0 | `spore_spit`, `pierce`, `poison`: 20 co 1 s przez 5 s |
 
 **Robots** (kolor szczepu: niebieski, świat: „Mechanus town”). Bot → Egzo-bot albo Holo-bot; Egzo-bot → Thermobot albo Ax-bot; Holo-bot → Whirl-bot albo Titan-bot.
 
@@ -181,7 +181,7 @@ Ustalenia z autorem (2026-10-05):
 | Bot (melee) | bazowa | 200 | 25 | 50 | *1,2 na s* | 30 | 15 | `jab` |
 | Egzo-bot (melee) | 1 | 400 | 40 | 70 | *1,2 na s* | 30 | 25 | `slash` |
 | Holo-bot (ranged) | 1 | 300 | 30 | 0 | co 1,0 s | 1000 (całe pole) | 30 | `glitch_spit` |
-| Thermobot (ranged) | 2, z Egzo-bota | 800 | 30 (szkic: 100) | 80 | co 1,2 s | *200* | 25 | `slag_cast`, `pierce`, `burn`: 8 co 1 s przez 2 s, blokuje leczenie |
+| Thermobot (ranged) | 2, z Egzo-bota | 800 | 30 (szkic: 100) | 80 | co 1,1 s | *200* | 25 | `slag_cast`, `pierce`, `burn`: 8 co 1 s przez 2 s, blokuje leczenie |
 | Ax-bot (melee) | 2, z Egzo-bota | 750 | 75 | 80 | *1,25 na s* | 30 | 140 | `cleave`, `doubleDamage` 40 |
 | Whirl-bot (melee) | 2, z Holo-bota | 400 (szkic: 700) | 70 | 130 | *0,8 na s* | 30 | 180 | `slash`, `dodge` 70 |
 | Titan-bot (melee) | 2, z Holo-bota | 1000 | 60 | 45 | *0,9 na s* | 30 | 100 | `gore`, `shield` 50 |
@@ -618,9 +618,9 @@ Nagrody: trzy pierwsze poziomy dają po 200 złota, czyli po jednym bohaterze, w
 | 5 Tower of time | 13 800 | 37 100 |
 | 6 Cytadela Akronix | 22 900 | 60 000 |
 
-Poziom siły przy wrogu („+N”) to +10% życia i ataku na punkt. Liczby dobrał skrypt: dla każdego poziomu najtrudniejsze ustawienie, które skład odniesienia jeszcze przechodzi. Raport `pnpm balance` (`reports/balance.md`) pokazuje wynik każdego poziomu, a test reguł pilnuje, żeby wszystkie zostały „zgodne”. Po wprowadzeniu drzewka run (ADR 0026) bossowie i poziomy Cytadeli dostali nowe poziomy siły wrogów, dobrane do run z drzewka. Po zmianach liczb bohaterów i run przez autora (2026-10-08, §3 i §5.3) wszystkie 36 poziomów przeszło wyszukiwanie od nowa; na kilku zmienił się też wariant składu wrogów. Po ostatnich zmianach liczb bohaterów przez autora (2026-12-27) światy 5 i 6 dostały nowe składy wrogów, a świat 4 nowe poziomy siły na trzech poziomach (ADR 0031).
+Poziom siły przy wrogu („+N”) to +10% życia i ataku na punkt. Liczby dobrał skrypt: dla każdego poziomu najtrudniejsze ustawienie, które skład odniesienia jeszcze przechodzi. Raport `pnpm balance` (`reports/balance.md`) pokazuje wynik każdego poziomu, a test reguł pilnuje, żeby wszystkie zostały „zgodne”. Po wprowadzeniu drzewka run (ADR 0026) bossowie i poziomy Cytadeli dostali nowe poziomy siły wrogów, dobrane do run z drzewka. Po zmianach liczb bohaterów i run przez autora (2026-10-08, §3 i §5.3) wszystkie 36 poziomów przeszło wyszukiwanie od nowa; na kilku zmienił się też wariant składu wrogów. Po ostatnich zmianach liczb bohaterów przez autora (2026-12-27) światy 5 i 6 dostały nowe składy wrogów, a świat 4 nowe poziomy siły na pięciu poziomach (ADR 0031).
 
-Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poziomach wymagających run, gdy żetony pójdą inaczej. Na 10 takich poziomach (bez finału) plan odniesienia wygrywa wszystkie, „najpierw życie” 8, „najpierw atak” 7, „najpierw odrzut” 4, „najpierw szybkość” 3, a wszystkie kierunki po równo 2.
+Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poziomach wymagających run, gdy żetony pójdą inaczej. Na 10 takich poziomach (bez finału) plan odniesienia wygrywa wszystkie, „najpierw życie” i „najpierw atak” po 8, „najpierw odrzut” 5, „najpierw szybkość” 3, a wszystkie kierunki po równo 2.
 
 ### Świat 1: Zamek (1600 złota)
 
@@ -661,42 +661,42 @@ Raport ma też tabelę „Inne drogi przez drzewko run”: ten sam skład na poz
 |---|---|---|---|---|
 | Ścieżka łowców | Tuskovator +7, Ironbeak +8, Reaper +10, Batfang +10, Batfang +10 | 1600 |  | C0 B4 C0 C0 B4 |
 | Wodopój | Ironbeak +4, Tuskovator +7, Defenix +7, Batfang +4, Assasinix +4 | 1600 | tak | C0 B4 C0 C0 C0 |
-| Legowisko | Tuskovator +6, Ironbeak +6, Reaper +4, Ignitix +4, Batfang +6 | 1700 |  | 5 × C0 |
+| Legowisko | Tuskovator +7, Ironbeak +6, Reaper +6, Ignitix +9, Batfang +6 | 1700 |  | 5 × C0 |
 | Żebra olbrzyma | Hornix +7, Tuskovator +6, Ironbeak +6, Batfang +4, Poisonix +4 | 1800 |  | C1 C0 C1 C0 C0 |
-| Wąwóz kłów | Tuskovator +4, Ironbeak +4, Kaisarix +1, Spiker +1, Ignitix +2 | 1900 | tak | C1 C0 C1 C1 C1 |
+| Wąwóz kłów | Tuskovator +3, Ironbeak +6, Kaisarix +3, Spiker +3, Ignitix +3 | 1900 | tak | C1 C0 C1 C1 C1 |
 | Paszcza wulkanu (boss) | Axin 2 +3, Tuskovator +3, Ironbeak +6, Ignitix +6, Spiker +3 | 2300 |  | C2 C1 C1 C1 C1, runy: 8 |
 
 ### Świat 5: Tower of time (13800 złota)
 
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
-| Podnóże wieży | Enigmatix +10, Guardian of hell +7, Xartix +8, Cardinal +10, Cardinal +9 | 2000 |  | C2 C1 C2 C2 C2 |
-| Schody bez końca | Defenix +5, Xartix +3, Enigmatix +6, Poisonix +6, Ultimus +5 | 2100 | tak | C3 C2 C3 C2 C2 |
-| Sala zegarów | Enigmatix +5, Xartix +3, Polaris +2, Ultimus +5, Cardinal +2 | 2200 |  | C3 C2 C3 C3 C3 |
-| Wahadło | Enigmatix +4, Kaisarix +7, Xartix +4, Ultimus +5, Poisonix +4 | 2300 |  | C4 C3 C4 C3 C3 |
-| Komnata gwiazd | Xartix +5, Enigmatix +8, Xartix +7, Ultimus +6, Ultimus +5 | 2400 | tak | 5 × C4 |
-| Szczyt wieży (boss) | Axin 3 +2, Xartix +2, Enigmatix +4, Cardinal +2, Ultimus +5 | 2800 |  | 5 × C4, runy: 10 |
+| Podnóże wieży | Enigmatix +2, Enigmatix +3, Enigmatix +2, Ultimus +4, Ultimus +5 | 2000 |  | C2 C1 C2 C2 C2 |
+| Schody bez końca | Defenix +5, Xartix +5, Enigmatix +8, Poisonix +5, Ultimus +8 | 2100 | tak | C3 C2 C3 C2 C2 |
+| Sala zegarów | Enigmatix +8, Guardian of hell +8, Xartix +11, Cardinal +8, Ultimus +9 | 2200 |  | C3 C2 C3 C3 C3 |
+| Wahadło | Kaisarix +3, Enigmatix +5, Enigmatix +4, Ultimus +6, Ultimus +6 | 2300 |  | C4 C3 C4 C3 C3 |
+| Komnata gwiazd | Xartix +8, Enigmatix +7, Xartix +6, Ultimus +9, Ultimus +6 | 2400 | tak | 5 × C4 |
+| Szczyt wieży (boss) | Axin 3 +1, Kaisarix +4, Enigmatix +4, Ultimus +3, Polaris +1 | 2800 |  | 5 × C4, runy: 10 |
 
 ### Świat 6: Cytadela Akronix (22900 złota)
 
 | Poziom | Przeciwnicy od frontu (jednostka i poziom siły) | Złoto | Żeton run | Skład odniesienia przed poziomem |
 |---|---|---|---|---|
-| Czaty zwiadowców | Defenix +15, Whirl-bot +16, Katanix +13, Łowca +13, Ignitix +16 | 3000 |  | 5 × C4, runy: 10 |
-| Koszary | Pawężnik +7, Titan-bot +10, Defenix +7, Ice Ivy +7, Polaris +9 | 3400 | tak | 5 × C4, runy: 10 |
-| Pracownia trucizn | Oak warrior +6, Kaisarix +6, Thermobot +7, Toxic Ivy +6, Poisonix +4 | 3700 |  | 5 × C4, runy: 11 |
-| Stajnie bestii | Hornix +17, Tuskovator +17, Ax-bot +17, Ironbeak +17, Spiker +17 | 4000 |  | 5 × C4, runy: 11 |
-| Sala wojenna | Axin 3, Axin 2 +1, Axin 1 +2, Ultimus, Mother-tree | 4300 | tak | 5 × C4, runy: 11 |
+| Czaty zwiadowców | Defenix +11, Whirl-bot +11, Katanix +8, Ignitix +11, Polaris +8 | 3000 |  | 5 × C4, runy: 10 |
+| Koszary | Defenix +12, Titan-bot +12, Xartix +14, Ice Ivy +12, Ignitix +15 | 3400 | tak | 5 × C4, runy: 10 |
+| Pracownia trucizn | Oak warrior +7, Ax-bot +7, Thermobot +10, Toxic Ivy +7, Poisonix +8 | 3700 |  | 5 × C4, runy: 11 |
+| Stajnie bestii | Hornix +13, Oak warrior +13, Ax-bot +12, Tuskovator +13, Ignitix +14 | 4000 |  | 5 × C4, runy: 11 |
+| Sala wojenna | Axin 3, Axin 2 +1, Axin 1, Thermobot, Ice Ivy +2 | 4300 | tak | 5 × C4, runy: 11 |
 | Tron Axinów (boss) | Dominix (sam, w środku pozycji wroga) | 4500 |  | 5 × C4, runy: 12 |
 
 Co warto wiedzieć:
 
 - **Pierwsza nagroda jest na trzeciego bohatera.** Kto wyda ją na ulepszenia, na drugim poziomie przegra i będzie musiał powtarzać pierwszy; gra tego dziś nie podpowiada.
 - **Drugi Łucznik zamiast bohatera innego szczepu** też nie wystarcza na drugi poziom, a drugi Miecznik wystarcza ledwo: ludzie są najsłabszym wyborem (§3).
-- **Cytadela zbiera wszystkie szczepy** (decyzja autora z 2026-12-27): na każdym poziomie stoi co najmniej jeden Akronix, a obok bohaterowie każdego szczepu gry, każdy poziom w innym ustawieniu (zwiadowcy i strzelcy z daleka, tarcze z leczeniem, trucizna z podpaleniem, odrzut bestii i robotów, Axiny z leczącą Mother-tree).
-- **Poziomy siły różnią się między poziomami** (od 0 do +17), bo postacie mają bardzo różne liczby bazowe: formy końcowe szczepów są mocne już na niskich poziomach, a Axiny są tak silne, że w Sali wojennej stoją prawie bez dodatków.
-- **Światy 5 i 6 są trudne także dla innych składów.** Próbka 300 losowych piątek z form drugiego stopnia, rozwiniętych jak skład odniesienia: w świecie 5 bez run wygrywa 6–18% z nich, z runami planu odniesienia 31–48%; w Cytadeli bez run 1–6%, z runami 11–25%.
+- **Cytadela zbiera wszystkie szczepy** (decyzja autora z 2026-12-27): na każdym poziomie stoi co najmniej jeden Akronix, a obok bohaterowie każdego szczepu gry, każdy poziom w innym ustawieniu (zwiadowcy i strzelcy z daleka, tarcze z leczeniem, trucizna z podpaleniem, ciężki front z odrzutem, Axiny z podpaleniem i leczeniem). Ludzi (Miecznicy, Łucznicy) w światach 5 i 6 nie ma (decyzja autora z 2026-12-27).
+- **Poziomy siły różnią się między poziomami** (od 0 do +15), bo postacie mają bardzo różne liczby bazowe: formy końcowe szczepów są mocne już na niskich poziomach, a Axiny są tak silne, że w Sali wojennej stoją prawie bez dodatków.
+- **Światy 5 i 6 są trudne nawet z runami** (życzenie autora z 2026-12-27). Skład odniesienia wygrywa z runami z zapasem 3–7% życia. Próbka 300 losowych piątek z form drugiego stopnia, rozwiniętych jak skład odniesienia: w świecie 5 bez run wygrywa 1–8% z nich, z runami planu odniesienia 13–26%; w Cytadeli bez run 0–3%, z runami 7–15%.
 - **Bossem Zamku jest Zbrojny**, nie Rycerz: forma końcowa jest za mocna na skład z form bazowych.
-- **Odrzut nie jest już przepustką przez Cytadelę.** Poziom siły wroga skaluje życie i atak, ale nie odrzut, więc mocni wrogowie dają się odpychać jak słabi; dopóki Cytadela stała z samych Akronixów, droga „najpierw odrzut” wygrywała pięć z sześciu jej poziomów. W mieszanych składach wygrywa jeden (Pracownia trucizn, z zapasem 39%).
+- **Odrzut nie jest już przepustką przez Cytadelę.** Poziom siły wroga skaluje życie i atak, ale nie odrzut, więc mocni wrogowie dają się odpychać jak słabi; dopóki Cytadela stała z samych Akronixów, droga „najpierw odrzut” wygrywała pięć z sześciu jej poziomów. W mieszanych składach wygrywa dwa (Koszary i Pracownię trucizn, z zapasem 30–37%).
 - **Drzewko po równo jest słabe** (2 z 10 poziomów wymagających run): dalsze runy są mocniejsze, więc opłaca się iść w głąb kierunku.
 
 ## 8. Prezentacja

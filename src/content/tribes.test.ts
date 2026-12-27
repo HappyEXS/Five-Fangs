@@ -62,7 +62,7 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
   // (2026-12-27, razem z podpaleniem Thermobota, ADR 0030): Ultimus 1250/250 → 600/150, Xartix
   // atak 90 → 70, Enigmatix życie 1000 → 800, Oak warrior atak 150 → 100, Thermobot 900/45 →
   // 800/30, odrzut Ax-bota 40 → 140 i Whirl-bota 30 → 180, Titan-bot 1200/75 → 1000/60 i odrzut
-  // 70 → 100.
+  // 70 → 100. Potem (2026-12-27) odrzut Toxic Ivy 30 → 0.
   it('życie, atak, szybkość i odrzut to liczby ze szkiców po zmianach autora', () => {
     const stats = (id: string) => {
       const { base } = unit(id);
@@ -112,7 +112,7 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
       ivy: [500, 40, 0, 30],
       oak_warrior: [1250, 100, 45, 300],
       ice_ivy: [600, 20, 0, 10],
-      toxic_ivy: [500, 10, 0, 30],
+      toxic_ivy: [500, 10, 0, 0],
       bot: [200, 25, 50, 15],
       egzo_bot: [400, 40, 70, 25],
       holo_bot: [300, 30, 0, 30],
@@ -125,8 +125,8 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
 
   // Ultimus: szkic podaje 3 s, autor skrócił odstęp do 2,5 s (2026-10-08). Polaris strzela co
   // 3 s: z atakiem 80 i przebijaniem, które dał mu autor, szybszy strzał dawał Immortals wygraną
-  // z każdym innym szczepem (ADR 0024). Toxic Ivy i Thermobot strzelają co 1,2 s (autor,
-  // 2026-12-27).
+  // z każdym innym szczepem (ADR 0024). Toxic Ivy strzela co 1,2 s, a Thermobot co 1,1 s
+  // (autor, 2026-12-27).
   it('odstęp między atakami strzelców to liczba „Atk:” ze szkicu, w sekundach', () => {
     const seconds: Record<string, number> = {
       orb: 1.5,
@@ -139,7 +139,7 @@ describe('szczepy Immortals, Plants i Robots w treści gry', () => {
       ice_ivy: 2,
       toxic_ivy: 1.2,
       holo_bot: 1,
-      thermobot: 1.2,
+      thermobot: 1.1,
     };
     for (const [id, interval] of Object.entries(seconds)) {
       expect(unit(id).kind, id).toBe('ranged');

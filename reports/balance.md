@@ -28,26 +28,26 @@ Ocena zwykłego poziomu: skład odniesienia bez run wygrywa, a skład sprzed pop
 | w3_l4 | 7900 | 5 × B4 | 5 | wygrana 29 s, 8% | wygrana 25 s, 24% | przegrana 24 s, 10% | w3_l4 | zgodny |
 | w3_l5 | 9200 | C0 B4 B4 B4 B4 | 5 | wygrana 29 s, 8% | wygrana 29 s, 11% | przegrana 24 s, 16% | w3_l5 | zgodny |
 | w3_l6 (boss) | 10800 | C0 B4 C0 B4 B4 | 6 (wymagane) | przegrana 19 s, 19% | wygrana 30 s, 4% | przegrana 14 s, 38% | w4_l1 | zgodny |
-| w4_l1 | 12400 | C0 B4 C0 C0 B4 | 6 | wygrana 17 s, 1% | wygrana 13 s, 17% | przegrana 13 s, 43% | w4_l1 | zgodny |
-| w4_l2 | 14000 | C0 B4 C0 C0 C0 | 6 | wygrana 18 s, 4% | wygrana 14 s, 24% | przegrana 16 s, 6% | w4_l2 | zgodny |
-| w4_l3 | 15600 | 5 × C0 | 7 | wygrana 13 s, 23% | wygrana 11 s, 32% | przegrana 14 s, 1% | w4_l3 | zgodny |
-| w4_l4 | 17300 | C1 C0 C1 C0 C0 | 7 | wygrana 15 s, 4% | wygrana 13 s, 32% | przegrana 15 s, 6% | w4_l4 | zgodny |
-| w4_l5 | 19100 | C1 C0 C1 C1 C1 | 7 | wygrana 11 s, 14% | wygrana 10 s, 26% | przegrana 16 s, 1% | w4_l5 | zgodny |
-| w4_l6 (boss) | 21000 | C2 C1 C1 C1 C1 | 8 (wymagane) | przegrana 13 s, 12% | wygrana 16 s, 11% | przegrana 12 s, 15% | w5_l3 | zgodny |
-| w5_l1 | 23300 | C2 C1 C2 C2 C2 | 8 | wygrana 29 s, 4% | wygrana 23 s, 20% | przegrana 31 s, 1% | w5_l1 | zgodny |
-| w5_l2 | 25300 | C3 C2 C3 C2 C2 | 8 | wygrana 22 s, 4% | wygrana 18 s, 33% | przegrana 25 s, 2% | w5_l2 | zgodny |
-| w5_l3 | 27400 | C3 C2 C3 C3 C3 | 9 | wygrana 18 s, 4% | wygrana 12 s, 34% | przegrana 20 s, 1% | w5_l3 | zgodny |
-| w5_l4 | 29600 | C4 C3 C4 C3 C3 | 9 | wygrana 16 s, 4% | wygrana 11 s, 39% | przegrana 18 s, 1% | w5_l4 | zgodny |
-| w5_l5 | 31900 | 5 × C4 | 9 | wygrana 24 s, 4% | wygrana 15 s, 51% | przegrana 21 s, 7% | w5_l5 | zgodny |
-| w5_l6 (boss) | 34300 | 5 × C4 | 10 (wymagane) | przegrana 18 s, 14% | wygrana 20 s, 8% | przegrana 18 s, 14% | nigdy | zgodny |
-| w6_l1 | 37100 | 5 × C4 | 10 (wymagane) | przegrana 13 s, 9% | wygrana 16 s, 8% | przegrana 13 s, 9% | nigdy | zgodny |
-| w6_l2 | 40100 | 5 × C4 | 10 (wymagane) | przegrana 23 s, 8% | wygrana 27 s, 8% | przegrana 23 s, 8% | nigdy | zgodny |
-| w6_l3 | 43500 | 5 × C4 | 11 (wymagane) | przegrana 12 s, 4% | wygrana 10 s, 8% | przegrana 12 s, 4% | nigdy | zgodny |
-| w6_l4 | 47200 | 5 × C4 | 11 (wymagane) | przegrana 13 s, 29% | wygrana 15 s, 8% | przegrana 13 s, 29% | nigdy | zgodny |
-| w6_l5 | 51200 | 5 × C4 | 11 (wymagane) | przegrana 13 s, 38% | wygrana 30 s, 8% | przegrana 13 s, 38% | nigdy | zgodny |
-| w6_l6 (boss) | 55500 | 5 × C4 | 12 (wymagane) | przegrana 23 s, 70% | przegrana 18 s, 57% | przegrana 23 s, 70% | nigdy | zgodny |
+| w4_l1 | 12400 | C0 B4 C0 C0 B4 | 6 | wygrana 16 s, 1% | wygrana 13 s, 17% | przegrana 13 s, 43% | w4_l1 | zgodny |
+| w4_l2 | 14000 | C0 B4 C0 C0 C0 | 6 | wygrana 16 s, 12% | wygrana 14 s, 24% | przegrana 16 s, 5% | w4_l2 | zgodny |
+| w4_l3 | 15600 | 5 × C0 | 7 | wygrana 13 s, 11% | wygrana 12 s, 17% | przegrana 13 s, 8% | w4_l3 | zgodny |
+| w4_l4 | 17300 | C1 C0 C1 C0 C0 | 7 | wygrana 13 s, 21% | wygrana 12 s, 36% | przegrana 15 s, 3% | w4_l4 | zgodny |
+| w4_l5 | 19100 | C1 C0 C1 C1 C1 | 7 | wygrana 13 s, 8% | wygrana 12 s, 7% | przegrana 13 s, 5% | w4_l5 | zgodny |
+| w4_l6 (boss) | 21000 | C2 C1 C1 C1 C1 | 8 (wymagane) | przegrana 14 s, 10% | wygrana 15 s, 14% | przegrana 13 s, 13% | w5_l3 | zgodny |
+| w5_l1 | 23300 | C2 C1 C2 C2 C2 | 8 | wygrana 18 s, 5% | wygrana 14 s, 22% | przegrana 17 s, 11% | w5_l1 | zgodny |
+| w5_l2 | 25300 | C3 C2 C3 C2 C2 | 8 | wygrana 24 s, 9% | wygrana 19 s, 23% | przegrana 23 s, 8% | w5_l2 | zgodny |
+| w5_l3 | 27400 | C3 C2 C3 C3 C3 | 9 | wygrana 21 s, 3% | wygrana 16 s, 25% | przegrana 20 s, 3% | w5_l3 | zgodny |
+| w5_l4 | 29600 | C4 C3 C4 C3 C3 | 9 | wygrana 19 s, 5% | wygrana 16 s, 7% | przegrana 20 s, 2% | w5_l4 | zgodny |
+| w5_l5 | 31900 | 5 × C4 | 9 | wygrana 21 s, 3% | wygrana 16 s, 27% | przegrana 20 s, 5% | w5_l5 | zgodny |
+| w5_l6 (boss) | 34300 | 5 × C4 | 10 (wymagane) | przegrana 14 s, 18% | wygrana 15 s, 3% | przegrana 14 s, 18% | nigdy | zgodny |
+| w6_l1 | 37100 | 5 × C4 | 10 (wymagane) | przegrana 12 s, 18% | wygrana 17 s, 3% | przegrana 12 s, 18% | nigdy | zgodny |
+| w6_l2 | 40100 | 5 × C4 | 10 (wymagane) | przegrana 19 s, 14% | wygrana 34 s, 3% | przegrana 19 s, 14% | nigdy | zgodny |
+| w6_l3 | 43500 | 5 × C4 | 11 (wymagane) | przegrana 10 s, 22% | wygrana 11 s, 3% | przegrana 10 s, 22% | nigdy | zgodny |
+| w6_l4 | 47200 | 5 × C4 | 11 (wymagane) | przegrana 16 s, 16% | wygrana 18 s, 4% | przegrana 16 s, 16% | nigdy | zgodny |
+| w6_l5 | 51200 | 5 × C4 | 11 (wymagane) | przegrana 14 s, 23% | wygrana 17 s, 4% | przegrana 14 s, 23% | nigdy | zgodny |
+| w6_l6 (boss) | 55500 | 5 × C4 | 12 (wymagane) | przegrana 23 s, 69% | przegrana 18 s, 56% | przegrana 23 s, 69% | nigdy | zgodny |
 
-Boss finałowy (w6_l6): skład kontrujący z pola „finale” w `balance/reference-squads.json`, formy w pełni ulepszone, bez run: wygrana 41 s, 17%.
+Boss finałowy (w6_l6): skład kontrujący z pola „finale” w `balance/reference-squads.json`, formy w pełni ulepszone, bez run: wygrana 40 s, 41%.
 
 ## Inne drogi przez drzewko run
 
@@ -58,10 +58,10 @@ Ten sam skład na poziomach, które wymagają run, gdy żetony wyda inaczej niż
 | w1_l6 | 2 | wygrana 21 s, 8% | wygrana 21 s, 14% | wygrana 21 s, 6% | wygrana 23 s, 7% (walczącym wręcz) | wygrana 20 s, 15% (od frontu) | wygrana 21 s, 8% |
 | w2_l6 | 4 | wygrana 28 s, 3% | wygrana 22 s, 28% | przegrana 25 s, 1% | wygrana 30 s, 3% (strzelcom) | wygrana 20 s, 3% (strzelcom) | przegrana 24 s, 4% |
 | w3_l6 | 6 | wygrana 30 s, 4% | przegrana 27 s, 2% | wygrana 17 s, 20% | przegrana 18 s, 9% (strzelcom) | przegrana 20 s, 2% (od frontu) | przegrana 28 s, 2% |
-| w4_l6 | 8 | wygrana 16 s, 11% | wygrana 17 s, 9% | wygrana 11 s, 23% | przegrana 14 s, 9% (walczącym wręcz) | przegrana 14 s, 7% (od frontu) | przegrana 14 s, 9% |
-| w5_l6 | 10 | wygrana 20 s, 8% | przegrana 20 s, 6% | wygrana 16 s, 25% | wygrana 18 s, 26% (strzelcom) | przegrana 19 s, 8% (strzelcom) | przegrana 20 s, 3% |
-| w6_l1 | 10 | wygrana 16 s, 8% | wygrana 18 s, 4% | przegrana 21 s, 1% | przegrana 22 s, 2% (od tyłu) | przegrana 15 s, 10% (od frontu) | przegrana 14 s, 8% |
-| w6_l2 | 10 | wygrana 27 s, 8% | wygrana 27 s, 8% | wygrana 23 s, 12% | przegrana 33 s, 4% (od tyłu) | przegrana 28 s, 5% (walczącym wręcz) | przegrana 25 s, 4% |
-| w6_l3 | 11 | wygrana 10 s, 8% | wygrana 10 s, 8% | wygrana 9 s, 13% | wygrana 13 s, 39% (strzelcom) | wygrana 11 s, 22% (od frontu) | wygrana 12 s, 19% |
-| w6_l4 | 11 | wygrana 15 s, 8% | wygrana 15 s, 8% | wygrana 14 s, 10% | przegrana 17 s, 2% (walczącym wręcz) | przegrana 17 s, 3% (od frontu) | przegrana 14 s, 20% |
-| w6_l5 | 11 | wygrana 30 s, 8% | wygrana 30 s, 8% | przegrana 16 s, 10% | przegrana 16 s, 17% (walczącym wręcz) | przegrana 14 s, 21% (od tyłu) | przegrana 14 s, 25% |
+| w4_l6 | 8 | wygrana 15 s, 14% | wygrana 17 s, 13% | wygrana 11 s, 29% | przegrana 16 s, 6% (od tyłu) | przegrana 13 s, 4% (walczącym wręcz) | przegrana 14 s, 9% |
+| w5_l6 | 10 | wygrana 15 s, 3% | przegrana 17 s, 1% | wygrana 14 s, 1% | wygrana 22 s, 1% (strzelcom) | przegrana 15 s, 14% (od tyłu) | przegrana 14 s, 13% |
+| w6_l1 | 10 | wygrana 17 s, 3% | wygrana 17 s, 2% | wygrana 17 s, 3% | przegrana 19 s, 4% (od tyłu) | przegrana 26 s, 4% (strzelcom) | przegrana 16 s, 11% |
+| w6_l2 | 10 | wygrana 34 s, 3% | wygrana 34 s, 12% | wygrana 31 s, 12% | wygrana 29 s, 30% (strzelcom) | przegrana 25 s, 11% (walczącym wręcz) | przegrana 17 s, 15% |
+| w6_l3 | 11 | wygrana 11 s, 3% | wygrana 11 s, 3% | wygrana 13 s, 4% | wygrana 13 s, 37% (walczącym wręcz) | wygrana 16 s, 5% (od tyłu) | wygrana 16 s, 11% |
+| w6_l4 | 11 | wygrana 18 s, 4% | wygrana 18 s, 4% | przegrana 20 s, 2% | przegrana 17 s, 6% (walczącym wręcz) | przegrana 18 s, 9% (od tyłu) | przegrana 13 s, 14% |
+| w6_l5 | 11 | wygrana 17 s, 4% | wygrana 17 s, 4% | wygrana 17 s, 4% | przegrana 15 s, 8% (od frontu) | przegrana 15 s, 12% (od frontu) | przegrana 15 s, 10% |
