@@ -93,7 +93,7 @@
       {
         "type": "periodicHeal",
         "target": "self",
-        "amount": 30,
+        "amount": 100,
         "interval": 3
       }
     ],
@@ -187,7 +187,7 @@
   {
     "id": "hunter",
     "kind": "ranged",
-    "maxHp": 320,
+    "maxHp": 400,
     "attack": 45,
     "moveSpeed": 50,
     "attackSpeed": 0.7,
@@ -204,7 +204,7 @@
   {
     "id": "cleric_b",
     "kind": "ranged",
-    "maxHp": 340,
+    "maxHp": 390,
     "attack": 18,
     "moveSpeed": 50,
     "attackSpeed": 0.8,
@@ -215,7 +215,7 @@
       {
         "type": "periodicHeal",
         "target": "team",
-        "amount": 16,
+        "amount": 30,
         "interval": 2.5
       }
     ],
@@ -292,7 +292,7 @@
   {
     "id": "spiker",
     "kind": "ranged",
-    "maxHp": 700,
+    "maxHp": 550,
     "attack": 40,
     "moveSpeed": 15,
     "attackInterval": 1,
@@ -367,12 +367,12 @@
   {
     "id": "ignitix",
     "kind": "ranged",
-    "maxHp": 1000,
+    "maxHp": 500,
     "attack": 100,
     "moveSpeed": 5,
     "attackInterval": 1.2,
     "range": 1000,
-    "knockback": 50,
+    "knockback": 40,
     "attackType": "fire_spit",
     "traits": [
       {
@@ -462,8 +462,8 @@
   {
     "id": "ultimus",
     "kind": "ranged",
-    "maxHp": 1250,
-    "attack": 250,
+    "maxHp": 600,
+    "attack": 150,
     "moveSpeed": 50,
     "attackInterval": 2.5,
     "range": 320,
@@ -486,7 +486,7 @@
     "id": "xartix",
     "kind": "melee",
     "maxHp": 850,
-    "attack": 90,
+    "attack": 70,
     "moveSpeed": 80,
     "attackSpeed": 1,
     "range": 30,
@@ -508,7 +508,7 @@
   {
     "id": "enigmatix",
     "kind": "melee",
-    "maxHp": 1000,
+    "maxHp": 800,
     "attack": 160,
     "moveSpeed": 65,
     "attackSpeed": 0.4,
@@ -581,7 +581,7 @@
     "id": "oak_warrior",
     "kind": "melee",
     "maxHp": 1250,
-    "attack": 150,
+    "attack": 100,
     "moveSpeed": 45,
     "attackSpeed": 0.6,
     "range": 30,
@@ -603,7 +603,7 @@
   {
     "id": "mother_tree",
     "kind": "summoner",
-    "maxHp": 5000,
+    "maxHp": 3000,
     "attack": 0,
     "moveSpeed": 0,
     "attackInterval": 2,
@@ -632,7 +632,7 @@
       {
         "type": "periodicHeal",
         "target": "team",
-        "amount": 40,
+        "amount": 30,
         "interval": 1
       }
     ],
@@ -649,7 +649,7 @@
     "maxHp": 500,
     "attack": 10,
     "moveSpeed": 0,
-    "attackInterval": 1,
+    "attackInterval": 1.2,
     "range": 1000,
     "knockback": 30,
     "attackType": "spore_spit",
@@ -722,16 +722,21 @@
   {
     "id": "thermobot",
     "kind": "ranged",
-    "maxHp": 900,
-    "attack": 45,
+    "maxHp": 800,
+    "attack": 30,
     "moveSpeed": 80,
-    "attackInterval": 1,
+    "attackInterval": 1.2,
     "range": 200,
     "knockback": 25,
     "attackType": "slag_cast",
     "traits": [
       {
         "type": "pierce"
+      },
+      {
+        "type": "burn",
+        "damage": 8,
+        "duration": 2
       }
     ],
     "skin": "thermobot",
@@ -749,12 +754,12 @@
     "moveSpeed": 80,
     "attackSpeed": 1.25,
     "range": 30,
-    "knockback": 40,
+    "knockback": 140,
     "attackType": "cleave",
     "traits": [
       {
         "type": "doubleDamage",
-        "percent": 20
+        "percent": 40
       }
     ],
     "skin": "ax_bot",
@@ -772,7 +777,7 @@
     "moveSpeed": 130,
     "attackSpeed": 0.8,
     "range": 30,
-    "knockback": 30,
+    "knockback": 180,
     "attackType": "slash",
     "traits": [
       {
@@ -790,17 +795,17 @@
   {
     "id": "titan_bot",
     "kind": "melee",
-    "maxHp": 1200,
-    "attack": 75,
+    "maxHp": 1000,
+    "attack": 60,
     "moveSpeed": 45,
     "attackSpeed": 0.9,
     "range": 30,
-    "knockback": 70,
+    "knockback": 100,
     "attackType": "gore",
     "traits": [
       {
         "type": "shield",
-        "percent": 60
+        "percent": 50
       }
     ],
     "skin": "titan_bot",

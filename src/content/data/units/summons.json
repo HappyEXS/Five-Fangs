@@ -2,7 +2,7 @@
   {
     "id": "sprout",
     "kind": "melee",
-    "maxHp": 100,
+    "maxHp": 130,
     "attack": 20,
     "moveSpeed": 30,
     "attackSpeed": 1,

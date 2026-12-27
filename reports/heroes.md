@@ -42,32 +42,32 @@ Wartość w drużynie: o ile procent silniejszą (życie i atak) trójkę ludzi 
 
 | Forma | Szczep | Wygrane | Remisy | Przegrane | W drużynie: na swoim miejscu | W drużynie: w środku |
 |---|---|---|---|---|---|---|
-| Ultimus | Immortals | 22 | 1 | 0 | +62% | +57% |
-| Titan-bot | Robots | 21 | 0 | 2 | +31% | +17% |
-| Enigmatix | Immortals | 20 | 0 | 3 | +16% | +11% |
-| Oak warrior | Plants | 19 | 0 | 4 | +31% | +31% |
-| Mother-tree | Plants | 16 | 6 | 1 | -14% | -1% |
-| Ignitix | Beasts | 18 | 0 | 5 | +40% | +58% |
-| Xartix | Immortals | 18 | 0 | 5 | +4% | +9% |
-| Ironbeak | Beasts | 16 | 0 | 7 | +15% | +18% |
-| Whirl-bot | Robots | 14 | 0 | 9 | +4% | -4% |
-| Tuskovator | Beasts | 13 | 0 | 10 | +11% | +6% |
-| Ax-bot | Robots | 13 | 0 | 10 | -8% | -5% |
-| Spiker | Beasts | 10 | 3 | 10 | +40% | +40% |
-| Thermobot | Robots | 11 | 1 | 11 | +28% | +47% |
-| Berserker | Miecznicy | 10 | 0 | 13 | -5% | -7% |
-| Rycerz | Miecznicy | 9 | 0 | 14 | +3% | 0% |
-| Pawężnik | Miecznicy | 7 | 1 | 15 | +4% | +3% |
-| Ice Ivy | Plants | 5 | 5 | 13 | +3% | +19% |
-| Strażnik | Miecznicy | 7 | 1 | 15 | 0% | -5% |
-| Polaris | Immortals | 5 | 2 | 16 | +15% | +21% |
-| Inkwizytor | Łucznicy | 4 | 1 | 18 | -13% | -5% |
-| Toxic Ivy | Plants | 3 | 2 | 18 | +4% | +17% |
-| Strzelec wyborowy | Łucznicy | 2 | 1 | 20 | 0% | +22% |
-| Łowca | Łucznicy | 1 | 0 | 22 | -12% | +1% |
-| Kapłan | Łucznicy | 0 | 0 | 23 | -18% | -7% |
+| Titan-bot | Robots | 21 | 0 | 2 | +10% | +10% |
+| Enigmatix | Immortals | 20 | 0 | 3 | +4% | +8% |
+| Ultimus | Immortals | 19 | 1 | 3 | +4% | +8% |
+| Mother-tree | Plants | 17 | 5 | 1 | -31% | -5% |
+| Ironbeak | Beasts | 19 | 0 | 4 | +10% | +17% |
+| Oak warrior | Plants | 18 | 0 | 5 | +10% | +30% |
+| Xartix | Immortals | 18 | 0 | 5 | -5% | +3% |
+| Ignitix | Beasts | 16 | 0 | 7 | +26% | +35% |
+| Whirl-bot | Robots | 15 | 0 | 8 | +20% | +15% |
+| Tuskovator | Beasts | 14 | 0 | 9 | +10% | +4% |
+| Ax-bot | Robots | 13 | 0 | 10 | +6% | -5% |
+| Strażnik | Miecznicy | 10 | 2 | 11 | 0% | -5% |
+| Berserker | Miecznicy | 11 | 0 | 12 | -8% | -5% |
+| Spiker | Beasts | 9 | 2 | 12 | +20% | +31% |
+| Rycerz | Miecznicy | 10 | 0 | 13 | -2% | 0% |
+| Pawężnik | Miecznicy | 8 | 1 | 14 | -5% | +8% |
+| Thermobot | Robots | 7 | 1 | 15 | +23% | +31% |
+| Polaris | Immortals | 6 | 2 | 15 | +7% | +21% |
+| Ice Ivy | Plants | 3 | 5 | 15 | -3% | +20% |
+| Inkwizytor | Łucznicy | 4 | 1 | 18 | -14% | -5% |
+| Toxic Ivy | Plants | 3 | 2 | 18 | +4% | +14% |
+| Łowca | Łucznicy | 2 | 0 | 21 | -5% | +10% |
+| Strzelec wyborowy | Łucznicy | 1 | 1 | 21 | 0% | +23% |
+| Kapłan | Łucznicy | 0 | 1 | 22 | -19% | +3% |
 
-Średni bilans (wygrane minus przegrane): Immortals 10.3, Robots 6.8, Plants 1.8, Beasts 6.3, Miecznicy -6.0, Łucznicy -19.0.
+Średni bilans (wygrane minus przegrane): Robots 5.3, Immortals 9.3, Plants 0.5, Beasts 6.5, Miecznicy -2.8, Łucznicy -18.8.
 
 ## Drużyny szczepów 5 na 5, ulepszenia: 0
 
@@ -75,13 +75,13 @@ Wiersz gra po stronie gracza; „limit” to koniec czasu, czyli przegrana gracz
 
 | Gracz \ Przeciwnik | Miecznicy | Łucznicy | Ludzie (mieszana) | Beasts | Immortals | Plants | Robots |
 |---|---|---|---|---|---|---|---|
-| Miecznicy | · | wygrana 17 s | przegrana 23 s | przegrana 14 s | przegrana 11 s | przegrana 15 s | przegrana 14 s |
-| Łucznicy | przegrana 17 s | · | przegrana 9 s | przegrana 12 s | przegrana 8 s | przegrana 12 s | przegrana 10 s |
-| Ludzie (mieszana) | wygrana 23 s | wygrana 9 s | · | przegrana 13 s | przegrana 12 s | przegrana 18 s | przegrana 13 s |
-| Beasts | wygrana 14 s | wygrana 12 s | wygrana 13 s | · | przegrana 20 s | przegrana 26 s | wygrana 33 s |
-| Immortals | wygrana 11 s | wygrana 8 s | wygrana 12 s | wygrana 20 s | · | limit 90 s | przegrana 27 s |
-| Plants | wygrana 15 s | wygrana 12 s | wygrana 18 s | wygrana 26 s | limit 90 s | · | wygrana 50 s |
-| Robots | wygrana 14 s | wygrana 10 s | wygrana 13 s | przegrana 33 s | wygrana 27 s | przegrana 50 s | · |
+| Miecznicy | · | wygrana 17 s | przegrana 25 s | przegrana 15 s | przegrana 14 s | przegrana 30 s | przegrana 17 s |
+| Łucznicy | przegrana 17 s | · | przegrana 10 s | przegrana 15 s | przegrana 11 s | przegrana 16 s | przegrana 13 s |
+| Ludzie (mieszana) | wygrana 25 s | wygrana 10 s | · | przegrana 14 s | przegrana 16 s | przegrana 28 s | przegrana 17 s |
+| Beasts | wygrana 15 s | wygrana 15 s | wygrana 14 s | · | przegrana 22 s | przegrana 42 s | wygrana 24 s |
+| Immortals | wygrana 14 s | wygrana 11 s | wygrana 16 s | wygrana 22 s | · | limit 90 s | przegrana 26 s |
+| Plants | wygrana 30 s | wygrana 16 s | wygrana 28 s | wygrana 42 s | limit 90 s | · | przegrana 80 s |
+| Robots | wygrana 17 s | wygrana 13 s | wygrana 17 s | przegrana 24 s | wygrana 26 s | wygrana 80 s | · |
 
 ## Drużyny szczepów 5 na 5, ulepszenia: 4
 
@@ -89,13 +89,13 @@ Wiersz gra po stronie gracza; „limit” to koniec czasu, czyli przegrana gracz
 
 | Gracz \ Przeciwnik | Miecznicy | Łucznicy | Ludzie (mieszana) | Beasts | Immortals | Plants | Robots |
 |---|---|---|---|---|---|---|---|
-| Miecznicy | · | wygrana 17 s | przegrana 23 s | przegrana 14 s | przegrana 12 s | przegrana 17 s | przegrana 14 s |
-| Łucznicy | przegrana 17 s | · | przegrana 9 s | przegrana 12 s | przegrana 8 s | przegrana 12 s | przegrana 10 s |
-| Ludzie (mieszana) | wygrana 23 s | wygrana 9 s | · | przegrana 13 s | przegrana 12 s | przegrana 20 s | przegrana 13 s |
-| Beasts | wygrana 14 s | wygrana 12 s | wygrana 13 s | · | przegrana 19 s | przegrana 46 s | wygrana 35 s |
-| Immortals | wygrana 12 s | wygrana 8 s | wygrana 12 s | wygrana 19 s | · | limit 90 s | przegrana 27 s |
-| Plants | wygrana 17 s | wygrana 12 s | wygrana 20 s | wygrana 46 s | limit 90 s | · | przegrana 75 s |
-| Robots | wygrana 14 s | wygrana 10 s | wygrana 13 s | przegrana 35 s | wygrana 27 s | wygrana 75 s | · |
+| Miecznicy | · | wygrana 17 s | przegrana 25 s | przegrana 15 s | przegrana 14 s | przegrana 30 s | przegrana 17 s |
+| Łucznicy | przegrana 17 s | · | przegrana 10 s | przegrana 16 s | przegrana 9 s | przegrana 15 s | przegrana 13 s |
+| Ludzie (mieszana) | wygrana 25 s | wygrana 10 s | · | przegrana 14 s | przegrana 14 s | przegrana 27 s | przegrana 17 s |
+| Beasts | wygrana 15 s | wygrana 16 s | wygrana 14 s | · | przegrana 20 s | przegrana 41 s | wygrana 24 s |
+| Immortals | wygrana 14 s | wygrana 9 s | wygrana 14 s | wygrana 20 s | · | limit 90 s | przegrana 26 s |
+| Plants | wygrana 30 s | wygrana 15 s | wygrana 27 s | wygrana 41 s | limit 90 s | · | przegrana 62 s |
+| Robots | wygrana 17 s | wygrana 13 s | wygrana 17 s | przegrana 24 s | wygrana 26 s | wygrana 62 s | · |
 
 ## Drużyny pokazowe
 
